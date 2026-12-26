@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쿠웅이 Kuwoong | 공식 홈페이지</title>
+<meta name="description" content="노래하고 춤추는 아기 공룡 쿠웅이의 공식 홈페이지. 캐릭터 소개, 컨셉 굿즈, 무료 색칠공부·배경화면, 그리고 수익의 50%를 어려운 아이들에게 기부하는 약속.">
+<meta name="theme-color" content="#FDF9F1">
+<link rel="icon" type="image/webp" href="assets/img/favicon.webp">
+<style>
+  :root{
+    --ivory:#FDF9F1;
+    --ivory-2:#F7F1E4;
+    --cream:#FFFDF8;
+    --mint-50:#EEF8F2;
+    --mint-100:#DDF1E5;
+    --mint-200:#C3E5D2;
+    --mint-400:#8BC9AA;
+    --green-700:#3F7A63;
+    --green-900:#28483C;
+    --ink:#2F4038;
+    --muted:#62736A;
+    --soft:#8A978F;
+    --peach:#FFB089;
+    --peach-soft:#FFE3D1;
+    --orange:#F59E5C;
+    --line:#EFE7D7;
+    --line-strong:#E4DCCA;
+    --radius:30px;
+    --shadow-card:0 18px 40px -30px rgba(47,64,56,.25);
+    --shadow-float:0 24px 48px -26px rgba(47,64,56,.28);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    background:var(--ivory);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--mint-400);outline-offset:2px;border-radius:6px}
+  .skip-link{position:absolute;left:-9999px;top:8px;background:var(--green-900);color:#fff;padding:10px 16px;border-radius:10px;z-index:200;text-decoration:none;font-weight:700}
+  .skip-link:focus{left:16px}
+  .container{width:min(1160px,100% - 48px);margin-inline:auto}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--mint-100);color:#3D6454;font-size:.8rem;text-align:center;padding:8px 16px;letter-spacing:.01em}
+  .topbar strong{font-weight:800}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(253,249,241,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;gap:24px;height:76px}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+  .logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 4px 14px -4px rgba(63,90,78,.35)}
+  .logo-word{display:flex;flex-direction:column;line-height:1.05}
+  .logo-name{font-size:1.32rem;font-weight:800;letter-spacing:-.03em;color:#243B31}
+  .logo-sub{font-size:.68rem;font-weight:700;color:#7C8B83;letter-spacing:.14em;margin-top:3px}
+  .main-nav{margin-inline:auto}
+  .main-nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+  .main-nav a{text-decoration:none;font-size:.94rem;font-weight:600;color:#52655B;padding:6px 0;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease}
+  .main-nav a:hover{color:var(--green-900);border-bottom-color:var(--mint-400)}
+  .header-actions{display:flex;align-items:center;gap:10px;flex:none}
+  .btn-youtube{display:inline-flex;align-items:center;gap:8px;background:var(--green-900);color:#fff;text-decoration:none;font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:999px;transition:background .15s ease}
+  .btn-youtube:hover{background:#1F3A30}
+  .btn-youtube svg{flex:none}
+  .header-actions .header-goods{display:none}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid transparent;font-weight:700;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease;white-space:nowrap;line-height:1.2}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--green-700);color:#fff;padding:14px 26px;font-size:1rem;box-shadow:0 8px 20px rgba(63,122,99,.22)}
+  .btn-primary:hover{background:#336652}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-strong);padding:14px 24px;font-size:1rem}
+  .btn-ghost:hover{border-color:var(--mint-200);box-shadow:0 6px 16px rgba(47,64,56,.07)}
+  .btn-soft{background:var(--mint-50);color:#2F6A54;border-color:#D5ECDD;padding:10px 18px;font-size:.9rem}
+  .btn-soft:hover{background:#DFF2E7;border-color:#BFE1CF}
+  .btn-block{width:100%;margin-top:14px;padding:13px 20px;font-size:.98rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:66px 0 84px}
+  .hero-bg{position:absolute;inset:0;pointer-events:none;background:
+    radial-gradient(620px 440px at 88% 6%, rgba(195,229,210,.7), transparent 66%),
+    radial-gradient(440px 360px at 2% 98%, rgba(255,227,209,.75), transparent 70%);}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .eyebrow{margin:0 0 14px;font-size:.76rem;letter-spacing:.16em;font-weight:800;color:#4E8A72;text-transform:uppercase}
+  .hero h1{margin:0 0 20px;font-size:clamp(2.5rem,5vw,4rem);line-height:1.14;letter-spacing:-.04em;font-weight:800;color:#243B31}
+  .hero h1 .hl{position:relative;display:inline-block;z-index:0;color:var(--green-700)}
+  .hero h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.08em;height:.26em;background:var(--peach-soft);border-radius:99px;z-index:-1}
+  .hero .lead{margin:0 0 30px;font-size:1.12rem;color:#5B6C63;max-width:34em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+  .hero-facts{display:flex;gap:30px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+  .hero-facts li{display:flex;flex-direction:column}
+  .hero-facts strong{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+  .hero-facts span{font-size:.82rem;color:#75857C}
+  .hero-visual{position:relative;max-width:520px;justify-self:end;width:100%}
+  .hero-card{margin:0;background:linear-gradient(160deg,#F6E9D8 0%,#DCEFE4 100%);border-radius:44px;padding:16px;box-shadow:0 34px 64px -32px rgba(63,90,78,.38);transform:rotate(1.4deg)}
+  .hero-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:30px}
+  .hero-bubble{position:absolute;z-index:3;top:-16px;right:-10px;background:#fff;color:var(--green-700);font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:22px 22px 6px 22px;box-shadow:0 12px 26px -14px rgba(47,64,56,.3);transform:rotate(2deg)}
+  .hero-badge{position:absolute;z-index:3;left:-16px;bottom:28px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:11px 18px;box-shadow:0 14px 30px -12px rgba(63,90,78,.3);font-size:.86rem;font-weight:700;color:#3F5A4E}
+  .hero-badge small{display:block;font-weight:500;color:#7A8A82;font-size:.74rem;line-height:1.4}
+  .hero-badge .pulse{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px var(--peach-soft);flex:none}
+
+  /* ---------- sections ---------- */
+  .section{padding:88px 0}
+  .band-white{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band-mint{background:var(--mint-50);border-top:1px solid #E1F0E8;border-bottom:1px solid #E1F0E8}
+  .section-head{max-width:700px;margin-bottom:42px}
+  .section-head h2{margin:0 0 14px;font-size:clamp(1.85rem,3.4vw,2.55rem);line-height:1.28;letter-spacing:-.035em;font-weight:800;color:#243B31}
+  .section-head .sub{margin:0;color:var(--muted);font-size:1.03rem}
+  section[id]{scroll-margin-top:96px}
+
+  /* ---------- story ---------- */
+  .story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .story-photo{margin:0}
+  .story-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:30px;box-shadow:var(--shadow-card)}
+  .story-photo figcaption{margin-top:10px;font-size:.82rem;color:var(--soft)}
+  .story-text h3{margin:0 0 12px;font-size:1.5rem;letter-spacing:-.025em;font-weight:800}
+  .story-text p{margin:0 0 12px;color:#5B6C63;font-size:.97rem}
+  .char-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+  .char-list li{display:flex;gap:12px;align-items:flex-start;background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:11px 16px;font-size:.92rem;color:#5B6C63;line-height:1.55}
+  .char-list strong{color:var(--ink);font-weight:800}
+  .dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
+  .dot.mint{background:#8BC9AA}
+  .dot.yellow{background:#F5D06B}
+  .dot.purple{background:#C7B2E3}
+  .dot.pink{background:#F4A7BC}
+  .sheet{margin:44px 0 0;border-radius:30px;overflow:hidden;border:1px solid var(--line);background:var(--ivory)}
+  .sheet img{width:100%;height:auto}
+  .sheet figcaption{padding:14px 22px;font-size:.84rem;color:#7C8B83;background:var(--cream);border-top:1px solid var(--line)}
+
+  /* ---------- goods ---------- */
+  .goods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .goods-card{background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:transform .2s ease,box-shadow .2s ease}
+  .goods-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-float)}
+  .goods-img{position:relative;background:var(--ivory-2);overflow:hidden}
+  .goods-img img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .goods-tag{position:absolute;top:16px;left:16px;background:rgba(255,253,248,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:.66rem;letter-spacing:.13em;font-weight:800;color:#4E8A72}
+  .goods-index{position:absolute;right:16px;bottom:14px;display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:rgba(40,72,60,.55);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.03em}
+  .goods-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px}
+  .goods-kicker{margin:0 0 6px;font-size:.78rem;font-weight:700;color:#9A8B72;letter-spacing:.04em}
+  .goods-body h3{margin:0 0 10px;font-size:1.27rem;letter-spacing:-.02em;font-weight:800}
+  .goods-body p{margin:0;color:var(--muted);font-size:.94rem}
+  .goods-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px}
+  .status{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:#7E8D84}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px var(--peach-soft)}
+  .goods-note{margin:22px 0 0;font-size:.85rem;color:var(--soft)}
+
+  /* ---------- free ---------- */
+  .free-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .free-card{display:flex;flex-direction:column;background:var(--cream);border:1px solid #CFE6D8;border-radius:26px;padding:26px;box-shadow:var(--shadow-card)}
+  .free-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .free-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#E3F1E8;color:var(--green-700)}
+  .free-badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;padding:4px 11px;border-radius:999px;background:#D9F0E2;color:#2F6A54;font-size:.7rem;font-weight:800;letter-spacing:.06em}
+  .free-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#3F9B74}
+  .free-card h3{margin:0;font-size:1.18rem;font-weight:800;letter-spacing:-.02em}
+  .free-card > p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+  .free-preview-btn{display:block;width:100%;margin:0 0 14px;padding:0;border:1px solid #D9EADE;border-radius:18px;background:#fff;overflow:hidden;text-align:left;position:relative;transition:border-color .15s ease,box-shadow .15s ease}
+  .free-preview-btn:hover{border-color:var(--mint-400);box-shadow:0 8px 20px -12px rgba(47,64,56,.25)}
+  .free-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}
+  .free-thumbs.phone{grid-template-columns:repeat(2,1fr);gap:14px;padding:12px 72px}
+  .free-thumbs img{display:block;width:100%;height:120px;object-fit:contain;background:var(--ivory);border-radius:10px}
+  .free-thumbs.phone img{height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 6px 14px -8px rgba(47,64,56,.35);background:none}
+  .free-thumb-hint{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px 11px;font-size:.78rem;font-weight:700;color:#4E8A72}
+  .free-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+  .free-list li{position:relative;padding-left:18px;font-size:.86rem;color:#5B6C63;line-height:1.5}
+  .free-list li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--mint-400)}
+  .free-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .free-actions .btn{padding:11px 18px;font-size:.9rem}
+  .free-meta{margin:12px 0 0;font-size:.78rem;color:var(--soft)}
+  .free-note{margin:24px 0 0;text-align:center;font-size:.88rem;color:#6A8477}
+
+  /* ---------- giving ---------- */
+  .giving-card{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px;border-radius:40px;border:1px solid #EFE2D0;background:linear-gradient(135deg,#FFF3E8 0%,#E7F4EC 100%)}
+  .giving-quote{margin:0 0 18px;font-size:clamp(1.75rem,3.3vw,2.65rem);line-height:1.34;letter-spacing:-.035em;font-weight:800;color:#243B31}
+  .giving-quote em{font-style:normal;color:var(--green-700)}
+  .giving-text p{margin:0 0 12px;color:#5B6C63;font-size:.98rem}
+  .giving-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .giving-steps li{display:flex;align-items:center;gap:14px;background:rgba(255,253,248,.8);border:1px solid rgba(239,226,208,.9);border-radius:18px;padding:14px 18px;font-weight:700;font-size:.96rem;color:#33473E}
+  .step-num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green-700);color:#fff;font-size:.85rem;font-weight:800}
+  .giving-note{margin:16px 0 0;font-size:.79rem;color:#8A978F;line-height:1.55}
+
+  /* ---------- channels ---------- */
+  .channel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .channel-card{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px 26px;text-decoration:none;box-shadow:var(--shadow-card);transition:transform .2s ease,box-shadow .2s ease}
+  .channel-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-float)}
+  .channel-icon{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;color:#fff}
+  .channel-icon.yt{background:#F15A4A}
+  .channel-icon.tt{background:#2F4038}
+  .channel-card h3{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:-.015em}
+  .channel-card .handle{font-size:.84rem;color:#7C8B83}
+  .channel-card .desc{margin:2px 0 0;font-size:.84rem;color:var(--muted)}
+  .channel-arrow{margin-left:auto;flex:none;color:var(--soft);font-size:1.2rem}
+
+  /* ---------- footer ---------- */
+  .footer{background:var(--ivory-2);border-top:1px solid var(--line);padding:46px 0 34px}
+  .footer-top{display:flex;justify-content:space-between;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .footer-brand{display:flex;align-items:center;gap:11px}
+  .footer-brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .footer-brand strong{display:block;font-size:1.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .footer-brand span{font-size:.78rem;color:var(--soft)}
+  .footer-links{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:0;padding:0;font-size:.9rem}
+  .footer-links a{text-decoration:none;color:#5B6C63;font-weight:600}
+  .footer-links a:hover{color:var(--green-900)}
+  .footer-bottom{margin-top:28px;padding-top:20px;border-top:1px solid #EAE1CF;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:.78rem;color:var(--soft)}
+
+  /* ---------- modal ---------- */
+  dialog.modal{position:fixed;border:none;border-radius:28px;padding:34px 32px 28px;width:min(440px,calc(100% - 32px));background:var(--cream);color:var(--ink);box-shadow:0 30px 80px -20px rgba(31,50,42,.45);font-family:inherit;line-height:1.6}
+  dialog.modal::backdrop{background:rgba(38,56,48,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  dialog.modal[open]{animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .modal-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:36px;height:36px;border:none;border-radius:50%;background:#F3EDE0;color:#55675E;font-size:1.2rem;line-height:1}
+  .modal-close:hover{background:#E9E0CE}
+  .modal-badge{display:inline-block;margin-bottom:12px;padding:5px 10px;border-radius:999px;background:#E3F1E8;color:#4E8A72;font-size:.66rem;font-weight:800;letter-spacing:.14em}
+  .modal h3{margin:0 0 8px;font-size:1.38rem;letter-spacing:-.025em;font-weight:800;line-height:1.35}
+  .modal-desc{margin:0 0 20px;color:var(--muted);font-size:.93rem}
+  .modal label{display:block;margin-bottom:7px;font-size:.8rem;font-weight:700;color:#41554B}
+  .modal input[type=email]{width:100%;border:1px solid #DDD3BF;border-radius:14px;padding:13px 16px;font:inherit;font-size:.96rem;background:#fff;color:var(--ink);outline:none}
+  .modal input[type=email]:focus{border-color:var(--mint-400);box-shadow:0 0 0 3px rgba(139,201,170,.25)}
+  .field-error{margin:7px 0 0;color:#C0563B;font-size:.82rem}
+  .modal-note{margin:16px 0 0;font-size:.76rem;color:#98A59D;line-height:1.55}
+  .success-box{padding:4px 0 2px;text-align:center}
+  .success-icon{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:#E3F1E8;color:var(--green-700);font-size:1.5rem;font-weight:800}
+  .success-box p{margin:0;font-size:.95rem;color:#4C5F56}
+  .success-box .success-title{margin-bottom:6px;font-size:1.02rem;font-weight:800;color:var(--ink)}
+  .success-box strong{color:var(--ink)}
+
+  /* ---------- free preview dialog ---------- */
+  dialog.free-dialog{position:fixed;border:none;border-radius:28px;padding:30px 30px 26px;width:min(760px,calc(100% - 32px));max-height:min(88vh,900px);overflow:auto;background:var(--cream);color:var(--ink);box-shadow:0 30px 80px -20px rgba(31,50,42,.45);font-family:inherit;line-height:1.6}
+  dialog.free-dialog::backdrop{background:rgba(38,56,48,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  dialog.free-dialog[open]{animation:pop .18s ease-out}
+  .fd-panel h3,.free-dialog h3{margin:0 0 6px;font-size:1.42rem;letter-spacing:-.025em;font-weight:800;line-height:1.35}
+  .fd-desc{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+  .fd-coloring{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .fd-coloring figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 10px 12px}
+  .fd-coloring img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:10px}
+  .fd-coloring figcaption{margin-top:8px;text-align:center;font-size:.83rem;font-weight:700;color:#41554B}
+  .fd-wallpapers{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:520px;margin:0 auto}
+  .fd-wallpapers figure{margin:0;text-align:center}
+  .fd-wallpapers img{width:100%;max-width:232px;aspect-ratio:9/16;object-fit:cover;border-radius:26px;border:5px solid #fff;box-shadow:0 18px 36px -20px rgba(47,64,56,.45);margin:0 auto}
+  .fd-wallpapers figcaption{margin:12px 0 10px;font-size:.9rem;font-weight:800;color:#33473E}
+  .fd-wallpapers .btn{width:100%;max-width:232px;padding:11px 16px;font-size:.9rem}
+  .fd-download{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:2px;padding:13px 20px;font-size:.96rem}
+  .fd-note{margin:12px 0 0;font-size:.78rem;color:#8E9C94;line-height:1.6;text-align:center}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px){
+    .main-nav{display:none}
+    .header-actions{margin-left:auto}
+    .header-actions .header-goods{display:inline-flex}
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero-visual{justify-self:center}
+    .story-grid{grid-template-columns:1fr;gap:36px}
+    .giving-card{grid-template-columns:1fr;gap:34px;padding:42px}
+  }
+  @media (max-width: 720px){
+    .container{width:calc(100% - 36px)}
+    .topbar{font-size:.74rem}
+    .header-inner{height:66px;gap:12px}
+    .logo img{width:38px;height:38px}
+    .logo-name{font-size:1.16rem}
+    .section{padding:64px 0}
+    .hero{padding:40px 0 60px}
+    .hero .lead{font-size:1.02rem}
+    .hero-actions{margin-bottom:30px}
+    .hero-facts{gap:20px}
+    .hero-facts strong{font-size:1.15rem}
+    .hero-card{border-radius:34px;padding:12px}
+    .hero-card img{border-radius:24px}
+    .hero-bubble{right:2px;top:-12px;font-size:.86rem;padding:8px 14px}
+    .hero-badge{left:4px;bottom:18px;padding:9px 14px;font-size:.8rem}
+    .goods-grid{grid-template-columns:1fr;gap:22px}
+    .free-grid{grid-template-columns:1fr}
+    .channel-grid{grid-template-columns:1fr}
+    .giving-card{padding:30px 22px;border-radius:30px}
+    .sheet{border-radius:22px}
+    .goods-body{padding:20px 20px 22px}
+    .footer-top{flex-direction:column;gap:22px}
+    dialog.modal{padding:28px 22px 24px}
+    .section-head{margin-bottom:32px}
+  }
+  @media (max-width: 720px){
+    .free-thumbs img{height:92px}
+    .free-thumbs.phone{padding:10px 34px}
+    dialog.free-dialog{padding:26px 18px 22px;max-height:90vh}
+    .fd-coloring{grid-template-columns:1fr}
+    .fd-wallpapers{gap:12px}
+    .fd-wallpapers img{max-width:100%;border-radius:20px}
+    .fd-wallpapers .btn{max-width:100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<div class="topbar"><strong>쿠웅이 Kuwoong 공식 홈페이지</strong> · 무료 색칠공부·배경화면 배포 중</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="쿠웅이 홈으로">
+      <img src="assets/img/logo_face.webp" alt="쿠웅이 얼굴" width="44" height="44">
+      <span class="logo-word">
+        <span class="logo-name">Kuwoong</span>
+        <span class="logo-sub">쿠웅이</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#story">캐릭터 소개</a></li>
+        <li><a href="#goods">굿즈</a></li>
+        <li><a href="#free">무료 콘텐츠</a></li>
+        <li><a href="#giving">기부 이야기</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-soft header-goods" href="#goods">굿즈</a>
+      <a class="btn-youtube" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer" aria-label="유튜브 쿠웅 채널 열기(새 창)">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26.3 26.3 0 0 0 2 12a26.3 26.3 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26.3 26.3 0 0 0 22 12a26.3 26.3 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+        유튜브
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">KUWOONG · 쿠웅이 공식 홈페이지</p>
+        <h1>안녕, 나는<br><span class="hl">쿠웅이</span>야!</h1>
+        <p class="lead">노래하고 춤추는 아기 공룡, 쿠웅이. 매일 저녁 6시, 유튜브와 틱톡에서 쿠웅이의 작고 따뜻한 세상을 만나요.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#goods">굿즈 미리보기</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer">유튜브에서 만나기</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>매일 18:00</strong><span>새 쇼츠 업로드</span></li>
+          <li><strong>50%</strong><span>수익 기부</span></li>
+          <li><strong>FREE</strong><span>색칠공부·배경화면 배포 중</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <span class="hero-bubble" aria-hidden="true">안녕! 만나서 반가워</span>
+        <figure class="hero-card">
+          <img src="assets/img/master_single.webp" alt="파스텔 연두빛 클레이 질감의 아기 공룡 쿠웅이" width="1000" height="1000">
+        </figure>
+        <div class="hero-badge">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>오늘도 쿠웅이와 춤춰요<small>매일 한 편, 새 동요가 도착해요</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section band-white" id="story">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">MEET KUWOONG</p>
+        <h2>쿠웅이를 소개해요</h2>
+        <p class="sub">호기심 많은 아기 공룡 쿠웅이와 친구들이 매일 노래하고 춤추며 놀아요. 아이가 보는 콘텐츠라 더 다정하고 더 반듯하게 만들어요.</p>
+      </div>
+      <div class="story-grid">
+        <figure class="story-photo">
+          <img src="assets/img/master_group.webp" alt="노란 트리케라톱스 또리, 연두빛 쿠웅이, 보라빛 롱이, 분홍 파닥이가 파스텔 숲에 모여 있는 모습" width="1400" height="788">
+          <figcaption>쿠웅이와 친구들 — 또리, 롱이, 파닥이</figcaption>
+        </figure>
+        <div class="story-text">
+          <h3>호기심 많은 아기 공룡, 쿠웅이</h3>
+          <p>쿠웅이는 동글동글한 2~2.5등신 아기 공룡이에요. 크림색 배에 주황색 등뿔, 복숭아빛 볼터치가 포인트예요. 노래와 춤을 제일 좋아하고, 새로운 걸 배우는 순간마다 눈이 반짝여요.</p>
+          <ul class="char-list">
+            <li><span class="dot mint" aria-hidden="true"></span><div><strong>쿠웅이</strong> — 연두빛 아기 공룡. 노래하고 춤추는 게 제일 좋아요.</div></li>
+            <li><span class="dot yellow" aria-hidden="true"></span><div><strong>또리</strong> — 노랑 트리케라톱스. 든든한 쿠웅이의 단짝 친구예요.</div></li>
+            <li><span class="dot purple" aria-hidden="true"></span><div><strong>롱이</strong> — 보라빛 브라키오사우루스. 목이 길어 높은 곳도 잘 봐요.</div></li>
+            <li><span class="dot pink" aria-hidden="true"></span><div><strong>파닥이</strong> — 분홍 프테라노돈. 하늘을 날며 모두를 응원해요.</div></li>
+          </ul>
+        </div>
+      </div>
+      <figure class="sheet">
+        <img src="assets/img/master_sheet.webp" alt="쿠웅이의 앞모습·옆모습·뒷모습과 다양한 표정, 점프하는 모습을 담은 캐릭터 시트" width="1200" height="900" loading="lazy">
+        <figcaption>앞모습, 옆모습, 표정까지 — 쿠웅이의 모든 순간을 담은 캐릭터 시트</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- GOODS -->
+  <section class="section" id="goods">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">KUWOONG GOODS · COMING SOON</p>
+        <h2>곧 만나요, 쿠웅이 굿즈</h2>
+        <p class="sub">쿠웅이의 포근함을 일상으로 가져와요. 아래 굿즈는 출시를 준비 중인 컨셉 시안이에요.</p>
+      </div>
+      <div class="goods-grid">
+        <article class="goods-card">
+          <div class="goods-img">
+            <img src="assets/img/plush.webp" alt="파스텔 연두빛 쿠웅이 소프트 봉제인형 스튜디오 제품 컷" width="1000" height="750">
+            <span class="goods-tag">SOFT PLUSH</span>
+            <span class="goods-index" aria-hidden="true">01</span>
+          </div>
+          <div class="goods-body">
+            <p class="goods-kicker">01 · 봉제인형</p>
+            <h3>쿠웅이 소프트 봉제인형</h3>
+            <p>몽글몽글한 클레이 질감을 그대로 담은 포근한 봉제인형. 안고 자도 좋아요.</p>
+            <div class="goods-foot">
+              <span class="status">출시 예정</span>
+              <button type="button" class="btn btn-soft notify-btn" data-product="쿠웅이 소프트 봉제인형">출시 알림 신청</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="goods-card">
+          <div class="goods-img">
+            <img src="assets/img/meal.webp" alt="아이 식탁 위에 놓인 쿠웅이 유아용 실리콘 식판과 머그컵 세트" width="1000" height="750">
+            <span class="goods-tag">MEALTIME SET</span>
+            <span class="goods-index" aria-hidden="true">02</span>
+          </div>
+          <div class="goods-body">
+            <p class="goods-kicker">02 · 식판·머그 세트</p>
+            <h3>쿠웅이 실리콘 식판 &amp; 머그컵</h3>
+            <p>아이 식탁에 쏙. 쿠웅이 얼굴이 새겨진 유아용 실리콘 식판과 두 손잡이 머그컵 세트예요.</p>
+            <div class="goods-foot">
+              <span class="status">출시 예정</span>
+              <button type="button" class="btn btn-soft notify-btn" data-product="쿠웅이 실리콘 식판 &amp; 머그컵">출시 알림 신청</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="goods-card">
+          <div class="goods-img">
+            <img src="assets/img/keyring.webp" alt="민트색 어린이집 가방에 달린 쿠웅이 아크릴 키링과 주황 별 참" width="1000" height="750">
+            <span class="goods-tag">ACRYLIC CHARM</span>
+            <span class="goods-index" aria-hidden="true">03</span>
+          </div>
+          <div class="goods-body">
+            <p class="goods-kicker">03 · 키링</p>
+            <h3>쿠웅이 아크릴 키링 &amp; 가방 고리</h3>
+            <p>어린이집 가방에 달아 주세요. 투명 아크릴에 담긴 쿠웅이와 주황색 별 참이 함께해요.</p>
+            <div class="goods-foot">
+              <span class="status">출시 예정</span>
+              <button type="button" class="btn btn-soft notify-btn" data-product="쿠웅이 아크릴 키링 &amp; 가방 고리">출시 알림 신청</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="goods-card">
+          <div class="goods-img">
+            <img src="assets/img/tote.webp" alt="쿠웅이 캐릭터가 프린트된 코튼 캔버스 에코백과 쿠웅이 스티커 팩" width="1000" height="750">
+            <span class="goods-tag">ECO BAG &amp; STICKERS</span>
+            <span class="goods-index" aria-hidden="true">04</span>
+          </div>
+          <div class="goods-body">
+            <p class="goods-kicker">04 · 에코백·스티커</p>
+            <h3>쿠웅이 코튼 에코백 &amp; 스티커 팩</h3>
+            <p>자연스러운 코튼 캔버스 에코백과 쿠웅이 표정 스티커 세트. 매일 들고 다니기 좋아요.</p>
+            <div class="goods-foot">
+              <span class="status">출시 예정</span>
+              <button type="button" class="btn btn-soft notify-btn" data-product="쿠웅이 코튼 에코백 &amp; 스티커 팩">출시 알림 신청</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="goods-note">* 위 이미지는 출시 전 컨셉 시안이며, 실제 상품의 디자인·사양·가격은 달라질 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- FREE -->
+  <section class="section band-mint" id="free">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FREE FOR EVERYONE</p>
+        <h2>무료로 먼저 만나요</h2>
+        <p class="sub">굿즈를 사지 않아도 쿠웅이와 놀 수 있어요. 색칠공부 도안과 휴대폰 배경화면을 지금 바로 무료로 내려받아 보세요.</p>
+      </div>
+      <div class="free-grid">
+        <article class="free-card">
+          <div class="free-head">
+            <div class="free-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+            </div>
+            <div>
+              <span class="free-badge">무료 배포 중</span>
+              <h3>쿠웅이 색칠공부</h3>
+            </div>
+          </div>
+          <p>인사하는 쿠웅이, 친구들과의 소풍, 별을 안고 자는 쿠웅이까지. A4 인쇄용 도안 3장을 한 권의 PDF로 담았어요.</p>
+          <button type="button" class="free-preview-btn" data-free="coloring" aria-label="쿠웅이 색칠공부 도안 3장 미리보기">
+            <span class="free-thumbs">
+              <img src="assets/free/preview/coloring_1_hello.webp" alt="인사하는 쿠웅이 색칠 도안" width="520" height="520">
+              <img src="assets/free/preview/coloring_2_picnic.webp" alt="쿠웅이와 친구들 소풍 색칠 도안" width="680" height="383">
+              <img src="assets/free/preview/coloring_3_star_pajama.webp" alt="별을 안고 자는 쿠웅이 색칠 도안" width="520" height="520">
+            </span>
+            <span class="free-thumb-hint">눌러서 도안 미리보기 <span aria-hidden="true">→</span></span>
+          </button>
+          <ul class="free-list">
+            <li>표지 포함 A4 세로 4쪽, 한 권의 PDF</li>
+            <li>도안 3장 — 인사하는 쿠웅이 · 친구들과 소풍 · 별을 안고 자요</li>
+            <li>이름·날짜 칸과 자유롭게 그리는 칸까지</li>
+          </ul>
+          <div class="free-actions">
+            <button type="button" class="btn btn-primary" data-free="coloring">도안 미리보기</button>
+            <a class="btn btn-ghost" href="assets/free/kuwoong_coloring_book.pdf" download="쿠웅이_무료_색칠공부_도안_3종.pdf">PDF 내려받기</a>
+          </div>
+          <p class="free-meta">A4 세로 인쇄용 · 표지 포함 4쪽 · PDF</p>
+        </article>
+
+        <article class="free-card">
+          <div class="free-head">
+            <div class="free-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 18.5h5"/></svg>
+            </div>
+            <div>
+              <span class="free-badge">무료 배포 중</span>
+              <h3>쿠웅이 휴대폰 배경화면</h3>
+            </div>
+          </div>
+          <p>파스텔 민트 하늘 아래 낮의 쿠웅이, 달빛 아래 별을 안고 자는 밤의 쿠웅이. 휴대폰에 바로 저장해 보세요.</p>
+          <button type="button" class="free-preview-btn" data-free="wallpaper" aria-label="쿠웅이 휴대폰 배경화면 2종 미리보기">
+            <span class="free-thumbs phone">
+              <img src="assets/free/preview/wallpaper_day.webp" alt="파스텔 민트 하늘 아래 쿠웅이 배경화면(낮)" width="360" height="640">
+              <img src="assets/free/preview/wallpaper_night.webp" alt="달빛과 별빛 아래 별을 안고 잠든 쿠웅이 배경화면(밤)" width="360" height="640">
+            </span>
+            <span class="free-thumb-hint">눌러서 배경화면 미리보기 <span aria-hidden="true">→</span></span>
+          </button>
+          <div class="free-actions">
+            <button type="button" class="btn btn-primary" data-free="wallpaper">배경화면 보기</button>
+            <a class="btn btn-ghost" href="assets/free/wallpaper/kuwoong_wallpaper_day.png" download="쿠웅이_배경화면_민트낮.png">민트 낮 저장</a>
+            <a class="btn btn-ghost" href="assets/free/wallpaper/kuwoong_wallpaper_night.png" download="쿠웅이_배경화면_별빛밤.png">별빛 밤 저장</a>
+          </div>
+          <p class="free-meta">1080×1920 (9:16) 고화질 PNG · 2종</p>
+        </article>
+      </div>
+      <p class="free-note">무료 콘텐츠는 언제나 무료로 열어 둘게요. 가정과 어린이집에서 자유롭게 인쇄하고 사용해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- GIVING -->
+  <section class="section" id="giving">
+    <div class="container">
+      <div class="giving-card">
+        <div class="giving-text">
+          <p class="eyebrow">OUR PROMISE</p>
+          <h2 class="giving-quote">“수익의 <em>50%</em>는<br>어려운 아이들을 위해<br>기부합니다.”</h2>
+          <p>쿠웅이를 통해 받은 사랑을, 더 많은 아이들의 웃음으로 돌려드리고 싶어요. 쿠웅이 채널과 굿즈에서 생기는 수익의 절반은 어려운 환경의 아이들을 위해 사용됩니다.</p>
+          <p class="giving-note">* 기부는 쿠웅이 채널의 운영 방침이에요. 실제 기부 단체와 방식은 확정되는 대로 이곳에 안내할게요.</p>
+        </div>
+        <ol class="giving-steps">
+          <li><span class="step-num">1</span>쿠웅이 동요와 굿즈를 만들고</li>
+          <li><span class="step-num">2</span>생긴 수익의 절반을 모아서</li>
+          <li><span class="step-num">3</span>어려운 아이들의 웃음으로 전해요</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section class="section band-white" id="channels" style="padding-top:0;border-top:none">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FOLLOW KUWOONG</p>
+        <h2>SNS에서 매일 만나요</h2>
+        <p class="sub">매일 저녁 6시, 쿠웅이의 새 쇼츠가 올라와요. 구독하고 가장 먼저 만나 보세요.</p>
+      </div>
+      <div class="channel-grid">
+        <a class="channel-card" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon yt" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26.3 26.3 0 0 0 2 12a26.3 26.3 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26.3 26.3 0 0 0 22 12a26.3 26.3 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+          </span>
+          <div class="channel-info">
+            <h3>유튜브 · 쿠웅 Kuwoong</h3>
+            <span class="handle">@kuwoong2026</span>
+            <p class="desc">매일 18:00 새 쇼츠 · 동요와 율동</p>
+          </div>
+          <span class="channel-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="channel-card" href="https://www.tiktok.com/@kuwoong2026" target="_blank" rel="noopener noreferrer">
+          <span class="channel-icon tt" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.2v13.3a2.7 2.7 0 1 1-2.7-2.7c.2 0 .5 0 .7.1V9.4a6.1 6.1 0 1 0 5.2 6V8.7a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-4.8Z"/></svg>
+          </span>
+          <div class="channel-info">
+            <h3>틱톡 · Kuwoong</h3>
+            <span class="handle">@kuwoong2026</span>
+            <p class="desc">짧고 신나는 쿠웅이 숏폼</p>
+          </div>
+          <span class="channel-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/img/logo_face.webp" alt="" width="40" height="40">
+        <div>
+          <strong>Kuwoong 쿠웅이</strong>
+          <span>노래하고 춤추는 아기 공룡의 작고 따뜻한 세상</span>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#story">캐릭터 소개</a></li>
+        <li><a href="#goods">굿즈</a></li>
+        <li><a href="#free">무료 콘텐츠</a></li>
+        <li><a href="#giving">기부 이야기</a></li>
+        <li><a href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer">유튜브 ↗</a></li>
+        <li><a href="https://www.tiktok.com/@kuwoong2026" target="_blank" rel="noopener noreferrer">틱톡 ↗</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kuwoong. All rights reserved.</span>
+      <span>쿠웅이 공식 홈페이지 · 상품 이미지는 컨셉 시안이며 실제 판매 전입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal" id="notifyDialog" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+  <button type="button" class="modal-close" id="modalClose" aria-label="닫기">×</button>
+  <span class="modal-badge">COMING SOON</span>
+  <h3 id="modalTitle">출시 알림 신청</h3>
+  <p class="modal-desc" id="modalDesc">출시 소식을 가장 먼저 이메일로 알려드릴게요.</p>
+  <form id="notifyForm" novalidate>
+    <label for="notifyEmail">이메일 주소</label>
+    <input type="email" id="notifyEmail" name="email" placeholder="hello@example.com" autocomplete="email" required>
+    <p class="field-error" id="formError" role="alert" hidden>이메일 주소를 다시 확인해 주세요.</p>
+    <button type="submit" class="btn btn-primary btn-block">알림 신청하기</button>
+  </form>
+  <div class="success-box" id="notifySuccess" hidden>
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <p class="success-title">알림 신청이 완료되었어요!</p>
+    <p><strong id="successProduct"></strong> 소식이 준비되면 이메일로 가장 먼저 알려드릴게요.</p>
+    <button type="button" class="btn btn-soft btn-block" id="notifyDone">확인</button>
+  </div>
+  <p class="modal-note">지금은 알림 신청 기능을 준비 중이라 입력하신 이메일은 실제로 저장·전송되지 않아요.</p>
+</dialog>
+
+<dialog class="modal free-dialog" id="freeDialog" aria-labelledby="freeTitle">
+  <button type="button" class="modal-close" id="freeClose" aria-label="닫기">×</button>
+  <span class="modal-badge">FREE DOWNLOAD</span>
+  <h3 id="freeTitle">쿠웅이 색칠공부</h3>
+  <p class="fd-desc" id="freeDesc"></p>
+
+  <div class="fd-panel" id="fdColoring" hidden>
+    <a class="btn btn-primary fd-download" href="assets/free/kuwoong_coloring_book.pdf" download="쿠웅이_무료_색칠공부_도안_3종.pdf">색칠공부 PDF 내려받기</a>
+    <p class="fd-note">표지 1쪽 + 도안 3쪽, A4 세로 인쇄용 PDF예요. 가정과 어린이집에서 자유롭게 인쇄해 주세요.</p>
+    <div class="fd-coloring">
+      <figure><img src="assets/free/preview/coloring_1_hello.webp" alt="1번 도안: 꽃과 구름 앞에서 인사하는 쿠웅이" width="520" height="520"><figcaption>1. 인사하는 쿠웅이</figcaption></figure>
+      <figure><img src="assets/free/preview/coloring_2_picnic.webp" alt="2번 도안: 또리, 롱이, 파닥이와 소풍을 떠난 쿠웅이" width="680" height="383"><figcaption>2. 친구들과 소풍</figcaption></figure>
+      <figure><img src="assets/free/preview/coloring_3_star_pajama.webp" alt="3번 도안: 잠옷을 입고 별을 안고 자는 쿠웅이" width="520" height="520"><figcaption>3. 별을 안고 자요</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="fd-panel" id="fdWallpaper" hidden>
+    <div class="fd-wallpapers">
+      <figure>
+        <img src="assets/free/preview/wallpaper_day.webp" alt="파스텔 민트 하늘 아래에서 손을 흔드는 쿠웅이 배경화면(낮)" width="360" height="640">
+        <figcaption>민트 하늘 · 낮</figcaption>
+        <a class="btn btn-primary" href="assets/free/wallpaper/kuwoong_wallpaper_day.png" download="쿠웅이_배경화면_민트낮.png">저장하기</a>
+      </figure>
+      <figure>
+        <img src="assets/free/preview/wallpaper_night.webp" alt="달빛과 별빛 아래 별을 안고 잠든 쿠웅이 배경화면(밤)" width="360" height="640">
+        <figcaption>별빛 달빛 · 밤</figcaption>
+        <a class="btn btn-primary" href="assets/free/wallpaper/kuwoong_wallpaper_night.png" download="쿠웅이_배경화면_별빛밤.png">저장하기</a>
+      </figure>
+    </div>
+    <p class="fd-note">1080×1920 (9:16) 고화질 PNG · 2종<br>아이폰은 사진을 길게 눌러 ‘사진에 저장’, 안드로이드는 내려받은 이미지를 갤러리에서 배경화면으로 설정해 주세요.</p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var dialog = document.getElementById('notifyDialog');
+  var form = document.getElementById('notifyForm');
+  var email = document.getElementById('notifyEmail');
+  var error = document.getElementById('formError');
+  var success = document.getElementById('notifySuccess');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var successProduct = document.getElementById('successProduct');
+  var closeBtn = document.getElementById('modalClose');
+  var doneBtn = document.getElementById('notifyDone');
+  var currentProduct = '쿠웅이 굿즈';
+
+  if (!dialog || typeof dialog.showModal !== 'function') { return; }
+
+  function openModal(product){
+    currentProduct = product || '쿠웅이 굿즈';
+    modalTitle.textContent = currentProduct + ' 알림 신청';
+    modalDesc.textContent = '‘' + currentProduct + '’ 소식이 준비되면 가장 먼저 이메일로 알려드릴게요.';
+    form.reset();
+    form.hidden = false;
+    modalDesc.hidden = false;
+    error.hidden = true;
+    success.hidden = true;
+    if (!dialog.open) { dialog.showModal(); }
+    setTimeout(function(){ email.focus(); }, 40);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.notify-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      openModal(btn.getAttribute('data-product'));
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var value = email.value.trim();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    if (!valid) {
+      error.hidden = false;
+      email.focus();
+      return;
+    }
+    error.hidden = true;
+    form.hidden = true;
+    modalDesc.hidden = true;
+    successProduct.textContent = '‘' + currentProduct + '’';
+    success.hidden = false;
+    doneBtn.focus();
+  });
+
+  closeBtn.addEventListener('click', function(){ dialog.close(); });
+  doneBtn.addEventListener('click', function(){ dialog.close(); });
+  dialog.addEventListener('click', function(e){
+    if (e.target === dialog) { dialog.close(); }
+  });
+})();
+</script>
+<script>
+(function(){
+  var freeDialog = document.getElementById('freeDialog');
+  if (!freeDialog || typeof freeDialog.showModal !== 'function') { return; }
+  var freeTitle = document.getElementById('freeTitle');
+  var freeDesc = document.getElementById('freeDesc');
+  var panels = {
+    coloring: document.getElementById('fdColoring'),
+    wallpaper: document.getElementById('fdWallpaper')
+  };
+  var freeCopy = {
+    coloring: {
+      title: '쿠웅이 색칠공부 도안 3종',
+      desc: '인사하는 쿠웅이, 친구들과의 소풍, 별을 안고 자는 쿠웅이까지 — A4 인쇄용 도안 3장을 한 권의 PDF로 담았어요.'
+    },
+    wallpaper: {
+      title: '쿠웅이 휴대폰 배경화면 2종',
+      desc: '민트 하늘 아래 낮의 쿠웅이와 달빛 아래 잠든 밤의 쿠웅이. 마음에 드는 배경화면을 골라 휴대폰에 저장해 보세요.'
+    }
+  };
+
+  function openFree(kind){
+    var copy = freeCopy[kind] || freeCopy.coloring;
+    freeTitle.textContent = copy.title;
+    freeDesc.textContent = copy.desc;
+    Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== kind); });
+    if (!freeDialog.open) { freeDialog.showModal(); }
+    freeDialog.scrollTop = 0;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-free]'), function(el){
+    el.addEventListener('click', function(){ openFree(el.getAttribute('data-free')); });
+  });
+
+  document.getElementById('freeClose').addEventListener('click', function(){ freeDialog.close(); });
+  freeDialog.addEventListener('click', function(e){
+    if (e.target === freeDialog) { freeDialog.close(); }
+  });
+})();
+</script>
+</body>
+</html>
