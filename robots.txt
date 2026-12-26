@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 검색엔진 크롤링 허용 (구글·네이버·빙·다음 등)
+Sitemap: https://kooung2026-sys.github.io/sitemap.xml

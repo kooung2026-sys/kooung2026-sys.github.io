@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://kooung2026-sys.github.io/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/og_cover.png</image:loc>
+      <image:title>쿠웅이 Kuwoong 공식 홈페이지 — 무료 색칠공부 도안 3종, 휴대폰 배경화면 2종</image:title>
+      <image:caption>노래하고 춤추는 아기 공룡 쿠웅이(Kuwoong) 공식 홈페이지</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/master_single.webp</image:loc>
+      <image:title>아기 공룡 쿠웅이 캐릭터</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/master_group.webp</image:loc>
+      <image:title>쿠웅이와 친구들</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/free/preview/coloring_1_hello.webp</image:loc>
+      <image:title>쿠웅이 무료 색칠공부 도안 1 — 인사하는 쿠웅이</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/free/preview/coloring_2_picnic.webp</image:loc>
+      <image:title>쿠웅이 무료 색칠공부 도안 2 — 친구들과 소풍</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/free/preview/coloring_3_star_pajama.webp</image:loc>
+      <image:title>쿠웅이 무료 색칠공부 도안 3 — 별을 안고 자요</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/free/preview/wallpaper_day.webp</image:loc>
+      <image:title>쿠웅이 휴대폰 배경화면 — 민트 낮</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/free/preview/wallpaper_night.webp</image:loc>
+      <image:title>쿠웅이 휴대폰 배경화면 — 별빛 밤</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kooung2026-sys.github.io/assets/free/kuwoong_coloring_book.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kooung2026-sys.github.io/assets/free/wallpaper/kuwoong_wallpaper_day.png</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/free/wallpaper/kuwoong_wallpaper_day.png</image:loc>
+      <image:title>쿠웅이 휴대폰 배경화면 — 민트 낮 (1080×1920)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kooung2026-sys.github.io/assets/free/wallpaper/kuwoong_wallpaper_night.png</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/free/wallpaper/kuwoong_wallpaper_night.png</image:loc>
+      <image:title>쿠웅이 휴대폰 배경화면 — 별빛 밤 (1080×1920)</image:title>
+    </image:image>
+  </url>
+</urlset>
