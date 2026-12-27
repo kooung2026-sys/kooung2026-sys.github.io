@@ -1,0 +1,179 @@
+/* 쿠웅이 Kuwoong 공식 홈페이지 — Service Worker
+ * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
+ * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
+ */
+const VERSION = 'v1.0.0';
+const CACHE_PREFIX = 'kuwoong-pwa-';
+const CACHE_NAME = CACHE_PREFIX + VERSION;
+
+// 앱처럼 바로 열리도록 미리 받아 두는 핵심 파일들 (사이트 루트 기준 경로)
+const PRECACHE_URLS = [
+  '/',
+  '/index.html',
+  '/story.html',
+  '/manifest.webmanifest',
+  '/assets/pwa.css',
+  '/assets/pwa.js',
+
+  // 앱 아이콘
+  '/assets/icons/apple-touch-icon.png',
+  '/assets/icons/icon-192.png',
+  '/assets/icons/icon-512.png',
+  '/assets/icons/icon-maskable-512.png',
+  '/assets/icons/favicon-32.png',
+
+  // 홈 화면 이미지
+  '/assets/img/favicon.webp',
+  '/assets/img/logo_face.webp',
+  '/assets/img/master_single.webp',
+  '/assets/img/master_group.webp',
+  '/assets/img/master_sheet.webp',
+  '/assets/img/plush.webp',
+  '/assets/img/meal.webp',
+  '/assets/img/keyring.webp',
+  '/assets/img/tote.webp',
+
+  // 무료 콘텐츠 미리보기
+  '/assets/free/preview/coloring_1_hello.webp',
+  '/assets/free/preview/coloring_2_picnic.webp',
+  '/assets/free/preview/coloring_3_star_pajama.webp',
+  '/assets/free/preview/wallpaper_day.webp',
+  '/assets/free/preview/wallpaper_night.webp',
+
+  // 그림동화 1편 — 그림 7장면 (원본 + 800px)
+  '/assets/story/story1/scene1.webp',
+  '/assets/story/story1/scene1_800.webp',
+  '/assets/story/story1/scene2.webp',
+  '/assets/story/story1/scene2_800.webp',
+  '/assets/story/story1/scene3.webp',
+  '/assets/story/story1/scene3_800.webp',
+  '/assets/story/story1/scene4.webp',
+  '/assets/story/story1/scene4_800.webp',
+  '/assets/story/story1/scene5.webp',
+  '/assets/story/story1/scene5_800.webp',
+  '/assets/story/story1/scene6.webp',
+  '/assets/story/story1/scene6_800.webp',
+  '/assets/story/story1/scene7.webp',
+  '/assets/story/story1/scene7_800.webp',
+
+  // 그림동화 1편 — 쿠웅이 목소리 오디오 7장면
+  '/assets/audio/story1/scene1.mp3',
+  '/assets/audio/story1/scene2.mp3',
+  '/assets/audio/story1/scene3.mp3',
+  '/assets/audio/story1/scene4.mp3',
+  '/assets/audio/story1/scene5.mp3',
+  '/assets/audio/story1/scene6.mp3',
+  '/assets/audio/story1/scene7.mp3'
+];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // 한 파일이 실패해도 설치가 통째로 막히지 않게 파일별로 받아 둡니다.
+    await Promise.all(PRECACHE_URLS.map(async (url) => {
+      try {
+        const res = await fetch(new Request(url, { cache: 'reload' }));
+        if (res && res.ok && res.status === 200) {
+          await cache.put(url, res);
+        }
+      } catch (err) {
+        // 오프라인 설치 등으로 일부를 못 받아도 설치는 계속 진행
+      }
+    }));
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))
+    );
+    if (self.registration && self.registration.navigationPreload) {
+      try { await self.registration.navigationPreload.disable(); } catch (err) {}
+    }
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') { return; }
+
+  let url;
+  try { url = new URL(req.url); } catch (err) { return; }
+  if (url.origin !== self.location.origin) { return; }   // 유튜브·틱톡 등 외부 링크는 브라우저에 맡김
+  if (url.pathname === '/sw.js') { return; }
+
+  // 페이지 이동: 네트워크 우선 → 최신 HTML을 받고, 오프라인이면 캐시로
+  if (req.mode === 'navigate') {
+    event.respondWith(networkFirstPage(req));
+    return;
+  }
+
+  // 이미지·오디오·CSS·JS 등: 캐시 우선 + 백그라운드 갱신
+  event.respondWith(cacheFirstAsset(req));
+});
+
+async function networkFirstPage(req) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const res = await fetch(req);
+    if (res && res.ok && !res.redirected && res.type === 'basic') {
+      const copy = res.clone();
+      cache.put(req, copy).catch(() => {});
+    }
+    return res;
+  } catch (err) {
+    const cached = await cache.match(req, { ignoreSearch: true });
+    if (cached) { return cached; }
+    const home = (await cache.match('/index.html')) || (await cache.match('/'));
+    if (home) { return home; }
+    return new Response(
+      '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오프라인 | 쿠웅이</title><body style="margin:0;font-family:sans-serif;background:#FDF9F1;color:#2F4038;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px"><div><div style="font-size:44px">🦕</div><h1 style="font-size:20px">지금은 오프라인이에요</h1><p style="color:#62736A">인터넷에 연결한 뒤 다시 열어 주세요.</p></div></body></html>',
+      { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+  }
+}
+
+async function cacheFirstAsset(req) {
+  const cache = await caches.open(CACHE_NAME);
+  const isRange = req.headers.has('range');  // 오디오 탐색(Range) 요청은 캐시본(전체)으로 바로 응답
+
+  let cached = null;
+  try { cached = await cache.match(req, { ignoreSearch: true }); } catch (err) {}
+
+  if (cached) {
+    if (!isRange) {
+      // 백그라운드에서 최신본을 받아 캐시를 갱신 (다음에 열 때 반영)
+      fetch(req).then((res) => {
+        if (res && res.ok && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          cache.put(req.url, copy).catch(() => {});
+        }
+      }).catch(() => {});
+    }
+    return cached;
+  }
+
+  try {
+    const res = await fetch(req);
+    if (res && res.ok && res.status === 200 && res.type === 'basic' && !isRange) {
+      const copy = res.clone();
+      cache.put(req, copy).catch(() => {});
+    }
+    return res;
+  } catch (err) {
+    if (cached) { return cached; }
+    return new Response('', { status: 504, statusText: 'Offline' });
+  }
+}

@@ -14,11 +14,20 @@
 - `assets/free/kuwoong_coloring_book.pdf` — 무료 색칠공부 도안 3종 (A4, 표지 포함 4쪽)
 - `assets/free/wallpaper/` — 휴대폰 배경화면 2종 (1080×1920 PNG)
 - `assets/free/preview/` — 홈페이지 미리보기용 썸네일 (webp)
+- `manifest.webmanifest` — PWA(홈 화면 앱 설치) 매니페스트 — 이름·아이콘·바로가기(그림동화 `/story.html?start=1`, 무료 색칠공부 `/#free`)
+- `sw.js` — Service Worker (핵심 페이지·아이콘·그림동화 그림/오디오를 미리 캐시해 빠른 실행·오프라인 지원). 정적 자산을 바꿨을 때는 파일 맨 위 `VERSION`을 올려 주세요.
+- `assets/pwa.css`, `assets/pwa.js` — 「📱 앱으로 설치하기」 버튼·안내 모달·설치 배너(아이폰은 공유 → 홈 화면에 추가 2단계 안내, 안드로이드는 설치 프롬프트)
+- `assets/icons/` — 앱 아이콘 (`apple-touch-icon.png` 180×180, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `favicon-32.png`, iOS 실행 화면 `splash/`)
 - `.nojekyll` — GitHub Pages 의 Jekyll 처리 건너뛰기
 
 ## 수정 방법
 `index.html` 한 파일에서 본문·스타일·스크립트를 모두 고칠 수 있습니다.
 무료 파일을 바꿀 때는 `assets/free/` 의 파일을 교체하면 됩니다.
+
+## PWA(앱처럼 설치) 메모
+- 앱 아이콘은 저장소 상위 `work-kuwoong-seo/make_pwa_icons.py`, iOS 실행 화면은 `work-kuwoong-seo/make_pwa_splash.py`로 다시 만들 수 있습니다(새 마스터 이미지가 바뀌면 `CROP` 조정).
+- `sw.js`의 캐시 버전(`VERSION`)을 올리면 다음 방문 때 새 자산으로 자동 갱신됩니다.
+- 이미 홈 화면 앱(standalone)으로 실행 중이면 설치 버튼과 설치 배너는 자동으로 숨습니다.
 
 ## 다른 웹 호스팅
 Netlify, Cloudflare Pages, Vercel, 가비아·카페24 등 정적 호스팅의 문서 루트에 이 폴더 내용을 업로드하면 됩니다.

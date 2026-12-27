@@ -1,17 +1,40 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-pwa-nofloat>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>별을 안고 자는 쿠웅이 | 쿠웅이 그림동화 | Kuwoong</title>
 <meta name="description" content="쿠웅이 목소리로 듣는 잠자리 그림동화 『별을 안고 자는 쿠웅이』. 파스텔 3D 클레이 그림 7장면을 한 장씩 넘기며, 쿠웅이 1번 목소리 읽어주기와 전체 자동 재생으로 아이를 포근하게 재워 주세요.">
 <meta name="keywords" content="쿠웅이 그림동화, 쿠웅이 오디오 동화, 별을 안고 자는 쿠웅이, 잠자리 동화, 잠자리 그림동화, 아기 공룡 동화, 유아 동화, 쿠웅이 목소리, Kuwoong story, bedtime story for kids">
 <meta name="author" content="Kuwoong 쿠웅이">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#FDF9F1">
+<meta name="theme-color" content="#2F6F55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="쿠웅이">
+<meta name="application-name" content="쿠웅이">
 <link rel="canonical" href="https://kooung2026-sys.github.io/story.html">
 <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/pwa.css">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/assets/icons/splash/splash-1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="preload" as="image" href="assets/story/story1/scene1.webp">
+<script src="/assets/pwa.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="쿠웅이 Kuwoong 공식 홈페이지">
 <meta property="og:locale" content="ko_KR">
@@ -113,9 +136,11 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background:var(--ivory);-webkit-text-size-adjust:100%}
   body{
     margin:0;
+    min-height:100vh;
+    min-height:100dvh;
     font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
     background:var(--ivory);
     color:var(--ink);
@@ -291,6 +316,17 @@
     .more-actions .btn{width:100%}
     .footer-top{flex-direction:column;gap:20px}
   }
+  /* ---------- PWA: standalone(앱 모드) 보정 ---------- */
+  @supports (padding: env(safe-area-inset-top)){
+    .site-header{padding-top:env(safe-area-inset-top)}
+  }
+  @supports (padding: env(safe-area-inset-bottom)){
+    .footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  }
+  @media (display-mode: standalone){
+    html{overscroll-behavior-y:none}
+    body{-webkit-tap-highlight-color:transparent}
+  }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
@@ -352,6 +388,7 @@
           <div class="cover-actions">
             <button type="button" class="btn btn-light" id="startBtn">📖 동화 펼치기</button>
             <button type="button" class="btn btn-outline-night" id="coverAutoBtn">🔊 전체 자동 재생으로 듣기</button>
+            <button type="button" class="btn btn-install" data-pwa-install>📱 앱으로 설치하기</button>
           </div>
           <ul class="cover-meta">
             <li>7장면</li>
@@ -415,6 +452,7 @@
         </div>
         <div class="more-actions">
           <a class="btn btn-primary" href="index.html#free">무료 콘텐츠 보러 가기</a>
+          <button type="button" class="btn btn-install" data-pwa-install>📱 앱으로 설치하기</button>
           <a class="btn btn-ghost" href="index.html">쿠웅이 홈으로</a>
         </div>
       </div>
