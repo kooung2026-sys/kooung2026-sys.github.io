@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -37,8 +37,16 @@ const PRECACHE_URLS = [
   '/assets/free/preview/coloring_1_hello.webp',
   '/assets/free/preview/coloring_2_picnic.webp',
   '/assets/free/preview/coloring_3_star_pajama.webp',
+  '/assets/free/preview/coloring_4_egg.webp',
+  '/assets/free/preview/coloring_5_snack.webp',
+  '/assets/free/preview/coloring_6_snowman.webp',
+  '/assets/free/preview/coloring_7_umbrella.webp',
   '/assets/free/preview/wallpaper_day.webp',
   '/assets/free/preview/wallpaper_night.webp',
+  '/assets/free/preview/wallpaper_cloudnap.webp',
+  '/assets/free/preview/wallpaper_winter.webp',
+  '/assets/free/preview/wallpaper_picnic.webp',
+  '/assets/free/preview/wallpaper_dreamland.webp',
 
   // 그림동화 1편 — 그림 7장면 (원본 + 800px)
   '/assets/story/story1/scene1.webp',

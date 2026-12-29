@@ -12,7 +12,9 @@
 - `assets/img/og_cover.png` — 카카오톡·SNS 공유 미리보기 이미지 (1200×630)
 - `assets/img/` — 캐릭터·굿즈 이미지 (webp)
 - `assets/free/kuwoong_coloring_book.pdf` — 무료 색칠공부 도안 3종 (A4, 표지 포함 4쪽)
-- `assets/free/wallpaper/` — 휴대폰 배경화면 2종 (1080×1920 PNG)
+- `assets/free/kuwoong_coloring_book_vol2.pdf` — 무료 색칠공부 Vol.2 새 도안 4종 (A4, 표지 포함 5쪽)
+- `assets/free/coloring/` — 색칠공부 도안 7종 개별 고화질 PNG (coloring_1_hello ~ coloring_7_umbrella)
+- `assets/free/wallpaper/` — 휴대폰 배경화면 4종 (1080×1920 PNG) + PC·태블릿 배경화면 2종 (1920×1080 PNG)
 - `assets/free/preview/` — 홈페이지 미리보기용 썸네일 (webp)
 - `manifest.webmanifest` — PWA(홈 화면 앱 설치) 매니페스트 — 이름·아이콘·바로가기(그림동화 `/story.html?start=1`, 무료 색칠공부 `/#free`)
 - `sw.js` — Service Worker (핵심 페이지·아이콘·그림동화 그림/오디오를 미리 캐시해 빠른 실행·오프라인 지원). 정적 자산을 바꿨을 때는 파일 맨 위 `VERSION`을 올려 주세요.
