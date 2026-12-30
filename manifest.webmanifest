@@ -61,9 +61,9 @@
       ]
     },
     {
-      "name": "무료 색칠공부·배경화면",
-      "short_name": "색칠공부",
-      "description": "무료 색칠공부 도안 7종 PDF와 휴대폰·PC 배경화면 6종",
+      "name": "무료 배경화면",
+      "short_name": "배경화면",
+      "description": "휴대폰·PC·태블릿 배경화면 6종 무료 저장",
       "url": "/#free",
       "icons": [
         {
