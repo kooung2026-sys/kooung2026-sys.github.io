@@ -78,13 +78,22 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/story/story2/scene6.webp</image:loc>
+      <image:title>쿠웅이 그림동화 2편 — 치카포카! 쿠웅이의 뽀득뽀득 양치 대작전</image:title>
+      <image:caption>반짝반짝 빛나는 이빨로 뿌듯하게 활짝 웃는 쿠웅이와 거품 친구들</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/story/story2/scene1.webp</image:loc>
+      <image:title>쿠웅이 그림동화 2편 1장면 — 냠냠, 딸기 푸딩!</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/story/story1/scene7.webp</image:loc>
-      <image:title>쿠웅이 그림동화 — 별을 안고 자는 쿠웅이</image:title>
+      <image:title>쿠웅이 그림동화 1편 — 별을 안고 자는 쿠웅이</image:title>
       <image:caption>구름 침대 위에서 별을 안고 새근새근 잠든 아기 공룡 쿠웅이</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/story/story1/scene1.webp</image:loc>
-      <image:title>쿠웅이 그림동화 1장면 — 해가 지고 달이 떠요</image:title>
+      <image:title>쿠웅이 그림동화 1편 1장면 — 해가 지고 달이 떠요</image:title>
     </image:image>
   </url>
   <url>

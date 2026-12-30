@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.1.0';
+const VERSION = 'v1.2.0';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -71,7 +71,32 @@ const PRECACHE_URLS = [
   '/assets/audio/story1/scene4.mp3',
   '/assets/audio/story1/scene5.mp3',
   '/assets/audio/story1/scene6.mp3',
-  '/assets/audio/story1/scene7.mp3'
+  '/assets/audio/story1/scene7.mp3',
+
+  // 그림동화 2편 — 그림 7장면 (원본 + 800px)
+  '/assets/story/story2/scene1.webp',
+  '/assets/story/story2/scene1_800.webp',
+  '/assets/story/story2/scene2.webp',
+  '/assets/story/story2/scene2_800.webp',
+  '/assets/story/story2/scene3.webp',
+  '/assets/story/story2/scene3_800.webp',
+  '/assets/story/story2/scene4.webp',
+  '/assets/story/story2/scene4_800.webp',
+  '/assets/story/story2/scene5.webp',
+  '/assets/story/story2/scene5_800.webp',
+  '/assets/story/story2/scene6.webp',
+  '/assets/story/story2/scene6_800.webp',
+  '/assets/story/story2/scene7.webp',
+  '/assets/story/story2/scene7_800.webp',
+
+  // 그림동화 2편 — 쿠웅이 목소리 오디오 7장면
+  '/assets/audio/story2/scene1.mp3',
+  '/assets/audio/story2/scene2.mp3',
+  '/assets/audio/story2/scene3.mp3',
+  '/assets/audio/story2/scene4.mp3',
+  '/assets/audio/story2/scene5.mp3',
+  '/assets/audio/story2/scene6.mp3',
+  '/assets/audio/story2/scene7.mp3'
 ];
 
 self.addEventListener('install', (event) => {
