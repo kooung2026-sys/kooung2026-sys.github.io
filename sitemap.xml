@@ -116,6 +116,29 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kooung2026-sys.github.io/world.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/og_world.png</image:loc>
+      <image:title>쿠웅이랑 세계여행 — 10개국 인사말과 여권 도장 세계지도</image:title>
+      <image:caption>아기 공룡 쿠웅이와 함께 세계지도에서 10개국 인사말을 배우는 무료 세계여행</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/world/kr.webp</image:loc>
+      <image:title>대한민국 — 파스텔 한복 입은 쿠웅이와 경복궁</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/world/fr.webp</image:loc>
+      <image:title>프랑스 — 베레모 쿠웅이와 에펠탑</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/world/au.webp</image:loc>
+      <image:title>호주 — 탐험가 모자 쿠웅이와 시드니 오페라하우스</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kooung2026-sys.github.io/assets/free/kuwoong_coloring_book.pdf</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>

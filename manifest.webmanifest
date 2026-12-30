@@ -48,6 +48,19 @@
       ]
     },
     {
+      "name": "쿠웅이랑 세계여행",
+      "short_name": "세계여행",
+      "description": "세계지도에서 10개국 인사말과 여권 도장",
+      "url": "/world.html",
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "그림동화 『별을 안고 자는 쿠웅이』",
       "short_name": "그림동화",
       "description": "쿠웅이 목소리로 듣는 잠자리 그림동화 7장면",
