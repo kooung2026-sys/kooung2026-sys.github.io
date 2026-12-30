@@ -306,6 +306,9 @@
   .btn-soft:hover{background:#DFF2E7;border-color:#BFE1CF}
   .btn-play{background:linear-gradient(135deg,#FFE1C9 0%,#FFD2B4 100%);color:#7A4423;border-color:#F8C6A4;padding:14px 24px;font-size:1rem;box-shadow:0 8px 20px rgba(245,158,92,.18)}
   .btn-play:hover{background:#FFC9A5}
+  .btn-world{background:linear-gradient(135deg,#DDF1FF 0%,#BCE1FA 100%);color:#1B5A85;border-color:#A3D5F3;padding:14px 24px;font-size:1rem;box-shadow:0 8px 20px rgba(61,143,200,.22)}
+  .btn-world:hover{background:#A8D8F5}
+  .hero-primary{display:flex;flex-wrap:wrap;gap:12px;width:100%}
   .btn-block{width:100%;margin-top:14px;padding:13px 20px;font-size:.98rem}
 
   /* ---------- hero ---------- */
@@ -319,7 +322,7 @@
   .hero h1 .hl{position:relative;display:inline-block;z-index:0;color:var(--green-700)}
   .hero h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.08em;height:.26em;background:var(--peach-soft);border-radius:99px;z-index:-1}
   .hero .lead{margin:0 0 30px;font-size:1.12rem;color:#5B6C63;max-width:34em}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px;align-items:center}
   .hero-facts{display:flex;gap:30px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
   .hero-facts li{display:flex;flex-direction:column}
   .hero-facts strong{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
@@ -551,6 +554,8 @@
     .hero{padding:40px 0 60px}
     .hero .lead{font-size:1.02rem}
     .hero-actions{margin-bottom:30px}
+    .hero-primary{display:grid;grid-template-columns:1fr;gap:10px}
+    .hero-primary .btn{width:100%;padding:15px 20px;font-size:1.04rem}
     .hero-facts{gap:20px}
     .hero-facts strong{font-size:1.15rem}
     .hero-card{border-radius:34px;padding:12px}
@@ -652,7 +657,10 @@
         <h1>안녕, 나는<br><span class="hl">쿠웅이</span>야!</h1>
         <p class="lead">노래하고 춤추는 아기 공룡, 쿠웅이. 매일 저녁 6시, 유튜브와 틱톡에서 쿠웅이의 작고 따뜻한 세상을 만나요.</p>
         <div class="hero-actions">
-          <a class="btn btn-play" href="play.html">🎨 키즈 놀이터에서 놀기</a>
+          <div class="hero-primary">
+            <a class="btn btn-play" href="play.html">🎨 키즈 놀이터에서 놀기</a>
+            <a class="btn btn-world" href="world.html">🌍 쿠웅이랑 세계여행</a>
+          </div>
           <a class="btn btn-primary" href="#goods">굿즈 미리보기</a>
           <a class="btn btn-ghost" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer">유튜브에서 만나기</a>
           <button type="button" class="btn btn-install" data-pwa-install>📱 앱으로 설치하기</button>
