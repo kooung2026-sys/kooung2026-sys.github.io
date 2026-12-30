@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.3.0';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -11,6 +11,7 @@ const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/story.html',
+  '/play.html',
   '/manifest.webmanifest',
   '/assets/pwa.css',
   '/assets/pwa.js',
@@ -96,7 +97,26 @@ const PRECACHE_URLS = [
   '/assets/audio/story2/scene4.mp3',
   '/assets/audio/story2/scene5.mp3',
   '/assets/audio/story2/scene6.mp3',
-  '/assets/audio/story2/scene7.mp3'
+  '/assets/audio/story2/scene7.mp3',
+
+  // 키즈 놀이터(play.html) — 도안·친구·배경화면
+  '/assets/kids/logo_face.webp',
+  '/assets/kids/coloring_egg.png',
+  '/assets/kids/coloring_snack.png',
+  '/assets/kids/coloring_snowman.png',
+  '/assets/kids/coloring_umbrella.png',
+  '/assets/kids/thumb_egg.webp',
+  '/assets/kids/thumb_snack.webp',
+  '/assets/kids/thumb_snowman.webp',
+  '/assets/kids/thumb_umbrella.webp',
+  '/assets/kids/friend_kuwoong.webp',
+  '/assets/kids/friend_ttori.webp',
+  '/assets/kids/friend_rongi.webp',
+  '/assets/kids/friend_padagi.webp',
+  '/assets/kids/wp_cloudnap.jpg',
+  '/assets/kids/wp_winter.jpg',
+  '/assets/kids/wp_picnic.jpg',
+  '/assets/kids/wp_dreamland.jpg'
 ];
 
 self.addEventListener('install', (event) => {

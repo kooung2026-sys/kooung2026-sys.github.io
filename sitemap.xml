@@ -97,6 +97,25 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kooung2026-sys.github.io/play.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/og_play.png</image:loc>
+      <image:title>쿠웅이 키즈 놀이터 — 무료 색칠놀이·단어 스도쿠 20단계·단어 연결 20라운드·습관 스티커</image:title>
+      <image:caption>아기 공룡 쿠웅이와 손가락으로 칠하고 낱말을 맞히는 무료 키즈 놀이터</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/kids/coloring_egg.png</image:loc>
+      <image:title>쿠웅이 색칠놀이 도안 — 공룡 알과 쿠웅이</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/kids/coloring_snack.png</image:loc>
+      <image:title>쿠웅이 색칠놀이 도안 — 맛있는 간식 시간</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kooung2026-sys.github.io/assets/free/kuwoong_coloring_book.pdf</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
