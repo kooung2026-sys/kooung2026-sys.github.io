@@ -145,8 +145,8 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/img/og_songs.png</image:loc>
-      <image:title>쿠웅이 동요방 — 쿠웅이 오리지널 동요 6곡 연속듣기와 큰 글씨 가사지</image:title>
-      <image:caption>아기 공룡 쿠웅이와 함께 따라 부르는 오리지널 한국어 동요 6곡</image:caption>
+      <image:title>쿠웅이 동요방 — 쿠웅이 오리지널 동요 7곡 연속듣기와 큰 글씨 가사지</image:title>
+      <image:caption>아기 공룡 쿠웅이와 함께 따라 부르는 오리지널 한국어 동요 7곡</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/songs/cover-hello.webp</image:loc>
@@ -163,6 +163,10 @@
     <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/songs/cover-rap.webp</image:loc>
       <image:title>쿵짝쿵짝 쿠웅이 랩! — 신나는 키즈 힙합 랩</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/songs/cover-melody-rap.webp</image:loc>
+      <image:title>쿠웅이 멜로디 랩 (애기들 버전) — 통통 튀는 110 BPM 멜로디 랩</image:title>
     </image:image>
   </url>
   <url>
