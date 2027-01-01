@@ -87,7 +87,7 @@
         { "@type": "ListItem", "position": 4, "item": { "@type": "AudioObject", "name": "무지개 색깔 노래", "description": "빨강·주황·노랑·초록·파랑·보라 — 무지개 색깔 배우기 동요", "contentUrl": "https://kooung2026-sys.github.io/assets/audio/songs/song-colors.mp3?v=2", "encodingFormat": "audio/mpeg", "duration": "PT1M17S", "inLanguage": "ko-KR", "isAccessibleForFree": true } },
         { "@type": "ListItem", "position": 5, "item": { "@type": "AudioObject", "name": "반짝반짝 잘자요 송", "description": "오르골과 마림바가 반짝이는 포근한 자장가", "contentUrl": "https://kooung2026-sys.github.io/assets/audio/songs/song-lullaby.mp3?v=2", "encodingFormat": "audio/mpeg", "duration": "PT1M20S", "inLanguage": "ko-KR", "isAccessibleForFree": true } },
         { "@type": "ListItem", "position": 6, "item": { "@type": "AudioObject", "name": "쿵짝쿵짝 쿠웅이 랩!", "description": "공룡 발소리 쿵쿵쿵·냠냠 밥 먹기·사이좋게 놀기 — 쿠웅! 쿠웅! 따라 부르는 신나는 키즈 힙합 랩", "contentUrl": "https://kooung2026-sys.github.io/assets/audio/songs/song-rap.mp3?v=2", "encodingFormat": "audio/mpeg", "duration": "PT1M10S", "inLanguage": "ko-KR", "isAccessibleForFree": true } },
-        { "@type": "ListItem", "position": 7, "item": { "@type": "AudioObject", "name": "쿠웅이 멜로디 랩 (애기들 버전)", "description": "110 BPM 통통 튀는 부운스 리듬과 쉬운 한영 라임 — 쿠웅! 붐! 따라 부르는 아기 공룡 멜로디 랩", "contentUrl": "https://kooung2026-sys.github.io/assets/audio/songs/song-melody-rap.mp3?v=1", "encodingFormat": "audio/mpeg", "duration": "PT1M20S", "inLanguage": "ko-KR", "isAccessibleForFree": true } }
+        { "@type": "ListItem", "position": 7, "item": { "@type": "AudioObject", "name": "쿠웅이 멜로디 랩 (애기들 버전)", "description": "110 BPM 통통 튀는 바운스 리듬과 쉬운 한영 라임 — 쿠웅! 붐! 따라 부르는 아기 공룡 멜로디 랩", "contentUrl": "https://kooung2026-sys.github.io/assets/audio/songs/song-melody-rap.mp3?v=1", "encodingFormat": "audio/mpeg", "duration": "PT1M20S", "inLanguage": "ko-KR", "isAccessibleForFree": true } }
       ]
     }
   ]
@@ -688,11 +688,10 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       <span><strong>쿠웅이 그림동화</strong><small>쿠웅이 목소리로 듣는 오디오 그림동화</small></span>
       <span class="more-arrow" aria-hidden="true">→</span>
     </a>
-    <div class="more-link more-soon" role="note">
+    <a class="more-link" href="https://www.instagram.com/kuwoong2026/" target="_blank" rel="noopener noreferrer">
       <span class="more-ico" aria-hidden="true">📷</span>
-      <span><strong>인스타그램 · 준비 중</strong><small>@kuwoong2026 곧 만나요!</small></span>
-      <span class="more-arrow" aria-hidden="true">⏳</span>
-    </div>
+      <span><strong>인스타그램</strong><small>@kuwoong2026</small></span>
+      <span class="more-arrow" aria-hidden="true">↗</span></a>
   </nav>
 
   <p class="foot">© 2026 Kuwoong. All rights reserved.<br>쿠웅이 동요방 · 무료 오리지널 동요 7곡</p>
@@ -863,7 +862,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       title: '쿠웅이 멜로디 랩 (애기들 버전)',
       short: '멜로디 랩',
       tag: '멜로디 랩',
-      desc: '110 BPM 밝고 통통 튀는 부운스 리듬, 쉬운 한영 라임으로 따라 부르는 아기 공룡 쿠웅이 랩.',
+      desc: '110 BPM 밝고 통통 튀는 바운스 리듬, 쉬운 한영 라임으로 따라 부르는 아기 공룡 쿠웅이 랩.',
       tip: "\"쿠웅! 붐!\" 할 때 손뼉을 짝짝 맞추며 크게 따라 외쳐 봐요. '손뼉 짝짝 팝 팝 팝'에서는 신나게 박수를 쳐요!",
       src: 'assets/audio/songs/song-melody-rap.mp3?v=1',
       cover: 'assets/songs/cover-melody-rap.webp',
@@ -938,7 +937,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       if (!raw) { return; }
       var p = JSON.parse(raw);
       if (p && typeof p.continuous === 'boolean') { continuous = p.continuous; }
-      if (p && typeof p.repeatOne === 'boolean') { repeatOne = p.repeatOne; }
+      if (p && typeof p.repeatOne === 'boolean') { repeatOne = p.repeatOne; } if (continuous && repeatOne) { repeatOne = false; }
     } catch (err) {}
   }
   function savePrefs() {
@@ -1293,13 +1292,13 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   playAllBtn.addEventListener('click', playAll);
 
   function toggleContinuous() {
-    continuous = !continuous;
+    continuous = !continuous; if (continuous) { repeatOne = false; }
     savePrefs();
     updateTogglesUI();
     toast(continuous ? T('전곡 연속재생을 켰어요. 다음 곡이 저절로 이어져요.') : T('전곡 연속재생을 껐어요. 한 곡이 끝나면 멈춰요.'));
   }
   function toggleRepeat() {
-    repeatOne = !repeatOne;
+    repeatOne = !repeatOne; if (repeatOne) { continuous = false; }
     savePrefs();
     updateTogglesUI();
     toast(repeatOne ? T('한 곡 반복을 켰어요. 지금 곡만 계속 반복해요.') : T('한 곡 반복을 껐어요.'));
