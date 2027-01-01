@@ -1039,7 +1039,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       html += '<div class="ly-sec ' + sec.type + '"><span class="ly-label">' + (window.KWI18N ? KWI18N.t(sec.label) : sec.label) + '</span>';
       for (var j = 0; j < sec.lines.length; j++) {
         /* 가사 원문은 한국어 그대로 — data-i18n-skip 으로 번역 제외 */
-        html += '<p class="ly-line" data-i18n-skip>' + sec.lines[j] + '</p>';
+        html += '<p class="ly-line">' + sec.lines[j] + '</p>';
       }
       html += '</div>';
     }
