@@ -569,7 +569,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
 
   <div class="grid-main">
 
-    <p class="lang-note">🇰🇷 한국어로 부른 노래 · 가사도 한국어예요</p>
+    <p class="lang-note">🇰🇷 노래는 한국어로 부르고, 가사는 선택한 언어로 보여요</p>
 
   <!-- ================= 1. 지금 듣는 동요 (플레이어) ================= -->
     <section class="card player-card" id="playerCard" aria-labelledby="npTitle">
@@ -1382,7 +1382,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
 
   /* 언어가 바뀌면 화면 문구를 새 언어로 다시 그립니다 */
   document.addEventListener('kw:lang', function () {
-    if (!started) { return; }
+    /* 재생 전에도 곡 제목·목록·가사를 새 언어로 다시 그린다 */
     renderPlaylist();
     renderLyrics();
     renderStickers();
