@@ -409,6 +409,9 @@ main.wrap{ padding-top:10px; padding-bottom:calc(30px + env(safe-area-inset-bott
 .more-link strong{ display:block; font-family:var(--font-title); font-weight:400; font-size:16.5px; line-height:1.25; }
 .more-link small{ display:block; font-size:12.5px; color:var(--muted); line-height:1.35; }
 .more-arrow{ margin-left:auto; font-family:var(--font-title); font-size:18px; color:var(--muted); flex:none; }
+.more-soon{ opacity:.8; cursor:default; border:1.5px dashed #E0D6C2; background:repeating-linear-gradient(135deg,#FFFDF8 0 12px,#FBF7EE 12px 24px); box-shadow:none; }
+.more-soon:active{ transform:none; }
+.more-soon .more-ico{ background:#F3EADB; color:#8A7A5E; }
 
 .site-foot{ margin:18px 0 0; text-align:center; font-size:11.5px; color:#8A9B91; line-height:1.5; }
 
@@ -744,7 +747,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     <h3>쿠웅이 더 만나기</h3>
     <a class="more-link" href="play.html">
       <span class="more-ico" aria-hidden="true">🎨</span>
-      <span><strong>쿠웅이 키즈 놀이터</strong><small>색칠놀이 · 단어 스도쿠 · 단어 연결 · 습관 스티커</small></span>
+      <span><strong>쿠웅이 키즈 놀이터</strong><small>색칠놀이 · 틀린그림 찾기 · 단어 스도쿠 · 단어 연결 · 습관 스티커</small></span>
       <span class="more-arrow" aria-hidden="true">→</span>
     </a>
     <a class="more-link" href="./">
@@ -756,9 +759,14 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
       <span class="more-ico" aria-hidden="true">
         <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5v-5z"/></svg>
       </span>
-      <span><strong>유튜브 @kuwoong2026</strong><small>매일 저녁 6시, 쿠웅이 동요와 율동</small></span>
+      <span><strong>유튜브 @kuwoong2026</strong><small>매일 저녁 7시, 쿠웅이 동요와 율동</small></span>
       <span class="more-arrow" aria-hidden="true">→</span>
     </a>
+    <div class="more-link more-soon" role="note">
+      <span class="more-ico" aria-hidden="true">📷</span>
+      <span><strong>인스타그램 · 준비 중</strong><small>@kuwoong2026 곧 만나요!</small></span>
+      <span class="more-arrow" aria-hidden="true">⏳</span>
+    </div>
   </section>
 
   <p class="site-foot">© 쿠웅이 Kuwoong · 쿠웅이랑 세계여행 1차 10개국 (목표 30개국)</p>

@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.6.1';
+const VERSION = 'v1.7.0';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -109,6 +109,14 @@ const PRECACHE_URLS = [
   '/assets/audio/story2/scene5.mp3',
   '/assets/audio/story2/scene6.mp3',
   '/assets/audio/story2/scene7.mp3',
+
+  // 키즈 놀이터(play.html) — 틀린그림 찾기 3스테이지 (원본/다른 그림)
+  '/assets/games/spot/stage1-a.webp',
+  '/assets/games/spot/stage1-b.webp',
+  '/assets/games/spot/stage2-a.webp',
+  '/assets/games/spot/stage2-b.webp',
+  '/assets/games/spot/stage3-a.webp',
+  '/assets/games/spot/stage3-b.webp',
 
   // 키즈 놀이터(play.html) — 도안·친구·배경화면
   '/assets/kids/logo_face.webp',

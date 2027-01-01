@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://kooung2026-sys.github.io/story.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -98,13 +98,18 @@
   </url>
   <url>
     <loc>https://kooung2026-sys.github.io/play.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/img/og_play.png</image:loc>
-      <image:title>쿠웅이 키즈 놀이터 — 무료 색칠놀이·단어 스도쿠 20단계·단어 연결 20라운드·습관 스티커</image:title>
-      <image:caption>아기 공룡 쿠웅이와 손가락으로 칠하고 낱말을 맞히는 무료 키즈 놀이터</image:caption>
+      <image:title>쿠웅이 키즈 놀이터 — 무료 색칠놀이·틀린그림 찾기·단어 스도쿠 20단계·단어 연결 20라운드·습관 스티커</image:title>
+      <image:caption>아기 공룡 쿠웅이와 손가락으로 칠하고 틀린 그림을 찾고 낱말을 맞히는 무료 키즈 놀이터</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/games/spot/stage1-b.webp</image:loc>
+      <image:title>쿠웅이 틀린그림 찾기 스테이지 1 — 다른 그림</image:title>
+      <image:caption>두 그림에서 다른 곳 4곳을 찾는 어린이 관찰력 놀이</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/kids/coloring_egg.png</image:loc>
