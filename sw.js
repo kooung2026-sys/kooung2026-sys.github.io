@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.5.1';
+const VERSION = 'v1.5.2';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -153,12 +153,13 @@ const PRECACHE_URLS = [
   '/assets/world/flag_th.webp',
   '/assets/world/countries.js',
 
-  // 동요방(songs.html) — 곡 커버 5장 (MP3 5곡은 용량이 커서 재생할 때 런타임 캐시로 받아요)
+  // 동요방(songs.html) — 곡 커버 6장 (MP3 6곡은 용량이 커서 재생할 때 런타임 캐시로 받아요)
   '/assets/songs/cover-hello.webp',
   '/assets/songs/cover-brush.webp',
   '/assets/songs/cover-numbers.webp',
   '/assets/songs/cover-colors.webp',
-  '/assets/songs/cover-lullaby.webp'
+  '/assets/songs/cover-lullaby.webp',
+  '/assets/songs/cover-rap.webp'
 ];
 
 self.addEventListener('install', (event) => {
