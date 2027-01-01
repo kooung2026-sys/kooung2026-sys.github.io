@@ -20,6 +20,7 @@
 - `manifest.webmanifest` — PWA(홈 화면 앱 설치) 매니페스트 — 이름·아이콘·바로가기(그림동화 `/story.html?start=1`, 무료 색칠공부 `/#free`)
 - `sw.js` — Service Worker (핵심 페이지·아이콘·그림동화 그림/오디오를 미리 캐시해 빠른 실행·오프라인 지원). 정적 자산을 바꿨을 때는 파일 맨 위 `VERSION`을 올려 주세요.
 - `assets/pwa.css`, `assets/pwa.js` — 「📱 앱으로 설치하기」 버튼·안내 모달·설치 배너(아이폰은 공유 → 홈 화면에 추가 2단계 안내, 안드로이드는 설치 프롬프트)
+- `assets/js/i18n.js`, `assets/js/i18n-*.js` — **4개국어(KR·EN·JP·ES) 전환 엔진과 페이지별 번역 사전**. `?lang=ko|en|ja|es` 쿼리, `localStorage(kuwoong_lang_v1)` 저장, 첫 방문은 브라우저 언어(ja→JP, es→ES, en→EN, 그 외 KR) 자동 감지. 문구를 고칠 때는 각 페이지의 `i18n-<page>.js` 사전에서 한국어 원문 키를 찾아 [영어, 일본어, 스페인어]를 함께 고칩니다. `data-i18n-skip` 요소(동요 가사 원문 등)는 번역하지 않습니다.
 - `assets/icons/` — 앱 아이콘 (`apple-touch-icon.png` 180×180, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `favicon-32.png`, iOS 실행 화면 `splash/`)
 - `.nojekyll` — GitHub Pages 의 Jekyll 처리 건너뛰기
 

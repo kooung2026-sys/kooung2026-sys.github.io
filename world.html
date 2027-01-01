@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko" data-wide data-pwa-nofloat>
 <head>
+  <!--Googletag(gtag.js)-->
+  <script  async  src="https://www.googletagmanager.com/gtag/js?id=G-5WB2662ZWF"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function  gtag(){dataLayer.push(arguments);}
+    gtag('js',new  Date());
+    gtag('config','G-5WB2662ZWF');
+  </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>쿠웅이랑 세계여행 | 10개국 인사말·여권 도장 세계지도 | Kuwoong</title>
@@ -529,13 +537,46 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
 @media (max-width:350px){
   .passport-pill .pp-goal{ display:none; }
 }
+@media (max-width:560px){
+  html:not([data-lang="ko"]) .passport-pill .pp-goal{ display:none; }
+  html:not([data-lang="ko"]) .top-nav .pill-link{ padding:0 8px 0 5px; font-size:11.5px; }
+  html:not([data-lang="ko"]) .passport-pill{ padding:0 9px 0 6px; font-size:12.5px; gap:4px; }
+}
 @media (min-width:960px){
   .country-grid{ grid-template-columns:repeat(5, minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion:reduce){
   *{ animation-duration:.001s !important; transition-duration:.001s !important; }
 }
+  /* ---------- 언어 전환 (KR | EN | JP | ES) ---------- */
+  .lang-switch{display:inline-flex;align-items:center;gap:0;min-height:42px;padding:3px;border-radius:999px;border:1px solid #CFE3D8;background:#fff;flex:none;box-shadow:0 4px 10px -6px rgba(47,64,56,.18);transition:border-color .15s ease}
+  .lang-switch:hover{border-color:#7BC9AC}
+  .lang-switch .ls-opt{display:grid;place-items:center;min-width:32px;height:34px;padding:0 6px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:.78rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#7C8B83;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .15s ease,color .15s ease}
+  .lang-switch .ls-opt:hover{color:#2E6B54}
+  html[data-lang="ko"] .lang-switch .ls-opt[data-lang="ko"],
+  html[data-lang="en"] .lang-switch .ls-opt[data-lang="en"],
+  html[data-lang="ja"] .lang-switch .ls-opt[data-lang="ja"],
+  html[data-lang="es"] .lang-switch .ls-opt[data-lang="es"]{background:#2E6B54;color:#fff}
+  /* 일본어는 단어 중간에서도 줄이 바뀌게(한국어용 keep-all 보정), 스페인어는 긴 버튼 문구 줄바꿈 허용 */
+  html[data-lang="ja"] body, html[data-lang="ja"] body *{word-break:normal}
+  html[data-lang="es"] body{overflow-wrap:break-word}
+  html[data-lang="es"] .btn, html[data-lang="es"] .clay-btn, html[data-lang="es"] .pill-link, html[data-lang="es"] .home-link, html[data-lang="es"] .nav-btn, html[data-lang="es"] .play-banner-cta, html[data-lang="es"] .play-chips span, html[data-lang="es"] .story-tab, html[data-lang="es"] .more-link, html[data-lang="es"] .cc-meta, html[data-lang="es"] .link-pill, html[data-lang="es"] .pill{white-space:normal}
+  .lang-switch .ls-opt:active{transform:translateY(1px)}
+  .lang-switch .ls-opt:focus-visible{outline:2px solid #2E6B54;outline-offset:2px}
+  @media (max-width:420px){
+    .lang-switch{padding:2px;min-height:40px}
+    .lang-switch .ls-opt{min-width:27px;height:34px;font-size:.72rem;padding:0 3px}
+  }
+  .top-in .top-title{ min-width:0; flex:1 1 auto; }
+  .top-in .lang-switch{ margin-left:auto; }
 </style>
+<script>
+/* 언어 조기 적용(깜빡임 방지): ?lang=ko|en|ja|es > 저장값(localStorage) > 브라우저 언어(ja·es·en, 그 외 한국어) */
+(function(){try{var K='kuwoong_lang_v1',L=['ko','en','ja','es'],l=null,q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q){q=String(q).toLowerCase();if(q==='kr')q='ko';if(q==='jp')q='ja';if(L.indexOf(q)>-1){l=q;try{localStorage.setItem(K,q);}catch(e){}}}if(!l){var s=null;try{s=localStorage.getItem(K);}catch(e){}if(L.indexOf(s)>-1)l=s;}if(!l){var n=String(navigator.language||'ko').toLowerCase();l=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('en')===0?'en':'ko';}document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);}catch(e){document.documentElement.setAttribute('data-lang','ko');}})();
+</script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/i18n-common.js"></script>
+<script src="/assets/js/i18n-world.js"></script>
 </head>
 <body>
 
@@ -562,6 +603,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
       <h1>쿠웅이랑 세계여행</h1>
       <p>지도 핀을 콕 눌러 나라 인사를 들어 봐요!</p>
     </div>
+    <div class="lang-switch" data-lang-toggle role="group" aria-label="언어 선택"><button type="button" class="ls-opt" data-lang="ko" aria-pressed="true">KR</button><button type="button" class="ls-opt" data-lang="en" aria-pressed="false">EN</button><button type="button" class="ls-opt" data-lang="ja" aria-pressed="false">JP</button><button type="button" class="ls-opt" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
 </header>
 
@@ -805,6 +847,12 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
   function $(id) { return document.getElementById(id); }
   function isVisited(code) { return state.visited.indexOf(code) !== -1; }
 
+  /* ---------- 4개국어 도우미 (KR/EN/JA/ES) ---------- */
+  function tt(key){ return window.KWI18N ? KWI18N.t(key) : key; }
+  function T(key, vars){ return window.KWI18N ? KWI18N.fmt(key, vars) : key; }
+  function cn(c){ return tt(c.name); }
+  function cc(c){ return tt(c.continentName); }
+
   // ---------- 저장 ----------
   function loadState() {
     try {
@@ -845,10 +893,10 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     COUNTRIES.forEach(function (c) {
       var left = (c.pin[0] / MAP_W * 100).toFixed(3);
       var top = (c.pin[1] / MAP_H * 100).toFixed(3);
-      html += '<button type="button" class="pin" data-code="' + c.code + '" aria-label="' + c.name + ' 핀 열기" ' +
+      html += '<button type="button" class="pin" data-code="' + c.code + '" aria-label="' + T('{n} 핀 열기', { n: cn(c) }) + '" ' +
         'style="left:' + left + '%;top:' + top + '%;--accent:' + c.accent + ';--tint:' + c.tint + '">' +
         '<span class="pin-dot" aria-hidden="true"><img src="assets/world/flag_' + c.code + '.webp" alt="" width="30" height="30">' + stars + '</span>' +
-        '<span class="pin-name">' + c.name + '</span>' +
+        '<span class="pin-name">' + cn(c) + '</span>' +
         '</button>';
     });
     box.innerHTML = html;
@@ -862,7 +910,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
       var n = ct.id === 'all' ? TOTAL : COUNTRIES.filter(function (c) { return c.continent === ct.id; }).length;
       var on = state.filter === ct.id;
       html += '<button type="button" role="tab" class="chip' + (on ? ' is-on' : '') + '" data-cont="' + ct.id + '" ' +
-        'aria-selected="' + (on ? 'true' : 'false') + '">' + ct.name + ' <small>' + n + '</small></button>';
+        'aria-selected="' + (on ? 'true' : 'false') + '">' + tt(ct.name) + ' <small>' + n + '</small></button>';
     });
     box.innerHTML = html;
   }
@@ -875,14 +923,14 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
       var vis = isVisited(c.code);
       var hide = state.filter !== 'all' && c.continent !== state.filter;
       html += '<button type="button" class="cc' + (vis ? ' is-visited' : '') + (hide ? ' is-hide' : '') + '" data-code="' + c.code + '" ' +
-        'style="--accent:' + c.accent + ';--tint:' + c.tint + '" aria-label="' + c.name + ' 자세히 보기">' +
-        '<span class="cc-img"><img class="cc-photo" src="assets/world/' + c.code + '_t.webp" alt="' + c.name + '에서 인사하는 쿠웅이" width="420" height="420" loading="lazy">' +
+        'style="--accent:' + c.accent + ';--tint:' + c.tint + '" aria-label="' + T('{n} 자세히 보기', { n: cn(c) }) + '">' +
+        '<span class="cc-img"><img class="cc-photo" src="assets/world/' + c.code + '_t.webp" alt="' + T('{n}에서 인사하는 쿠웅이', { n: cn(c) }) + '" width="420" height="420" loading="lazy">' +
         '<img class="cc-flag" src="assets/world/flag_' + c.code + '.webp" alt="" width="34" height="34">' +
-        '<span class="cc-check" aria-hidden="true">★ 도장</span></span>' +
+        '<span class="cc-check" aria-hidden="true">' + tt('★ 도장') + '</span></span>' +
         '<span class="cc-body">' +
-        '<span class="cc-name">' + c.name + '</span>' +
-        '<span class="cc-meta">' + c.continentName + ' · 수도 ' + c.capital + '</span>' +
-        '<span class="cc-greet"><b>' + c.greeting + '</b>' + (c.pron.replace(/[!！]/g, '') === c.greeting.replace(/[!！]/g, '') ? '' : '<span>' + c.pron + '</span>') + '</span>' +
+        '<span class="cc-name">' + cn(c) + '</span>' +
+        '<span class="cc-meta">' + T('{c} · 수도 {cap}', { c: cc(c), cap: tt(c.capital) }) + '</span>' +
+        '<span class="cc-greet"><b>' + c.greeting + '</b>' + (c.pron.replace(/[!！]/g, '') === c.greeting.replace(/[!！]/g, '') ? '' : '<span>' + tt(c.pron) + '</span>') + '</span>' +
         '</span></button>';
     });
     box.innerHTML = html;
@@ -896,9 +944,9 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
       var vis = isVisited(c.code);
       var rot = ROTS[c._i % ROTS.length];
       html += '<div class="slot' + (vis ? ' is-visited' : '') + (justCode === c.code ? ' just' : '') + '" style="--accent:' + c.accent + ';--tint:' + c.tint + ';--rot:' + rot + '">' +
-        '<button type="button" class="slot-btn" data-code="' + c.code + '" aria-label="' + c.name + (vis ? ' 도장 확인' : ' 도장 찍으러 가기') + '">' +
-        '<span class="slot-empty"><img class="se-flag" src="assets/world/flag_' + c.code + '.webp" alt="" width="26" height="26"><span class="se-name">' + c.name + '</span><span class="se-hint">도장 찍기</span></span>' +
-        '<span class="slot-stamp" aria-hidden="true"><img class="ss-flag" src="assets/world/flag_' + c.code + '.webp" alt="" width="24" height="24"><span class="ss-name">' + c.name + '</span><span class="ss-sub">VISITED ★</span></span>' +
+        '<button type="button" class="slot-btn" data-code="' + c.code + '" aria-label="' + T(vis ? '{n} 도장 확인' : '{n} 도장 찍으러 가기', { n: cn(c) }) + '">' +
+        '<span class="slot-empty"><img class="se-flag" src="assets/world/flag_' + c.code + '.webp" alt="" width="26" height="26"><span class="se-name">' + cn(c) + '</span><span class="se-hint">' + tt('도장 찍기') + '</span></span>' +
+        '<span class="slot-stamp" aria-hidden="true"><img class="ss-flag" src="assets/world/flag_' + c.code + '.webp" alt="" width="24" height="24"><span class="ss-name">' + cn(c) + '</span><span class="ss-sub">VISITED ★</span></span>' +
         '</button></div>';
     });
     grid.innerHTML = html;
@@ -919,13 +967,13 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     $('ppBar').setAttribute('aria-valuenow', String(n));
     $('ppBarFill').style.width = (n / TOTAL * 100) + '%';
     $('ppReset').hidden = n === 0;
-    var msg = '첫 도장을 찍어 보세요!';
-    if (n === 1) { msg = '첫 도장 완료! 여행을 시작했어요 ✈️'; }
-    else if (n > 1 && n < 5) { msg = '여행이 신나요! 다음 나라도 가 볼까요?'; }
-    else if (n >= 5 && n < TOTAL) { msg = '절반 넘었어요! 조금만 더 가요!'; }
-    else if (n === TOTAL) { msg = '10개국 완주! 30개국 여정도 기대해 주세요 🎉'; }
+    var msg = tt('첫 도장을 찍어 보세요!');
+    if (n === 1) { msg = tt('첫 도장 완료! 여행을 시작했어요 ✈️'); }
+    else if (n > 1 && n < 5) { msg = tt('여행이 신나요! 다음 나라도 가 볼까요?'); }
+    else if (n >= 5 && n < TOTAL) { msg = tt('절반 넘었어요! 조금만 더 가요!'); }
+    else if (n === TOTAL) { msg = tt('10개국 완주! 30개국 여정도 기대해 주세요 🎉'); }
     $('ppMsg').textContent = msg;
-    if (n === TOTAL && n > 0) { $('ppGoal').textContent = '10개국 완주! 목표 30개국'; }
+    $('ppGoal').textContent = (n === TOTAL && n > 0) ? tt('10개국 완주! 목표 30개국') : tt('목표 30개국');
   }
 
   function updateMarkers() {
@@ -990,10 +1038,10 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     var status = $('cdSpeechStatus');
     var btn = $('cdSpeak');
     var base = langBase(c.lang);
-    var lname = LANG_NAMES[base] || '현지';
-    var fallback = '“' + c.pron + '” 하고 소리 내어 따라 해 보세요!';
+    var lname = tt(LANG_NAMES[base] || '현지');
+    var fallback = T('“{p}” 하고 소리 내어 따라 해 보세요!', { p: tt(c.pron) });
     if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance === 'undefined') {
-      status.textContent = '이 브라우저에서는 소리를 들려줄 수 없어요. ' + fallback;
+      status.textContent = T('이 브라우저에서는 소리를 들려줄 수 없어요. {fb}', { fb: fallback });
       return;
     }
     var synth = window.speechSynthesis;
@@ -1005,7 +1053,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     if (!voice) { for (var j = 0; j < voices.length; j++) { if (norm(voices[j]).indexOf(base + '-') === 0) { voice = voices[j]; break; } } }
     if (!voice) { for (var k = 0; k < voices.length; k++) { if (norm(voices[k]) === base) { voice = voices[k]; break; } } }
     if (!voice && voices.length > 0) {
-      status.textContent = '이 기기에는 ' + lname + ' 목소리가 아직 없어요. ' + fallback;
+      status.textContent = T('이 기기에는 {l} 목소리가 아직 없어요. {fb}', { l: lname, fb: fallback });
       return;
     }
     try { synth.cancel(); } catch (e) {}
@@ -1018,28 +1066,28 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     u.onstart = function () {
       started = true;
       btn.classList.add('is-speaking');
-      status.textContent = '🔊 ' + lname + '로 인사하는 중...';
+      status.textContent = T('🔊 {l}로 인사하는 중...', { l: lname });
     };
     u.onend = function () {
       btn.classList.remove('is-speaking');
-      status.textContent = '다시 누르면 또 들려줘요!';
+      status.textContent = tt('다시 누르면 또 들려줘요!');
     };
     u.onerror = function () {
       btn.classList.remove('is-speaking');
-      if (!started) { status.textContent = '소리를 들려주지 못했어요. ' + fallback; }
+      if (!started) { status.textContent = T('소리를 들려주지 못했어요. {fb}', { fb: fallback }); }
     };
-    status.textContent = '🔊 ' + lname + '로 인사하는 중...';
+    status.textContent = T('🔊 {l}로 인사하는 중...', { l: lname });
     btn.classList.add('is-speaking');
     try { synth.speak(u); } catch (e) {
       btn.classList.remove('is-speaking');
-      status.textContent = '소리를 들려주지 못했어요. ' + fallback;
+      status.textContent = T('소리를 들려주지 못했어요. {fb}', { fb: fallback });
       return;
     }
     clearTimeout(speechTimer);
     speechTimer = setTimeout(function () {
       if (!started) {
         btn.classList.remove('is-speaking');
-        status.textContent = '이 기기에서는 ' + lname + ' 소리를 바로 들려주지 못했어요. ' + fallback;
+        status.textContent = T('이 기기에서는 {l} 소리를 바로 들려주지 못했어요. {fb}', { l: lname, fb: fallback });
       }
     }, 1300);
   }
@@ -1051,23 +1099,23 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     state.current = code;
     stopSpeech();
     $('cdImg').src = 'assets/world/' + c.code + '.webp';
-    $('cdImg').alt = c.name + '에서 인사하는 쿠웅이';
+    $('cdImg').alt = T('{n}에서 인사하는 쿠웅이', { n: cn(c) });
     $('cdImg').style.background = c.tint;
     $('cdFlag').src = 'assets/world/flag_' + c.code + '.webp';
-    $('cdName').textContent = c.name;
-    $('cdNameEn').textContent = c.nameEn + ' · ' + c.continentName;
+    $('cdName').textContent = cn(c);
+    $('cdNameEn').textContent = ((window.KWI18N && KWI18N.lang() !== 'ko') ? cc(c) : (c.nameEn + ' · ' + c.continentName));
     $('cdNative').textContent = c.greeting;
-    $('cdPron').textContent = c.pron;
-    $('cdMean').textContent = c.meaning;
-    $('cdCapital').textContent = c.capital;
-    $('cdFood').textContent = c.food;
-    $('cdLandmark').textContent = c.landmark;
-    $('cdTip').textContent = c.tip;
-    $('cdIntro').textContent = c.intro;
+    $('cdPron').textContent = tt(c.pron);
+    $('cdMean').textContent = tt(c.meaning);
+    $('cdCapital').textContent = tt(c.capital);
+    $('cdFood').textContent = tt(c.food);
+    $('cdLandmark').textContent = tt(c.landmark);
+    $('cdTip').textContent = tt(c.tip);
+    $('cdIntro').textContent = tt(c.intro);
     $('cdStampFlag').src = 'assets/world/flag_' + c.code + '.webp';
-    $('cdStampName').textContent = c.name;
+    $('cdStampName').textContent = cn(c);
     $('cdSpeechStatus').textContent = '';
-    $('cdSpeakLabel').textContent = '발음 듣기';
+    $('cdSpeakLabel').textContent = tt('발음 듣기');
     var card = $('cdCard');
     card.style.setProperty('--accent', c.accent);
     card.style.setProperty('--tint', c.tint);
@@ -1079,8 +1127,8 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     var next = COUNTRIES[(c._i + 1) % TOTAL];
     $('cdPrev').setAttribute('data-code', prev.code);
     $('cdNext').setAttribute('data-code', next.code);
-    $('cdPrevName').innerHTML = '<img src="assets/world/flag_' + prev.code + '.webp" alt="" width="20" height="20">' + prev.name;
-    $('cdNextName').innerHTML = next.name + '<img src="assets/world/flag_' + next.code + '.webp" alt="" width="20" height="20">';
+    $('cdPrevName').innerHTML = '<img src="assets/world/flag_' + prev.code + '.webp" alt="" width="20" height="20">' + cn(prev);
+    $('cdNextName').innerHTML = cn(next) + '<img src="assets/world/flag_' + next.code + '.webp" alt="" width="20" height="20">';
     syncModalVisited();
     var dlg = $('cd');
     if (!dlg.open) {
@@ -1100,7 +1148,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     $('cdHero').classList.toggle('is-visited', vis);
     var btn = $('cdStampBtn');
     btn.classList.toggle('is-done', vis);
-    btn.textContent = vis ? '✅ 도장 찍힘! 다시 눌러 볼까요?' : '🛂 여권 도장 쾅!';
+    btn.textContent = tt(vis ? '✅ 도장 찍힘! 다시 눌러 볼까요?' : '🛂 여권 도장 쾅!');
     var dlg = $('cd');
     dlg.setAttribute('data-vis', vis ? '1' : '0');
   }
@@ -1134,7 +1182,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
         void hero.offsetWidth;
         hero.classList.add('is-visited');
         pulseBtn($('cdStampBtn'));
-        toast(c.name + ' 도장은 이미 여권에 있어요!');
+        toast(T('{n} 도장은 이미 여권에 있어요!', { n: cn(c) }));
       }
       return;
     }
@@ -1150,7 +1198,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
       pulseBtn($('cdStampBtn'));
     }
     var n = state.visited.length;
-    toast(c.name + ' 도장 완료! ' + n + ' / ' + TOTAL + ' 나라');
+    toast(T('{n} 도장 완료! {c} / {t} 나라', { n: cn(c), c: n, t: TOTAL }));
   }
   function pulseBtn(btn) {
     if (!btn) { return; }
@@ -1211,17 +1259,17 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     $('ppReset').addEventListener('click', function () {
       var btn = this;
       if (!armed) {
-        armed = true; btn.classList.add('armed'); btn.textContent = '한 번 더 누르면 지워요';
+        armed = true; btn.classList.add('armed'); btn.textContent = tt('한 번 더 누르면 지워요');
         clearTimeout(armTimer);
-        armTimer = setTimeout(function () { armed = false; btn.classList.remove('armed'); btn.textContent = '도장 지우기'; }, 3000);
+        armTimer = setTimeout(function () { armed = false; btn.classList.remove('armed'); btn.textContent = tt('도장 지우기'); }, 3000);
         return;
       }
       armed = false; clearTimeout(armTimer);
-      btn.classList.remove('armed'); btn.textContent = '도장 지우기';
+      btn.classList.remove('armed'); btn.textContent = tt('도장 지우기');
       state.visited = [];
       saveState();
       updateAll();
-      toast('여권 도장을 모두 지웠어요. 처음부터 다시 여행해요!');
+      toast(tt('여권 도장을 모두 지웠어요. 처음부터 다시 여행해요!'));
     });
   }
 
@@ -1253,6 +1301,15 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     window.addEventListener('resize', checkMapScroll);
     // 폰트·이미지 로드 후 한 번 더
     window.addEventListener('load', checkMapScroll);
+    // 언어가 바뀌면 화면 문구를 새 언어로 다시 그림
+    document.addEventListener('kw:lang', function () {
+      renderPins();
+      renderFilters();
+      renderGrid();
+      renderPassport();
+      updateProgress();
+      if ($('cd').open && state.current) { openCountry(state.current); }
+    });
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
   else { init(); }

@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko" data-pwa-nofloat>
 <head>
+  <!--Googletag(gtag.js)-->
+  <script  async  src="https://www.googletagmanager.com/gtag/js?id=G-5WB2662ZWF"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function  gtag(){dataLayer.push(arguments);}
+    gtag('js',new  Date());
+    gtag('config','G-5WB2662ZWF');
+  </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>쿠웅이 그림동화 | 별을 안고 자는 쿠웅이 · 치카포카! 뽀득뽀득 양치 대작전 | Kuwoong</title>
@@ -385,7 +393,41 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
+  /* ---------- 언어 전환 (KR | EN | JP | ES) ---------- */
+  .lang-switch{display:inline-flex;align-items:center;gap:0;min-height:42px;padding:3px;border-radius:999px;border:1px solid #CFE3D8;background:#fff;flex:none;box-shadow:0 4px 10px -6px rgba(47,64,56,.18);transition:border-color .15s ease}
+  .lang-switch:hover{border-color:#7BC9AC}
+  .lang-switch .ls-opt{display:grid;place-items:center;min-width:32px;height:34px;padding:0 6px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:.78rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#7C8B83;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .15s ease,color .15s ease}
+  .lang-switch .ls-opt:hover{color:#2E6B54}
+  html[data-lang="ko"] .lang-switch .ls-opt[data-lang="ko"],
+  html[data-lang="en"] .lang-switch .ls-opt[data-lang="en"],
+  html[data-lang="ja"] .lang-switch .ls-opt[data-lang="ja"],
+  html[data-lang="es"] .lang-switch .ls-opt[data-lang="es"]{background:#2E6B54;color:#fff}
+  /* 일본어는 단어 중간에서도 줄이 바뀌게(한국어용 keep-all 보정), 스페인어는 긴 버튼 문구 줄바꿈 허용 */
+  html[data-lang="ja"] body, html[data-lang="ja"] body *{word-break:normal}
+  html[data-lang="es"] body{overflow-wrap:break-word}
+  html[data-lang="es"] .btn, html[data-lang="es"] .clay-btn, html[data-lang="es"] .pill-link, html[data-lang="es"] .home-link, html[data-lang="es"] .nav-btn, html[data-lang="es"] .play-banner-cta, html[data-lang="es"] .play-chips span, html[data-lang="es"] .story-tab, html[data-lang="es"] .more-link, html[data-lang="es"] .cc-meta, html[data-lang="es"] .link-pill, html[data-lang="es"] .pill{white-space:normal}
+  .lang-switch .ls-opt:active{transform:translateY(1px)}
+  .lang-switch .ls-opt:focus-visible{outline:2px solid #2E6B54;outline-offset:2px}
+  @media (max-width:420px){
+    .lang-switch{padding:2px;min-height:40px}
+    .lang-switch .ls-opt{min-width:27px;height:34px;font-size:.72rem;padding:0 3px}
+  }
+  .header-actions .lang-switch{flex:none}
+  @media (max-width: 640px){
+    .header-actions .btn-youtube{display:none}
+    .header-actions{gap:6px}
+  }
+  .lang-note{ display:none; align-items:center; gap:6px; margin:0 auto 12px; padding:6px 12px; border-radius:999px; background:#FFF1D6; color:#7A5410; font-size:12px; font-weight:700; line-height:1.3; width:fit-content; max-width:100%; }
+  html:not([data-lang="ko"]) .lang-note{ display:inline-flex; }
+  .cover .lang-note{ margin:0 auto 14px; }
 </style>
+<script>
+/* 언어 조기 적용(깜빡임 방지): ?lang=ko|en|ja|es > 저장값(localStorage) > 브라우저 언어(ja·es·en, 그 외 한국어) */
+(function(){try{var K='kuwoong_lang_v1',L=['ko','en','ja','es'],l=null,q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q){q=String(q).toLowerCase();if(q==='kr')q='ko';if(q==='jp')q='ja';if(L.indexOf(q)>-1){l=q;try{localStorage.setItem(K,q);}catch(e){}}}if(!l){var s=null;try{s=localStorage.getItem(K);}catch(e){}if(L.indexOf(s)>-1)l=s;}if(!l){var n=String(navigator.language||'ko').toLowerCase();l=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('en')===0?'en':'ko';}document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);}catch(e){document.documentElement.setAttribute('data-lang','ko');}})();
+</script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/i18n-common.js"></script>
+<script src="/assets/js/i18n-story.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -413,6 +455,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26.3 26.3 0 0 0 2 12a26.3 26.3 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26.3 26.3 0 0 0 22 12a26.3 26.3 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
         유튜브
       </a>
+      <div class="lang-switch" data-lang-toggle role="group" aria-label="언어 선택"><button type="button" class="ls-opt" data-lang="ko" aria-pressed="true">KR</button><button type="button" class="ls-opt" data-lang="en" aria-pressed="false">EN</button><button type="button" class="ls-opt" data-lang="ja" aria-pressed="false">JP</button><button type="button" class="ls-opt" data-lang="es" aria-pressed="false">ES</button></div>
     </div>
   </div>
 </header>
@@ -452,6 +495,7 @@
             <button type="button" class="btn btn-outline-night" id="coverAutoBtn">🔊 전체 자동 재생으로 듣기</button>
             <button type="button" class="btn btn-install" data-pwa-install>📱 앱으로 설치하기</button>
           </div>
+          <p class="lang-note">🇰🇷 한국어로 읽어 주는 그림동화 · 목소리도 한국어예요</p>
           <ul class="cover-meta">
             <li>7장면</li>
             <li>약 2분</li>
@@ -722,6 +766,42 @@
   var STORY = STORIES[currentId].scenes;
   var LAST = STORY.length - 1;
 
+  /* ---------- 4개국어 도우미 (KR/EN/JA/ES) ---------- */
+  function L(){ return (window.KWI18N && KWI18N.lang()) || 'ko'; }
+  function tt(key){ return window.KWI18N ? KWI18N.t(key) : key; }
+  function T(key, vars){ return window.KWI18N ? KWI18N.fmt(key, vars) : key; }
+  function locStory(id){
+    var base = STORIES[id];
+    var l = L();
+    if (l === 'ko') { return base; }
+    var d = window.KW_STORY_I18N && window.KW_STORY_I18N[id] && window.KW_STORY_I18N[id][l];
+    if (!d) { return base; }
+    return {
+      id: base.id, compact: base.compact, cover: base.cover,
+      titlePlain: d.titlePlain, badge: d.badge, titleHtml: d.titleHtml, sub: d.sub,
+      coverAlt: d.coverAlt, endMsg: d.endMsg,
+      scenes: base.scenes.map(function(sc, i){
+        var z = (d.scenes && d.scenes[i]) || {};
+        return { title: z.title || sc.title, text: z.text || sc.text, alt: z.alt || sc.alt, img: sc.img, audio: sc.audio };
+      })
+    };
+  }
+  function refreshStory(){
+    var d = locStory(currentId);
+    STORY = d.scenes;
+    LAST = STORY.length - 1;
+    coverArt.alt = d.coverAlt;
+    coverBadge.textContent = d.badge;
+    coverTitle.innerHTML = d.titleHtml;
+    coverTitle.classList.toggle('compact', !!d.compact);
+    coverSub.textContent = d.sub;
+    bookEnd.textContent = d.endMsg;
+    document.title = (window.KWI18N && L() !== 'ko') ? T('{t} | 쿠웅이 그림동화 | Kuwoong', { t: d.titlePlain }) : (d.titlePlain + ' | 쿠웅이 그림동화 | Kuwoong');
+    buildDots();
+    render();
+    syncPlayUI();
+  }
+
   var cover = document.getElementById('cover');
   var coverArt = document.getElementById('coverArt');
   var coverBadge = document.getElementById('coverBadge');
@@ -758,7 +838,7 @@
     STORY.forEach(function(s, i){
       var b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', (i + 1) + '장면: ' + s.title);
+      b.setAttribute('aria-label', T('{n}장면: {t}', { n: i + 1, t: s.title }));
       b.addEventListener('click', function(){ goTo(i); });
       dotsEl.appendChild(b);
     });
@@ -788,7 +868,7 @@
     sceneText.textContent = s.text;
     pageCount.textContent = (state.idx + 1) + ' / ' + STORY.length;
     prevBtn.disabled = (state.idx === 0);
-    nextBtn.textContent = (state.idx === LAST) ? '처음으로 ↺' : '다음 →';
+    nextBtn.textContent = tt((state.idx === LAST) ? '처음으로 ↺' : '다음 →');
     for (var i = 0; i < dotBtns.length; i++) {
       dotBtns[i].setAttribute('aria-current', i === state.idx ? 'true' : 'false');
     }
@@ -799,7 +879,7 @@
 
   function syncPlayUI(){
     listenBtn.classList.toggle('playing', state.playing);
-    listenLabel.textContent = state.playing ? '⏸ 잠깐 멈추기' : '🔊 쿠웅이 목소리로 듣기';
+    listenLabel.textContent = tt(state.playing ? '⏸ 잠깐 멈추기' : '🔊 쿠웅이 목소리로 듣기');
     listenBtn.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
   }
 
@@ -892,7 +972,7 @@
     state.autoplay = false;
     autoToggle.checked = false;
     currentId = id;
-    var d = cur();
+    var d = locStory(id);
     STORY = d.scenes;
     LAST = STORY.length - 1;
     state.idx = 0;
@@ -904,7 +984,7 @@
     coverTitle.classList.toggle('compact', !!d.compact);
     coverSub.textContent = d.sub;
     bookEnd.textContent = d.endMsg;
-    document.title = d.titlePlain + ' | 쿠웅이 그림동화 | Kuwoong';
+    document.title = (window.KWI18N && L() !== 'ko') ? T('{t} | 쿠웅이 그림동화 | Kuwoong', { t: d.titlePlain }) : (d.titlePlain + ' | 쿠웅이 그림동화 | Kuwoong');
 
     buildDots();
     resetProgress();
@@ -1046,6 +1126,8 @@
       }
     }
   }, { passive: true });
+
+  document.addEventListener('kw:lang', function () { refreshStory(); });
 
   // init from URL
   var params = new URLSearchParams(location.search);

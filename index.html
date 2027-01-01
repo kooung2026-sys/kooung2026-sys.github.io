@@ -23,6 +23,11 @@
 <meta name="apple-mobile-web-app-title" content="쿠웅이">
 <meta name="application-name" content="쿠웅이">
 <link rel="canonical" href="https://kooung2026-sys.github.io/">
+<link rel="alternate" hreflang="ko" href="https://kooung2026-sys.github.io/">
+<link rel="alternate" hreflang="en" href="https://kooung2026-sys.github.io/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://kooung2026-sys.github.io/?lang=ja">
+<link rel="alternate" hreflang="es" href="https://kooung2026-sys.github.io/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://kooung2026-sys.github.io/">
 <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -619,28 +624,46 @@
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
 
-  /* ---------- 동요방 · 언어 전환 (KR / EN) ---------- */
+  /* ---------- 동요방 · 언어 전환 (KR / EN / JP / ES) ---------- */
   .btn-songs{background:linear-gradient(135deg,#FFE3EC 0%,#F9C9DA 100%);color:#8A2F55;border-color:#F5B5CC;padding:14px 24px;font-size:1rem;box-shadow:0 8px 20px rgba(226,120,160,.22)}
   .btn-songs:hover{background:#F7BBD2}
   .songs-banner{background:linear-gradient(120deg,#FFEAF2 0%,#F1ECFF 100%);border-color:#F3D3E1}
   .songs-banner .play-banner-cta{background:#C2477C;box-shadow:0 10px 22px -12px rgba(194,71,124,.55)}
   .songs-banner .play-banner-art .pb-tile{border-color:#F3D9E6}
-  .lang-toggle{display:inline-flex;align-items:center;gap:0;min-height:44px;padding:3px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;flex:none;box-shadow:0 4px 10px -6px rgba(47,64,56,.18);transition:border-color .15s ease}
-  .lang-toggle:hover{border-color:var(--mint-400)}
-  .lang-toggle .lt-opt{display:grid;place-items:center;min-width:34px;height:36px;padding:0 6px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.03em;line-height:1;color:#7C8B83;transition:background .15s ease,color .15s ease}
-  html[data-lang="ko"] .lang-toggle .lt-opt[data-lang="ko"],
-  html[data-lang="en"] .lang-toggle .lt-opt[data-lang="en"]{background:var(--green-700);color:#fff}
-  .lang-toggle:active{transform:translateY(1px)}
+  /* ---------- 언어 전환 (KR | EN | JP | ES) ---------- */
+  .lang-switch{display:inline-flex;align-items:center;gap:0;min-height:42px;padding:3px;border-radius:999px;border:1px solid #CFE3D8;background:#fff;flex:none;box-shadow:0 4px 10px -6px rgba(47,64,56,.18);transition:border-color .15s ease}
+  .lang-switch:hover{border-color:#7BC9AC}
+  .lang-switch .ls-opt{display:grid;place-items:center;min-width:32px;height:34px;padding:0 6px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:.78rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#7C8B83;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .15s ease,color .15s ease}
+  .lang-switch .ls-opt:hover{color:#2E6B54}
+  html[data-lang="ko"] .lang-switch .ls-opt[data-lang="ko"],
+  html[data-lang="en"] .lang-switch .ls-opt[data-lang="en"],
+  html[data-lang="ja"] .lang-switch .ls-opt[data-lang="ja"],
+  html[data-lang="es"] .lang-switch .ls-opt[data-lang="es"]{background:#2E6B54;color:#fff}
+  /* 일본어는 단어 중간에서도 줄이 바뀌게(한국어용 keep-all 보정), 스페인어는 긴 버튼 문구 줄바꿈 허용 */
+  html[data-lang="ja"] body, html[data-lang="ja"] body *{word-break:normal}
+  html[data-lang="es"] body{overflow-wrap:break-word}
+  html:not([data-lang="ko"]) .main-nav ul{flex-wrap:nowrap}
+  html:not([data-lang="ko"]) .main-nav a{white-space:nowrap}
+  html[data-lang="es"] .btn, html[data-lang="es"] .clay-btn, html[data-lang="es"] .pill-link, html[data-lang="es"] .home-link, html[data-lang="es"] .nav-btn, html[data-lang="es"] .play-banner-cta, html[data-lang="es"] .play-chips span, html[data-lang="es"] .story-tab, html[data-lang="es"] .more-link, html[data-lang="es"] .cc-meta, html[data-lang="es"] .link-pill, html[data-lang="es"] .pill{white-space:normal}
+  .lang-switch .ls-opt:active{transform:translateY(1px)}
+  .lang-switch .ls-opt:focus-visible{outline:2px solid #2E6B54;outline-offset:2px}
+  @media (max-width:420px){
+    .lang-switch{padding:2px;min-height:40px}
+    .lang-switch .ls-opt{min-width:27px;height:34px;font-size:.72rem;padding:0 3px}
+  }
   @media (max-width: 960px){
     .header-actions{gap:8px}
   }
-  @media (max-width: 1250px){
-    html[data-lang="en"] .main-nav ul{gap:22px}
+  @media (max-width: 1400px){
+    html:not([data-lang="ko"]) .main-nav ul{gap:20px}
   }
-  @media (max-width: 1120px){
-    html[data-lang="en"] .main-nav{display:none}
-    html[data-lang="en"] .header-actions{margin-left:auto}
-    html[data-lang="en"] .header-actions .header-goods{display:inline-flex}
+  @media (max-width: 1300px){
+    html:not([data-lang="ko"]) .main-nav ul{gap:16px}
+  }
+  @media (max-width: 1200px){
+    html:not([data-lang="ko"]) .main-nav{display:none}
+    html:not([data-lang="ko"]) .header-actions{margin-left:auto}
+    html:not([data-lang="ko"]) .header-actions .header-goods{display:inline-flex}
   }
   @media (max-width: 720px){
     .header-inner{gap:8px}
@@ -650,17 +673,18 @@
     .header-actions .header-goods{padding:9px 11px;font-size:.84rem}
     .btn-youtube{padding:0;width:44px;height:44px;justify-content:center}
     .btn-youtube .yt-label{display:none}
-    .lang-toggle{padding:3px}
-    .lang-toggle .lt-opt{min-width:30px;height:36px;font-size:.76rem;padding:0 4px}
   }
-  @media (max-width: 380px){
+  @media (max-width: 440px){
     .logo-word{display:none}
   }
 </style>
 <script>
-/* 언어 조기 적용: 저장값(localStorage)이 있으면 그 값, 없으면 브라우저 언어가 ko* 이면 한국어, 그 외에는 English */
-(function(){try{var k='kuwoong_lang_v1',s=localStorage.getItem(k);var l=(s==='ko'||s==='en')?s:(((navigator.language||'ko').toLowerCase().indexOf('ko')===0)?'ko':'en');document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);}catch(e){}})();
+/* 언어 조기 적용(깜빡임 방지): ?lang=ko|en|ja|es > 저장값(localStorage) > 브라우저 언어(ja·es·en, 그 외 한국어) */
+(function(){try{var K='kuwoong_lang_v1',L=['ko','en','ja','es'],l=null,q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q){q=String(q).toLowerCase();if(q==='kr')q='ko';if(q==='jp')q='ja';if(L.indexOf(q)>-1){l=q;try{localStorage.setItem(K,q);}catch(e){}}}if(!l){var s=null;try{s=localStorage.getItem(K);}catch(e){}if(L.indexOf(s)>-1)l=s;}if(!l){var n=String(navigator.language||'ko').toLowerCase();l=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('en')===0?'en':'ko';}document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);}catch(e){document.documentElement.setAttribute('data-lang','ko');}})();
 </script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/i18n-common.js"></script>
+<script src="/assets/js/i18n-index.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -673,7 +697,7 @@
       <img src="assets/img/logo_face.webp" alt="쿠웅이 얼굴" width="44" height="44">
       <span class="logo-word">
         <span class="logo-name">Kuwoong</span>
-        <span class="logo-sub" data-en="Official">쿠웅이</span>
+        <span class="logo-sub" data-i18n-key="logoSub">쿠웅이</span>
       </span>
     </a>
     <nav class="main-nav" aria-label="주요 메뉴">
@@ -694,7 +718,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26.3 26.3 0 0 0 2 12a26.3 26.3 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26.3 26.3 0 0 0 22 12a26.3 26.3 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
         <span class="yt-label">유튜브</span>
       </a>
-      <button type="button" class="lang-toggle" id="langToggle" aria-label="영어로 보기" title="KR / EN"><span class="lt-opt" data-lang="ko" aria-hidden="true">KR</span><span class="lt-opt" data-lang="en" aria-hidden="true">EN</span></button>
+      <div class="lang-switch" data-lang-toggle role="group" aria-label="언어 선택"><button type="button" class="ls-opt" data-lang="ko" aria-pressed="true">KR</button><button type="button" class="ls-opt" data-lang="en" aria-pressed="false">EN</button><button type="button" class="ls-opt" data-lang="ja" aria-pressed="false">JP</button><button type="button" class="ls-opt" data-lang="es" aria-pressed="false">ES</button></div>
     </div>
   </div>
 </header>
@@ -706,7 +730,7 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">KUWOONG · 쿠웅이 공식 홈페이지</p>
-        <h1 data-en-html="Hi, I&rsquo;m<br><span class=&quot;hl&quot;>Kuwoong</span>!">안녕, 나는<br><span class="hl">쿠웅이</span>야!</h1>
+        <h1 data-i18n-html="heroTitle">안녕, 나는<br><span class="hl">쿠웅이</span>야!</h1>
         <p class="lead">노래하고 춤추는 아기 공룡, 쿠웅이. 매일 저녁 6시, 유튜브와 틱톡에서 쿠웅이의 작고 따뜻한 세상을 만나요.</p>
         <div class="hero-actions">
           <div class="hero-primary">
@@ -778,7 +802,7 @@
       <div class="book-feature">
         <div class="book-feature-copy">
           <p class="eyebrow">KUWOONG PICTURE STORY</p>
-          <h2 data-en-html="📖 Kuwoong Picture Stories<br><span class=&quot;bf-title&quot;>‘Chika-poka! Kuwoong&rsquo;s Sparkly Tooth-Brushing Adventure’</span>">📖 쿠웅이 그림동화<br><span class="bf-title">『치카포카! 쿠웅이의 뽀득뽀득 양치 대작전』</span></h2>
+          <h2 data-i18n-html="storybookTitle">📖 쿠웅이 그림동화<br><span class="bf-title">『치카포카! 쿠웅이의 뽀득뽀득 양치 대작전』</span></h2>
           <p class="sub">딸기 씨를 발견한 쿠웅이가 거품 친구들과 함께 이를 반짝반짝 닦는 즐거운 양치 습관 이야기. 7장면 그림을 한 장씩 넘기거나, 전체 자동 재생으로 이어서 들을 수 있어요.</p>
           <ul class="bf-list">
             <li><span class="bf-icon" aria-hidden="true">🎨</span>파스텔 3D 클레이 그림 7장면</li>
@@ -1020,7 +1044,7 @@
       <div class="giving-card">
         <div class="giving-text">
           <p class="eyebrow">OUR PROMISE</p>
-          <h2 class="giving-quote" data-en-html="“We give <em>50%</em> of our profits<br>to children who need it most<br>— with all our hearts.”">“수익의 <em>50%</em>는<br>어려운 아이들을 위해<br>기부합니다.”</h2>
+          <h2 class="giving-quote" data-i18n-html="givingQuote">“수익의 <em>50%</em>는<br>어려운 아이들을 위해<br>기부합니다.”</h2>
           <p>쿠웅이를 통해 받은 사랑을, 더 많은 아이들의 웃음으로 돌려드리고 싶어요. 쿠웅이 채널과 굿즈에서 생기는 수익의 절반은 어려운 환경의 아이들을 위해 사용됩니다.</p>
           <p class="giving-note">* 기부는 쿠웅이 채널의 운영 방침이에요. 실제 기부 단체와 방식은 확정되는 대로 이곳에 안내할게요.</p>
         </div>
@@ -1230,31 +1254,18 @@
   var closeBtn = document.getElementById('modalClose');
   var doneBtn = document.getElementById('notifyDone');
   var currentProduct = '쿠웅이 굿즈';
-  var PRODUCT_EN = {
-    '쿠웅이 소프트 봉제인형': 'Kuwoong Soft Plush',
-    '쿠웅이 실리콘 식판 & 머그컵': 'Kuwoong Silicone Plate & Mug',
-    '쿠웅이 아크릴 키링 & 가방 고리': 'Kuwoong Acrylic Keyring & Bag Charm',
-    '쿠웅이 코튼 에코백 & 스티커 팩': 'Kuwoong Cotton Tote & Sticker Pack',
-    '쿠웅이 굿즈': 'Kuwoong Goods'
-  };
+  function kwT(key, vars){ return window.KWI18N ? KWI18N.fmt(key, vars) : key; }
 
   if (!dialog || typeof dialog.showModal !== 'function') { return; }
 
-  function modalIsEn(){ return document.documentElement.getAttribute('data-lang') === 'en'; }
   function productName(){
     var key = currentProduct || '쿠웅이 굿즈';
-    if (modalIsEn()) { return PRODUCT_EN[key] || 'Kuwoong Goods'; }
-    return key;
+    return window.KWI18N ? KWI18N.t(key) : key;
   }
   function syncModalText(){
     var name = productName();
-    if (modalIsEn()) {
-      modalTitle.textContent = name + ': Launch Notification';
-      modalDesc.textContent = 'We’ll email you first when news about ' + name + ' is ready.';
-    } else {
-      modalTitle.textContent = name + ' 알림 신청';
-      modalDesc.textContent = '‘' + name + '’ 소식이 준비되면 가장 먼저 이메일로 알려드릴게요.';
-    }
+    modalTitle.textContent = kwT('{p} 알림 신청', { p: name });
+    modalDesc.textContent = kwT('‘{p}’ 소식이 준비되면 가장 먼저 이메일로 알려드릴게요.', { p: name });
     successProduct.textContent = '‘' + name + '’';
   }
 
@@ -1357,12 +1368,10 @@
   };
   var lastFreeKind = 'coloring';
 
-  function freeIsEn(){ return document.documentElement.getAttribute('data-lang') === 'en'; }
   function syncFreeText(){
     var copy = freeCopy[lastFreeKind] || freeCopy.coloring;
-    var c = freeIsEn() ? copy.en : copy.ko;
-    freeTitle.textContent = c.title;
-    freeDesc.textContent = c.desc;
+    freeTitle.textContent = (window.KWI18N ? KWI18N.t(copy.ko.title) : copy.ko.title);
+    freeDesc.textContent = (window.KWI18N ? KWI18N.t(copy.ko.desc) : copy.ko.desc);
   }
 
   function openFree(kind){
@@ -1392,7 +1401,14 @@
     ko: { title: '쿠웅이 Kuwoong | 아기 공룡 무료 색칠공부·배경화면', text: '노래하고 춤추는 아기 공룡 쿠웅이의 무료 색칠공부 도안 7종과 휴대폰·PC 배경화면 6종을 받아가세요!' },
     en: { title: 'Kuwoong | Free Coloring Pages & Wallpapers for Kids', text: 'Free coloring pages (7 designs) and phone & PC wallpapers (6 designs) from Kuwoong, the singing baby dinosaur!' }
   };
-  function shareIsEn(){ return document.documentElement.getAttribute('data-lang') === 'en'; }
+  function kwS(key){ return window.KWI18N ? KWI18N.t(key) : key; }
+  function shareCopyNow(){
+    if (!window.KWI18N) { return shareCopy.ko; }
+    return {
+      title: KWI18N.t('쿠웅이 Kuwoong | 아기 공룡 무료 색칠공부·배경화면'),
+      text: KWI18N.t('노래하고 춤추는 아기 공룡 쿠웅이의 무료 색칠공부 도안 7종과 휴대폰·PC 배경화면 6종을 받아가세요!')
+    };
+  }
   var toast = document.getElementById('shareToast');
   var timer = null;
 
@@ -1430,17 +1446,16 @@
 
   function afterCopy(){
     copyUrl().then(function(ok){
-      var en = shareIsEn();
-      showToast(ok ? (en ? 'Link copied! Paste it to a friend.' : '링크를 복사했어요! 친구에게 붙여넣어 보내 보세요') : (en ? 'Please copy the link from the address bar and send it to a friend.' : '주소창의 링크를 복사해 친구에게 보내 주세요'));
+      showToast(kwS(ok ? '링크를 복사했어요! 친구에게 붙여넣어 보내 보세요' : '주소창의 링크를 복사해 친구에게 보내 주세요'));
     });
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function(btn){
     btn.addEventListener('click', function(){
       if (navigator.share) {
-        var copy = shareIsEn() ? shareCopy.en : shareCopy.ko;
+        var copy = shareCopyNow();
         navigator.share({ title: copy.title, text: copy.text, url: shareUrl }).then(function(){
-          showToast(shareIsEn() ? 'Thank you for sharing!' : '공유해 주셔서 고마워요!');
+          showToast(kwS('공유해 주셔서 고마워요!'));
         }, function(err){
           if (err && err.name === 'AbortError') { return; }
           afterCopy();
@@ -1453,102 +1468,5 @@
 })();
 </script>
 
-<script>
-/* i18n KR-EN: home language switch
-   ============================================================
-   - 저장값(kuwoong_lang_v1)이 있으면 그 언어, 없으면 브라우저 언어(ko*) 기준
-   - 한국어 문구는 HTML 원문을 그대로 보관했다가 되돌리고, 영어는 사전에서 불러옵니다.
-   - <html lang> 도 함께 바꿉니다.
-   ============================================================ */
-(function(){
-  'use strict';
-  var EN = {"본문으로 바로가기": "Skip to main content","쿠웅이 Kuwoong 공식 홈페이지": "Kuwoong Official Website","· 무료 색칠공부·배경화면·그림동화 배포 중": "· Free coloring pages, wallpapers & picture stories","쿠웅이": "Kuwoong","캐릭터 소개": "About","그림동화": "Storybooks","놀이터": "Playground","동요방": "Songs","세계여행": "World Tour","굿즈": "Goods","무료 콘텐츠": "Free","기부 이야기": "Giving","유튜브": "YouTube","KUWOONG · 쿠웅이 공식 홈페이지": "KUWOONG · OFFICIAL WEBSITE","노래하고 춤추는 아기 공룡, 쿠웅이. 매일 저녁 6시, 유튜브와 틱톡에서 쿠웅이의 작고 따뜻한 세상을 만나요.": "Kuwoong is a little baby dinosaur who loves to sing and dance. Every evening at 6 p.m. (KST), meet Kuwoong’s small, warm world on YouTube and TikTok.","🎨 키즈 놀이터에서 놀기": "🎨 Play in the Kids Playground","🌍 쿠웅이랑 세계여행": "🌍 Kuwoong World Tour","🎵 쿠웅이 동요방": "🎵 Kuwoong Songs","굿즈 미리보기": "Peek at Goods","유튜브에서 만나기": "Watch on YouTube","📱 앱으로 설치하기": "📱 Install as an App","친구에게 홈페이지 공유하기": "Share this Site with a Friend","매일 18:00": "Daily 6 PM","새 쇼츠 업로드": "New Shorts","수익 기부": "of profits donated","색칠공부·배경화면 배포 중": "Coloring pages & wallpapers","안녕! 만나서 반가워": "Hi! Nice to meet you","오늘도 쿠웅이와 춤춰요": "Let’s dance with Kuwoong today","매일 한 편, 새 동요가 도착해요": "A new song arrives every day","쿠웅이를 소개해요": "Meet Kuwoong","호기심 많은 아기 공룡 쿠웅이와 친구들이 매일 노래하고 춤추며 놀아요. 아이가 보는 콘텐츠라 더 다정하고 더 반듯하게 만들어요.": "Curious little dinosaur Kuwoong and friends sing, dance, and play together every day. Because children are watching, we make it with extra care and kindness.","쿠웅이와 친구들 — 또리, 롱이, 파닥이": "Kuwoong and Friends — Ttori, Rongi, Padagi","호기심 많은 아기 공룡, 쿠웅이": "Kuwoong, the Curious Baby Dinosaur","쿠웅이는 동글동글한 2~2.5등신 아기 공룡이에요. 크림색 배에 주황색 등뿔, 복숭아빛 볼터치가 포인트예요. 노래와 춤을 제일 좋아하고, 새로운 걸 배우는 순간마다 눈이 반짝여요.": "Kuwoong is a round little baby dinosaur, about two to two-and-a-half heads tall. Look for the creamy belly, orange back spikes, and peachy cheeks. Kuwoong loves singing and dancing most, and those eyes sparkle every time something new is learned.","— 연두빛 아기 공룡. 노래하고 춤추는 게 제일 좋아요.": "— A light-green baby dinosaur. Loves singing and dancing most.","또리": "Ttori","— 노랑 트리케라톱스. 든든한 쿠웅이의 단짝 친구예요.": "— A yellow triceratops. Kuwoong’s dependable best friend.","롱이": "Rongi","— 보라빛 브라키오사우루스. 목이 길어 높은 곳도 잘 봐요.": "— A purple brachiosaurus. A long neck helps spot things up high.","파닥이": "Padagi","— 분홍 프테라노돈. 하늘을 날며 모두를 응원해요.": "— A pink pteranodon. Flies through the sky cheering everyone on.","앞모습, 옆모습, 표정까지 — 쿠웅이의 모든 순간을 담은 캐릭터 시트": "Front, side, and every expression — a character sheet of all things Kuwoong","딸기 씨를 발견한 쿠웅이가 거품 친구들과 함께 이를 반짝반짝 닦는 즐거운 양치 습관 이야기. 7장면 그림을 한 장씩 넘기거나, 전체 자동 재생으로 이어서 들을 수 있어요.": "A cheerful tooth-brushing habit story: Kuwoong finds a strawberry seed and, together with the bubble friends, polishes those teeth until they sparkle. Flip through the 7 illustrated scenes one by one, or sit back and let them all play automatically.","파스텔 3D 클레이 그림 7장면": "7 pastel 3D clay illustrations","쿠웅이 1번 목소리로 읽어 주기": "Read aloud in Kuwoong’s voice","뽀득뽀득 양치 습관을 재미있게 배워요": "Learn squeaky-clean tooth-brushing habits the fun way","한 장씩 넘기기 · 전체 자동 재생": "Flip page by page · autoplay the whole story","그림동화 보기": "Read the Storybook","표지부터 보기": "Start from the Cover","1편 『별을 안고 자는 쿠웅이』": "Story 1: Kuwoong Sleeps with a Star","7장면 · 약 2분 · 무료 · 회원가입 없이 바로": "7 scenes · about 2 min · free · no sign-up","그림동화 2편": "Storybook 2","곧 만나요, 쿠웅이 굿즈": "Kuwoong Goods, Coming Soon","쿠웅이의 포근함을 일상으로 가져와요. 아래 굿즈는 출시를 준비 중인 컨셉 시안이에요.": "Bring Kuwoong’s coziness into everyday life. The goods below are concept designs preparing for launch.","01 · 봉제인형": "01 · Plush Toy","쿠웅이 소프트 봉제인형": "Kuwoong Soft Plush","몽글몽글한 클레이 질감을 그대로 담은 포근한 봉제인형. 안고 자도 좋아요.": "A huggable plush that keeps that soft clay texture — perfect to cuddle to sleep.","출시 예정": "Coming Soon","출시 알림 신청": "Notify Me at Launch","02 · 식판·머그 세트": "02 · Plate & Mug Set","쿠웅이 실리콘 식판 & 머그컵": "Kuwoong Silicone Plate & Mug","아이 식탁에 쏙. 쿠웅이 얼굴이 새겨진 유아용 실리콘 식판과 두 손잡이 머그컵 세트예요.": "Fits right on a child’s table. A toddler-safe silicone plate with Kuwoong’s face, paired with a two-handle mug.","03 · 키링": "03 · Keyring","쿠웅이 아크릴 키링 & 가방 고리": "Kuwoong Acrylic Keyring & Bag Charm","어린이집 가방에 달아 주세요. 투명 아크릴에 담긴 쿠웅이와 주황색 별 참이 함께해요.": "Clip it to a daycare bag. Clear acrylic Kuwoong comes with a little orange star charm.","04 · 에코백·스티커": "04 · Tote & Stickers","쿠웅이 코튼 에코백 & 스티커 팩": "Kuwoong Cotton Tote & Sticker Pack","자연스러운 코튼 캔버스 에코백과 쿠웅이 표정 스티커 세트. 매일 들고 다니기 좋아요.": "A natural cotton canvas tote with a set of Kuwoong expression stickers — great for every day.","* 위 이미지는 출시 전 컨셉 시안이며, 실제 상품의 디자인·사양·가격은 달라질 수 있어요.": "* Images above are pre-launch concept designs; the actual product design, specs, and price may differ.","무료로 먼저 만나요": "Enjoy Free First","굿즈를 사지 않아도 쿠웅이와 놀 수 있어요. 직접 칠하고 맞히는 「쿠웅이 키즈 놀이터」, 10개국 인사말과 여권 도장을 찍는 「쿠웅이랑 세계여행」, 새로 만든 오리지널 동요 6곡을 듣는 「쿠웅이 동요방」, 그리고 휴대폰·PC·태블릿 배경화면 6종을 지금 바로 무료로 즐겨 보세요.": "You don’t need to buy goods to play with Kuwoong. Try the Kuwoong Kids Playground of coloring and word games, say hello in 10 languages on the Kuwoong World Tour, listen to 6 brand-new original songs in Kuwoong Songs, and grab 6 wallpapers for phone, PC, and tablet — all free right now.","NEW · 무료 놀이터": "NEW · Free Playground","쿠웅이 키즈 놀이터": "Kuwoong Kids Playground","손가락으로 칠하고, 낱말을 맞히고, 오늘의 습관 스티커도 붙여요. 설치도 회원가입도 없이 바로 놀 수 있어요.": "Paint with your fingers, solve word puzzles, and collect today’s habit stickers. No install, no sign-up — just play.","🎨 색칠놀이": "🎨 Coloring","🧩 스도쿠 20단계": "🧩 Word Sudoku, 20 Levels","🔗 단어 연결 20라운드": "🔗 Word Match, 20 Rounds","⭐ 습관 스티커": "⭐ Habit Stickers","놀이터 놀러 가기": "Go Play","NEW · 무료 세계여행": "NEW · Free World Tour","쿠웅이랑 세계여행": "Kuwoong World Tour","세계지도에서 나라를 콕 누르면 쿠웅이가 그 나라 인사말을 들려줘요. 여권 도장을 찍으며 30개국 대장정을 시작해요!": "Tap a country on the world map and Kuwoong says hello in its language. Stamp your passport and set off on a 30-country adventure!","🗺️ 세계지도": "🗺️ World Map","👋 10개국 인사말": "👋 Greetings in 10 Languages","🔊 발음 듣기": "🔊 Hear the Pronunciation","🛂 여권 도장": "🛂 Passport Stamps","세계여행 떠나기": "Start the World Tour","NEW · 무료 동요방": "NEW · Free Songs","쿠웅이 동요방": "Kuwoong Songs","쿠웅이가 새로 만든 오리지널 동요 6곡! 인사 송부터 쿵짝쿵짝 랩까지 연속으로 듣고, 큰 글씨 가사지를 보며 따라 불러요.": "Six brand-new original Kuwoong songs! Listen from the Hello Song to the bouncy bop rap in one go, and sing along with the big, easy-to-read lyric sheet.","🎵 오리지널 6곡": "🎵 6 Original Songs","▶ 전곡 연속재생": "▶ Play All in a Row","🎤 큰 글씨 가사지": "🎤 Big Lyric Sheet","⭐ 오늘의 동요 스티커": "⭐ Today’s Song Stickers","동요 듣기": "Listen to Songs","무료 배포 중": "Free Download","쿠웅이 휴대폰 배경화면": "Kuwoong Phone Wallpapers","파스텔 민트 하늘의 낮, 달빛 아래 밤, 포근한 구름 위에서 낮잠 자는 쿠웅이, 파스텔 겨울 눈꽃 속 쿠웅이까지. 휴대폰에 바로 저장해 보세요.": "Kuwoong by day under a pastel mint sky, by night under the moonlight, napping on a fluffy cloud, and in pastel winter snowflakes. Save one to your phone right away.","눌러서 배경화면 미리보기": "Tap to preview the wallpapers","배경화면 보기": "See Wallpapers","민트 낮 저장": "Save Mint Day","별빛 밤 저장": "Save Starlit Night","구름 낮잠 저장": "Save Cloud Nap","겨울 눈꽃 저장": "Save Winter Snow","1080×1920 (9:16) 고화질 PNG · 4종": "1080×1920 (9:16) HD PNG · 4 designs","NEW · 무료 배포 중": "NEW · Free Download","쿠웅이 PC·태블릿 배경화면": "Kuwoong PC & Tablet Wallpapers","꽃밭 피크닉을 즐기는 쿠웅이와 파스텔 별빛 드림랜드의 쿠웅이. PC·태블릿·노트북에 알맞은 가로형(16:9) 배경화면이에요.": "Kuwoong at a flower-field picnic and Kuwoong in the pastel Starlight Dreamland. Widescreen (16:9) wallpapers made for PC, tablet, and laptop.","꽃밭 피크닉 저장": "Save Flower Picnic","별빛 드림랜드 저장": "Save Starlight Dreamland","1920×1080 (16:9) 고화질 PNG · 2종": "1920×1080 (16:9) HD PNG · 2 designs","무료 콘텐츠는 언제나 무료로 열어 둘게요. 가정과 어린이집에서 자유롭게 저장하고 사용해 주세요.": "Free content will stay free, always. Save and use it freely at home and at daycare.","아이와 함께 즐기셨나요?": "Did you enjoy it with your little one?","친구에게 홈페이지를 공유하면 키즈 놀이터와 무료 배경화면도 함께 전해 줄 수 있어요.": "Share the site with a friend and pass along the Kids Playground and free wallpapers too.","쿠웅이를 통해 받은 사랑을, 더 많은 아이들의 웃음으로 돌려드리고 싶어요. 쿠웅이 채널과 굿즈에서 생기는 수익의 절반은 어려운 환경의 아이들을 위해 사용됩니다.": "We want to turn the love Kuwoong receives into smiles for more children. Half of the profits from Kuwoong’s channels and goods go to children in difficult circumstances.","* 기부는 쿠웅이 채널의 운영 방침이에요. 실제 기부 단체와 방식은 확정되는 대로 이곳에 안내할게요.": "* Giving is a standing policy of Kuwoong’s channel. Once the donation partner and method are confirmed, we’ll share them right here.","쿠웅이 동요와 굿즈를 만들고": "Make Kuwoong songs and goods","생긴 수익의 절반을 모아서": "Gather half of the profits","어려운 아이들의 웃음으로 전해요": "Turn them into smiles for children in need","SNS에서 매일 만나요": "See You Every Day on Social","매일 저녁 6시, 쿠웅이의 새 쇼츠가 올라와요. 구독하고 가장 먼저 만나 보세요.": "A new Kuwoong Shorts goes up every evening at 6. Subscribe to be the first to see it.","유튜브 · 쿠웅 Kuwoong": "YouTube · Kuwoong","매일 18:00 새 쇼츠 · 동요와 율동": "New Shorts daily at 6 PM · songs & dances","틱톡 · Kuwoong": "TikTok · Kuwoong","짧고 신나는 쿠웅이 숏폼": "Short, snappy Kuwoong clips","Kuwoong 쿠웅이": "Kuwoong","노래하고 춤추는 아기 공룡의 작고 따뜻한 세상": "The small, warm world of a singing, dancing baby dinosaur","키즈 놀이터": "Kids Playground","유튜브 ↗": "YouTube ↗","틱톡 ↗": "TikTok ↗","쿠웅이 공식 홈페이지 · 상품 이미지는 컨셉 시안이며 실제 판매 전입니다.": "Kuwoong Official Website · Product images are concept designs, not yet for sale.","이메일 주소": "Email Address","이메일 주소를 다시 확인해 주세요.": "Please check your email address again.","알림 신청하기": "Notify Me","알림 신청이 완료되었어요!": "You’re on the list!","소식이 준비되면 이메일로 가장 먼저 알려드릴게요.": "We’ll email you first as soon as news is ready.","확인": "OK","지금은 알림 신청 기능을 준비 중이라 입력하신 이메일은 실제로 저장·전송되지 않아요.": "The notification feature is still in preparation, so the email you enter is not actually stored or sent.","색칠공부 Vol.1 PDF 내려받기": "Download Coloring Pages Vol.1 PDF","표지 1쪽 + 도안 3쪽, A4 세로 인쇄용 PDF예요. 가정과 어린이집에서 자유롭게 인쇄해 주세요.": "Cover page + 3 coloring pages, an A4 portrait PDF for printing. Print freely at home and at daycare.","1. 인사하는 쿠웅이": "1. Kuwoong Says Hello","PNG 저장": "Save PNG","2. 친구들과 소풍": "2. Picnic with Friends","3. 별을 안고 자요": "3. Sleepy with a Star","색칠공부 Vol.2 PDF 내려받기": "Download Coloring Pages Vol.2 PDF","표지 1쪽 + 새 도안 4쪽, A4 세로 인쇄용 PDF예요. 마음에 드는 도안은 고화질 PNG로 따로 저장할 수도 있어요.": "Cover page + 4 new coloring pages, an A4 portrait PDF for printing. You can also save any favorite page as a high-resolution PNG.","4. 공룡 알과 쿠웅이": "4. Dino Egg & Kuwoong","5. 맛있는 간식 시간": "5. Yummy Snack Time","6. 눈사람 친구와 쿠웅이": "6. Snowman Friend & Kuwoong","7. 무지개 우산 쿠웅이": "7. Kuwoong with a Rainbow Umbrella","민트 하늘 · 낮": "Mint Sky · Day","저장하기": "Save","별빛 달빛 · 밤": "Starlight · Night","포근한 구름 · 낮잠": "Cozy Cloud · Nap","파스텔 겨울 · 눈꽃": "Pastel Winter · Snowflakes","아이폰은 사진을 길게 눌러 ‘사진에 저장’, 안드로이드는 내려받은 이미지를 갤러리에서 배경화면으로 설정해 주세요.": "On iPhone, long-press the picture and choose “Save to Photos”. On Android, set the downloaded image as your wallpaper from Gallery.","꽃밭 피크닉": "Flower Field Picnic","별빛 드림랜드": "Starlight Dreamland","PC·태블릿·노트북 배경화면으로 설정해 보세요. 윈도우는 사진을 마우스 오른쪽 클릭 → ‘바탕 화면 배경으로 설정’을 골라 주세요.": "Use it as a PC, tablet, or laptop wallpaper. On Windows, right-click the picture and choose “Set as desktop background”."};
-  var ATTR_EN = {"쿠웅이 홈으로": "Go to Kuwoong home","쿠웅이 얼굴": "Kuwoong’s face","주요 메뉴": "Main menu","유튜브 쿠웅 채널 열기(새 창)": "Open the Kuwoong YouTube channel (new window)","친구에게 쿠웅이 홈페이지 공유하기": "Share the Kuwoong website with a friend","파스텔 연두빛 클레이 질감의 아기 공룡 쿠웅이": "Kuwoong, a pastel light-green, clay-textured baby dinosaur","노란 트리케라톱스 또리, 연두빛 쿠웅이, 보라빛 롱이, 분홍 파닥이가 파스텔 숲에 모여 있는 모습": "Ttori the yellow triceratops, green Kuwoong, purple Rongi, and pink Padagi gathered in a pastel forest","쿠웅이의 앞모습·옆모습·뒷모습과 다양한 표정, 점프하는 모습을 담은 캐릭터 시트": "Kuwoong character sheet with front, side, and back views, many expressions, and a jumping pose","쿠웅이 그림동화 치카포카! 쿠웅이의 뽀득뽀득 양치 대작전 보러 가기": "Go to the Kuwoong picture story: Chika-poka! Kuwoong’s Sparkly Tooth-Brushing Adventure","반짝반짝 빛나는 이빨로 뿌듯하게 활짝 웃는 아기 공룡 쿠웅이와 거품 친구들": "Kuwoong the baby dinosaur beaming proudly with sparkling teeth, together with the bubble friends","파스텔 연두빛 쿠웅이 소프트 봉제인형 스튜디오 제품 컷": "Studio product shot of the pastel green Kuwoong soft plush","아이 식탁 위에 놓인 쿠웅이 유아용 실리콘 식판과 머그컵 세트": "Kuwoong toddler silicone plate and mug set on a child’s table","민트색 어린이집 가방에 달린 쿠웅이 아크릴 키링과 주황 별 참": "Kuwoong acrylic keyring with an orange star charm, clipped to a mint daycare bag","쿠웅이 캐릭터가 프린트된 코튼 캔버스 에코백과 쿠웅이 스티커 팩": "Cotton canvas tote printed with Kuwoong, plus a Kuwoong sticker pack","쿠웅이 키즈 놀이터로 놀러 가기 — 색칠놀이, 단어 스도쿠 20단계, 단어 연결 20라운드, 습관 스티커": "Go to the Kuwoong Kids Playground — coloring, 20 levels of Word Sudoku, 20 rounds of Word Match, habit stickers","쿠웅이랑 세계여행으로 떠나기 — 10개국 인사말, 발음 듣기, 여권 도장": "Set off on the Kuwoong World Tour — greetings in 10 languages, pronunciation, passport stamps","쿠웅이 동요방으로 가기 — 오리지널 동요 6곡, 전곡 연속재생, 큰 글씨 가사지": "Go to Kuwoong Songs — 6 original songs, play-all in a row, big lyric sheet","쿠웅이 휴대폰 배경화면 4종 미리보기": "Preview 4 Kuwoong phone wallpapers","파스텔 민트 하늘 아래 쿠웅이 배경화면(민트 낮)": "Kuwoong wallpaper under a pastel mint sky (Mint Day)","달빛과 별빛 아래 별을 안고 잠든 쿠웅이 배경화면(별빛 밤)": "Kuwoong wallpaper asleep hugging a star under moonlight and starlight (Starlit Night)","구름 베개에 기대어 낮잠 자는 쿠웅이 배경화면(구름 낮잠)": "Kuwoong wallpaper napping against a cloud pillow (Cloud Nap)","파스텔 겨울 눈꽃 속 니트 모자를 쓴 쿠웅이 배경화면(겨울 눈꽃)": "Kuwoong wallpaper in a knit beanie among pastel winter snowflakes (Winter Snow)","쿠웅이 PC·태블릿 배경화면 2종 미리보기": "Preview 2 Kuwoong PC and tablet wallpapers","파스텔 꽃밭 피크닉을 즐기는 쿠웅이 가로형 배경화면": "Widescreen wallpaper of Kuwoong enjoying a pastel flower-field picnic","파스텔 별빛 드림랜드 구름 위에서 별을 안은 쿠웅이 가로형 배경화면": "Widescreen wallpaper of Kuwoong hugging a star on a cloud in pastel Starlight Dreamland","닫기": "Close","1번 도안: 꽃과 구름 앞에서 인사하는 쿠웅이": "Page 1: Kuwoong waving hello in front of flowers and clouds","2번 도안: 또리, 롱이, 파닥이와 소풍을 떠난 쿠웅이": "Page 2: Kuwoong off on a picnic with Ttori, Rongi, and Padagi","3번 도안: 잠옷을 입고 별을 안고 자는 쿠웅이": "Page 3: Kuwoong in pajamas, asleep hugging a star","4번 도안: 공룡 알을 꼭 안고 있는 쿠웅이": "Page 4: Kuwoong hugging a dinosaur egg tight","5번 도안: 쿠키를 들고 간식 시간을 즐기는 쿠웅이": "Page 5: Kuwoong enjoying snack time with a cookie","6번 도안: 눈사람 친구에게 모자를 씌워 주는 쿠웅이": "Page 6: Kuwoong putting a hat on a snowman friend","7번 도안: 무지개 우산을 들고 빗속에서 노는 쿠웅이": "Page 7: Kuwoong playing in the rain with a rainbow umbrella","파스텔 민트 하늘 아래에서 손을 흔드는 쿠웅이 배경화면(민트 낮)": "Kuwoong wallpaper waving under a pastel mint sky (Mint Day)","파스텔 겨울 눈꽃 속 니트 모자와 목도리를 한 쿠웅이 배경화면(겨울 눈꽃)": "Kuwoong wallpaper in a knit beanie and scarf among pastel winter snowflakes (Winter Snow)","파스텔 꽃밭 피크닉을 즐기는 쿠웅이 가로형 배경화면(꽃밭 피크닉)": "Widescreen wallpaper of Kuwoong enjoying a pastel flower-field picnic (Flower Field Picnic)","파스텔 별빛 드림랜드 구름 위에서 별을 안은 쿠웅이 가로형 배경화면(별빛 드림랜드)": "Widescreen wallpaper of Kuwoong hugging a star on a cloud in pastel Starlight Dreamland (Starlight Dreamland)"};
-  var KO_TITLE = "쿠웅이 Kuwoong | 아기 공룡 공룡 동요·유아 동요와 무료 색칠공부 도안 | 공식 홈페이지";
-  var EN_TITLE = "Kuwoong | Baby Dinosaur Songs, Free Coloring Pages & Wallpapers | Official Website";
-
-  var htmlEl = document.documentElement;
-  var toggle = document.getElementById('langToggle');
-  var records = [];
-  var attrRecords = [];
-  var htmlRecords = [];
-  var cur = (htmlEl.getAttribute('data-lang') === 'en') ? 'en' : 'ko';
-
-  function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
-
-  function collect(){
-    // 1) 텍스트 노드
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var n;
-    while ((n = walker.nextNode())) {
-      var p = n.parentNode;
-      if (!p || !p.nodeName) { continue; }
-      var tag = p.nodeName.toUpperCase();
-      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') { continue; }
-      if (p.closest) {
-        if (p.closest('[data-en-html]')) { continue; }
-        if (p.closest('[data-i18n-skip]')) { continue; }
-      }
-      var raw = n.nodeValue;
-      var m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
-      var core = m[2];
-      if (!core) { continue; }
-      var en = null;
-      if (p.getAttribute && p.getAttribute('data-en') !== null) { en = p.getAttribute('data-en'); }
-      else if (has(EN, core)) { en = EN[core]; }
-      if (en === null || en === undefined) { continue; }
-      records.push({ node: n, lead: m[1], trail: m[3], ko: core, en: en });
-    }
-    // 2) 통째로 바꾸는 HTML 조각 (히어로 제목·그림동화 제목·기부 문구)
-    Array.prototype.forEach.call(document.querySelectorAll('[data-en-html]'), function(el){
-      var en = el.getAttribute('data-en-html');
-      if (en === null) { return; }
-      htmlRecords.push({ el: el, ko: el.innerHTML, en: en });
-    });
-    // 3) alt · aria-label · title · placeholder
-    Array.prototype.forEach.call(document.querySelectorAll('[alt],[aria-label],[title],[placeholder]'), function(el){
-      ['alt', 'aria-label', 'title', 'placeholder'].forEach(function(a){
-        var v = el.getAttribute(a);
-        if (v && has(ATTR_EN, v)) { attrRecords.push({ el: el, attr: a, ko: v, en: ATTR_EN[v] }); }
-      });
-    });
-  }
-
-  function apply(lang){
-    cur = (lang === 'en') ? 'en' : 'ko';
-    htmlEl.lang = cur;
-    htmlEl.setAttribute('data-lang', cur);
-    document.title = (cur === 'en') ? EN_TITLE : KO_TITLE;
-    var i;
-    for (i = 0; i < records.length; i++) {
-      var r = records[i];
-      r.node.nodeValue = r.lead + ((cur === 'en') ? r.en : r.ko) + r.trail;
-    }
-    for (i = 0; i < htmlRecords.length; i++) {
-      htmlRecords[i].el.innerHTML = (cur === 'en') ? htmlRecords[i].en : htmlRecords[i].ko;
-    }
-    for (i = 0; i < attrRecords.length; i++) {
-      var a = attrRecords[i];
-      a.el.setAttribute(a.attr, (cur === 'en') ? a.en : a.ko);
-    }
-    if (toggle) {
-      toggle.setAttribute('aria-label', (cur === 'en') ? 'Switch to Korean' : '영어로 보기');
-      toggle.setAttribute('aria-pressed', (cur === 'en') ? 'true' : 'false');
-    }
-    try { document.dispatchEvent(new CustomEvent('kw:lang', { detail: cur })); } catch (e) {}
-  }
-
-  collect();
-  apply(cur);
-
-  if (toggle) {
-    toggle.addEventListener('click', function(){
-      var next = (cur === 'ko') ? 'en' : 'ko';
-      try { localStorage.setItem('kuwoong_lang_v1', next); } catch (e) {}
-      apply(next);
-    });
-  }
-})();
-</script>
 </body>
 </html>

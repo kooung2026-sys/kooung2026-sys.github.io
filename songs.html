@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko" data-wide data-pwa-nofloat>
 <head>
+  <!--Googletag(gtag.js)-->
+  <script  async  src="https://www.googletagmanager.com/gtag/js?id=G-5WB2662ZWF"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function  gtag(){dataLayer.push(arguments);}
+    gtag('js',new  Date());
+    gtag('config','G-5WB2662ZWF');
+  </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>쿠웅이 동요방 🎵 | 쿠웅이 오리지널 동요 6곡 연속듣기·가사지 | Kuwoong</title>
@@ -482,7 +490,38 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
 @media (prefers-reduced-motion:reduce){
   *{ animation-duration:.001s !important; transition-duration:.001s !important; }
 }
+  /* ---------- 언어 전환 (KR | EN | JP | ES) ---------- */
+  .lang-switch{display:inline-flex;align-items:center;gap:0;min-height:42px;padding:3px;border-radius:999px;border:1px solid #CFE3D8;background:#fff;flex:none;box-shadow:0 4px 10px -6px rgba(47,64,56,.18);transition:border-color .15s ease}
+  .lang-switch:hover{border-color:#7BC9AC}
+  .lang-switch .ls-opt{display:grid;place-items:center;min-width:32px;height:34px;padding:0 6px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:.78rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#7C8B83;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .15s ease,color .15s ease}
+  .lang-switch .ls-opt:hover{color:#2E6B54}
+  html[data-lang="ko"] .lang-switch .ls-opt[data-lang="ko"],
+  html[data-lang="en"] .lang-switch .ls-opt[data-lang="en"],
+  html[data-lang="ja"] .lang-switch .ls-opt[data-lang="ja"],
+  html[data-lang="es"] .lang-switch .ls-opt[data-lang="es"]{background:#2E6B54;color:#fff}
+  /* 일본어는 단어 중간에서도 줄이 바뀌게(한국어용 keep-all 보정), 스페인어는 긴 버튼 문구 줄바꿈 허용 */
+  html[data-lang="ja"] body, html[data-lang="ja"] body *{word-break:normal}
+  html[data-lang="es"] body{overflow-wrap:break-word}
+  html[data-lang="es"] .btn, html[data-lang="es"] .clay-btn, html[data-lang="es"] .pill-link, html[data-lang="es"] .home-link, html[data-lang="es"] .nav-btn, html[data-lang="es"] .play-banner-cta, html[data-lang="es"] .play-chips span, html[data-lang="es"] .story-tab, html[data-lang="es"] .more-link, html[data-lang="es"] .cc-meta, html[data-lang="es"] .link-pill, html[data-lang="es"] .pill{white-space:normal}
+  .lang-switch .ls-opt:active{transform:translateY(1px)}
+  .lang-switch .ls-opt:focus-visible{outline:2px solid #2E6B54;outline-offset:2px}
+  @media (max-width:420px){
+    .lang-switch{padding:2px;min-height:40px}
+    .lang-switch .ls-opt{min-width:27px;height:34px;font-size:.72rem;padding:0 3px}
+  }
+  .top-in .top-title{ min-width:0; flex:1 1 auto; }
+  .top-in .lang-switch{ margin-left:auto; }
+  /* ---------- 한국어 오디오 안내 (다른 언어 모드에서만 표시) ---------- */
+  .lang-note{ display:none; align-items:center; gap:6px; margin:-4px 2px 12px; padding:6px 12px; border-radius:999px; background:#FFF1D6; color:#7A5410; font-size:12px; font-weight:700; line-height:1.3; width:fit-content; max-width:100%; }
+  html:not([data-lang="ko"]) .lang-note{ display:inline-flex; }
 </style>
+<script>
+/* 언어 조기 적용(깜빡임 방지): ?lang=ko|en|ja|es > 저장값(localStorage) > 브라우저 언어(ja·es·en, 그 외 한국어) */
+(function(){try{var K='kuwoong_lang_v1',L=['ko','en','ja','es'],l=null,q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q){q=String(q).toLowerCase();if(q==='kr')q='ko';if(q==='jp')q='ja';if(L.indexOf(q)>-1){l=q;try{localStorage.setItem(K,q);}catch(e){}}}if(!l){var s=null;try{s=localStorage.getItem(K);}catch(e){}if(L.indexOf(s)>-1)l=s;}if(!l){var n=String(navigator.language||'ko').toLowerCase();l=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('en')===0?'en':'ko';}document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);}catch(e){document.documentElement.setAttribute('data-lang','ko');}})();
+</script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/i18n-common.js"></script>
+<script src="/assets/js/i18n-songs.js"></script>
 </head>
 <body>
 
@@ -508,6 +547,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       <h1>쿠웅이 동요방</h1>
       <p>쿠웅이와 함께 따라 부르는 오리지널 동요 6곡</p>
     </div>
+    <div class="lang-switch" data-lang-toggle role="group" aria-label="언어 선택"><button type="button" class="ls-opt" data-lang="ko" aria-pressed="true">KR</button><button type="button" class="ls-opt" data-lang="en" aria-pressed="false">EN</button><button type="button" class="ls-opt" data-lang="ja" aria-pressed="false">JP</button><button type="button" class="ls-opt" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
 </header>
 
@@ -520,7 +560,9 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
 
   <div class="grid-main">
 
-    <!-- ================= 1. 지금 듣는 동요 (플레이어) ================= -->
+    <p class="lang-note">🇰🇷 한국어로 부른 노래 · 가사도 한국어예요</p>
+
+  <!-- ================= 1. 지금 듣는 동요 (플레이어) ================= -->
     <section class="card player-card" id="playerCard" aria-labelledby="npTitle">
       <div class="np-top">
         <div class="np-art">
@@ -803,6 +845,11 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     }
   ];
 
+  /* ---------- 4개국어 도우미 (KR/EN/JA/ES) ---------- */
+  function L(){ return (window.KWI18N && KWI18N.lang()) || 'ko'; }
+  function T(key, vars){ return window.KWI18N ? KWI18N.fmt(key, vars) : key; }
+  function S(s, f){ var l = L(); if (l === 'ko') { return s[f]; } var d = window.KW_SONGS_I18N && window.KW_SONGS_I18N[s.id]; if (d && d[f]) { return d[f][l === 'en' ? 0 : (l === 'ja' ? 1 : 2)] || s[f]; } return s[f]; }
+
   var LS_PREFS = 'kuwoong_songs_prefs_v1';
   var LS_HEARD = 'kuwoong_songs_heard_v1';
   var TOTAL = SONGS.length;
@@ -923,15 +970,15 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       var s = SONGS[i];
       html +=
         '<li class="song-item" data-i="' + i + '" style="--ac:' + s.ac + ';--acs:' + s.acs + '">' +
-          '<button type="button" class="song-btn" aria-label="' + s.title + ' — ' + s.tag + ', ' + fmt(s.sec) + '">' +
+          '<button type="button" class="song-btn" aria-label="' + T('{t} — {g}, {d}', { t: S(s, 'title'), g: S(s, 'tag'), d: fmt(s.sec) }) + '">' +
             '<span class="song-cover">' +
               '<img src="' + s.cover + '" alt="" width="62" height="62"' + (i === 0 ? '' : ' loading="lazy"') + '>' +
               '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
             '</span>' +
             '<span class="song-info">' +
-              '<span class="song-top"><span class="song-tag">' + s.emoji + ' ' + s.tag + '</span><span class="song-dur">' + fmt(s.sec) + '</span></span>' +
-              '<strong class="song-title">' + s.title + '</strong>' +
-              '<span class="song-desc">' + s.desc + '</span>' +
+              '<span class="song-top"><span class="song-tag">' + s.emoji + ' ' + S(s, 'tag') + '</span><span class="song-dur">' + fmt(s.sec) + '</span></span>' +
+              '<strong class="song-title">' + S(s, 'title') + '</strong>' +
+              '<span class="song-desc">' + S(s, 'desc') + '</span>' +
             '</span>' +
             '<span class="song-play" aria-hidden="true">' + ICON_PLAY + ICON_PAUSE + '</span>' +
           '</button>' +
@@ -952,19 +999,20 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   function renderLyrics() {
     var s = SONGS[cur];
     lyEmoji.textContent = s.emoji;
-    lySong.textContent = s.title;
-    lyMeta.textContent = s.emoji + ' ' + s.tag + ' · ' + fmt(s.sec);
+    lySong.textContent = S(s, 'title');
+    lyMeta.textContent = s.emoji + ' ' + S(s, 'tag') + ' · ' + fmt(s.sec);
     var html = '';
     for (var i = 0; i < s.sections.length; i++) {
       var sec = s.sections[i];
-      html += '<div class="ly-sec ' + sec.type + '"><span class="ly-label">' + sec.label + '</span>';
+      html += '<div class="ly-sec ' + sec.type + '"><span class="ly-label">' + (window.KWI18N ? KWI18N.t(sec.label) : sec.label) + '</span>';
       for (var j = 0; j < sec.lines.length; j++) {
-        html += '<p class="ly-line">' + sec.lines[j] + '</p>';
+        /* 가사 원문은 한국어 그대로 — data-i18n-skip 으로 번역 제외 */
+        html += '<p class="ly-line" data-i18n-skip>' + sec.lines[j] + '</p>';
       }
       html += '</div>';
     }
     lyricsBody.innerHTML = html;
-    singTipText.textContent = s.tip;
+    singTipText.textContent = S(s, 'tip');
     lyricsCard.style.setProperty('--ac', s.ac);
     lyricsCard.style.setProperty('--acs', s.acs);
   }
@@ -978,24 +1026,24 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       html +=
         '<div class="sticker' + (on ? ' is-heard' : '') + '" style="--ac:' + s.ac + ';--acs:' + s.acs + '">' +
           '<span class="st-face" aria-hidden="true">' + s.emoji + '</span>' +
-          '<small>' + s.short + '</small>' +
+          '<small>' + S(s, 'short') + '</small>' +
         '</div>';
     }
     stickerRow.innerHTML = html;
     var n = heard.ids.length;
     heardCount.textContent = String(n);
-    heardPill.setAttribute('aria-label', '오늘 들은 동요 ' + n + '곡');
+    heardPill.setAttribute('aria-label', T('오늘 들은 동요 {n}곡', { n: n }));
     if (n >= TOTAL) {
       heardPill.classList.add('is-full');
-      stickerMsg.textContent = '오늘 동요 6곡을 모두 들었어요! 🎉 최고예요!';
+      stickerMsg.textContent = T('오늘 동요 6곡을 모두 들었어요! 🎉 최고예요!');
       stickerMsg.classList.add('is-all');
     } else if (n === 0) {
       heardPill.classList.remove('is-full');
-      stickerMsg.textContent = '아직 들은 동요가 없어요. 첫 번째 스티커를 붙여 볼까요?';
+      stickerMsg.textContent = T('아직 들은 동요가 없어요. 첫 번째 스티커를 붙여 볼까요?');
       stickerMsg.classList.remove('is-all');
     } else {
       heardPill.classList.remove('is-full');
-      stickerMsg.textContent = '오늘 ' + n + '곡 들었어요! ' + (TOTAL - n) + '곡 더 들으면 스티커를 모두 모아요.';
+      stickerMsg.textContent = T('오늘 {n}곡 들었어요! {m}곡 더 들으면 스티커를 모두 모아요.', { n: n, m: TOTAL - n });
       stickerMsg.classList.remove('is-all');
     }
   }
@@ -1006,7 +1054,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       heard.ids.push(id);
       saveHeard();
       renderStickers();
-      if (heard.ids.length === TOTAL) { toast('오늘 동요 6곡을 모두 들었어요! 🎉'); }
+      if (heard.ids.length === TOTAL) { toast(T('오늘 동요 6곡을 모두 들었어요! 🎉')); }
     }
   }
 
@@ -1016,13 +1064,13 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     playerCard.style.setProperty('--ac', s.ac);
     playerCard.style.setProperty('--acs', s.acs);
     npArt.src = s.cover;
-    npArt.alt = s.title + ' 커버';
-    npTag.textContent = s.emoji + ' ' + s.tag;
-    npTitle.textContent = s.title;
-    npSub.textContent = (cur + 1) + '번 곡 · 쿠웅이 동요방';
+    npArt.alt = T('{t} 커버', { t: S(s, 'title') });
+    npTag.textContent = s.emoji + ' ' + S(s, 'tag');
+    npTitle.textContent = S(s, 'title');
+    npSub.textContent = T('{n}번 곡 · 쿠웅이 동요방', { n: cur + 1 });
     durTimeEl.textContent = fmt(s.sec);
     dockArt.src = s.cover;
-    dockTitle.textContent = s.title;
+    dockTitle.textContent = S(s, 'title');
     var d = currentDuration();
     dockTime.textContent = fmt(audio.currentTime) + ' / ' + fmt(d);
     for (var i = 0; i < TOTAL; i++) {
@@ -1030,16 +1078,17 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       itemEls[i].classList.toggle('is-active', on);
       btnEls[i].setAttribute('aria-current', on ? 'true' : 'false');
     }
-    seek.setAttribute('aria-valuetext', '0분 ' + Math.round(s.sec) + '초');
+    seek.setAttribute('aria-valuetext', T('{m}분 {s}초', { m: Math.floor(s.sec / 60), s: Math.floor(s.sec % 60) }));
   }
   function updatePlayUI() {
     var playing = !audio.paused && !audio.ended;
     playerCard.classList.toggle('is-playing', playing);
     dock.classList.toggle('is-playing', playing);
     curItemClass(playing);
-    playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
-    playBtn.setAttribute('title', playing ? '일시정지' : '재생');
-    dockPlay.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    var pp = playing ? T('일시정지') : T('재생');
+    playBtn.setAttribute('aria-label', pp);
+    playBtn.setAttribute('title', pp);
+    dockPlay.setAttribute('aria-label', pp);
   }
   function curItemClass(playing) {
     for (var i = 0; i < TOTAL; i++) {
@@ -1084,7 +1133,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       startPlay();
     } else {
       updatePlayUI();
-      announce(s.title + ' 선택됨');
+      announce(T('{t} 선택됨', { t: S(s, 'title') }));
     }
   }
   function startPlay() {
@@ -1092,7 +1141,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     if (p && typeof p.then === 'function') {
       p.catch(function () {
         // 자동재생이 막힌 경우(드묾) — 다시 한 번 눌러 주세요.
-        toast('재생 버튼을 한 번 더 눌러 주세요.');
+        toast(T('재생 버튼을 한 번 더 눌러 주세요.'));
       });
     }
   }
@@ -1134,7 +1183,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     }
     started = true;
     setSong(0, true);
-    toast('1번 곡부터 전체 재생을 시작해요!');
+    toast(T('1번 곡부터 전체 재생을 시작해요!'));
   }
 
   /* ---------- 오디오 이벤트 ---------- */
@@ -1144,7 +1193,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     updateDock();
     markHeard();
     if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'playing'; } catch (err) {} }
-    announce(SONGS[cur].title + ' 재생 중');
+    announce(T('{t} 재생 중', { t: S(SONGS[cur], 'title') }));
   });
   audio.addEventListener('pause', function () {
     updatePlayUI();
@@ -1166,16 +1215,16 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
         setSong(cur + 1, true);
       } else {
         // 마지막 곡이 끝나면 처음 곡으로 돌아가 다시 이어서 재생해요.
-        toast('동요를 한 바퀴 다 들었어요! 처음부터 다시 이어요.');
+        toast(T('동요를 한 바퀴 다 들었어요! 처음부터 다시 이어요.'));
         setSong(0, true);
       }
     } else {
       updatePlayUI();
-      announce(SONGS[cur].title + ' 재생이 끝났어요');
+      announce(T('{t} 재생이 끝났어요', { t: S(SONGS[cur], 'title') }));
     }
   });
   audio.addEventListener('error', function () {
-    toast('곡을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+    toast(T('곡을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'));
     updatePlayUI();
   });
 
@@ -1214,13 +1263,13 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     continuous = !continuous;
     savePrefs();
     updateTogglesUI();
-    toast(continuous ? '전곡 연속재생을 켰어요. 다음 곡이 저절로 이어져요.' : '전곡 연속재생을 껐어요. 한 곡이 끝나면 멈춰요.');
+    toast(continuous ? T('전곡 연속재생을 켰어요. 다음 곡이 저절로 이어져요.') : T('전곡 연속재생을 껐어요. 한 곡이 끝나면 멈춰요.'));
   }
   function toggleRepeat() {
     repeatOne = !repeatOne;
     savePrefs();
     updateTogglesUI();
-    toast(repeatOne ? '한 곡 반복을 켰어요. 지금 곡만 계속 반복해요.' : '한 곡 반복을 껐어요.');
+    toast(repeatOne ? T('한 곡 반복을 켰어요. 지금 곡만 계속 반복해요.') : T('한 곡 반복을 껐어요.'));
   }
   contToggle.addEventListener('click', toggleContinuous);
   repToggle.addEventListener('click', toggleRepeat);
@@ -1245,9 +1294,9 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     try {
       var coverUrl = new URL(s.cover, window.location.href).href;
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: s.title,
-        artist: '쿠웅이 Kuwoong',
-        album: '쿠웅이 동요방',
+        title: S(s, 'title'),
+        artist: (window.KWI18N ? KWI18N.t('쿠웅이 Kuwoong') : '쿠웅이 Kuwoong'),
+        album: (window.KWI18N ? KWI18N.t('쿠웅이 동요방') : '쿠웅이 동요방'),
         artwork: [
           { src: coverUrl, sizes: '360x360', type: 'image/webp' }
         ]
@@ -1298,6 +1347,18 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
   else { init(); }
+
+  /* 언어가 바뀌면 화면 문구를 새 언어로 다시 그립니다 */
+  document.addEventListener('kw:lang', function () {
+    if (!started) { return; }
+    renderPlaylist();
+    renderLyrics();
+    renderStickers();
+    updateNowPlayingUI();
+    updatePlayUI();
+    updateSeekUI();
+    updateMediaSession();
+  });
 })();
 </script>
 </body>

@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko" data-wide data-pwa-nofloat>
 <head>
+  <!--Googletag(gtag.js)-->
+  <script  async  src="https://www.googletagmanager.com/gtag/js?id=G-5WB2662ZWF"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function  gtag(){dataLayer.push(arguments);}
+    gtag('js',new  Date());
+    gtag('config','G-5WB2662ZWF');
+  </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>쿠웅이 키즈 놀이터 | 무료 색칠놀이·단어 스도쿠·단어 연결·습관 스티커 | Kuwoong</title>
@@ -682,7 +690,38 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
 @media (prefers-reduced-motion:reduce){
   *{ animation-duration:.001s !important; transition-duration:.001s !important; }
 }
+  /* ---------- 언어 전환 (KR | EN | JP | ES) ---------- */
+  .lang-switch{display:inline-flex;align-items:center;gap:0;min-height:42px;padding:3px;border-radius:999px;border:1px solid #CFE3D8;background:#fff;flex:none;box-shadow:0 4px 10px -6px rgba(47,64,56,.18);transition:border-color .15s ease}
+  .lang-switch:hover{border-color:#7BC9AC}
+  .lang-switch .ls-opt{display:grid;place-items:center;min-width:32px;height:34px;padding:0 6px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-size:.78rem;font-weight:800;letter-spacing:.02em;line-height:1;color:#7C8B83;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .15s ease,color .15s ease}
+  .lang-switch .ls-opt:hover{color:#2E6B54}
+  html[data-lang="ko"] .lang-switch .ls-opt[data-lang="ko"],
+  html[data-lang="en"] .lang-switch .ls-opt[data-lang="en"],
+  html[data-lang="ja"] .lang-switch .ls-opt[data-lang="ja"],
+  html[data-lang="es"] .lang-switch .ls-opt[data-lang="es"]{background:#2E6B54;color:#fff}
+  /* 일본어는 단어 중간에서도 줄이 바뀌게(한국어용 keep-all 보정), 스페인어는 긴 버튼 문구 줄바꿈 허용 */
+  html[data-lang="ja"] body, html[data-lang="ja"] body *{word-break:normal}
+  html[data-lang="es"] body{overflow-wrap:break-word}
+  html[data-lang="es"] .btn, html[data-lang="es"] .clay-btn, html[data-lang="es"] .pill-link, html[data-lang="es"] .home-link, html[data-lang="es"] .nav-btn, html[data-lang="es"] .play-banner-cta, html[data-lang="es"] .play-chips span, html[data-lang="es"] .story-tab, html[data-lang="es"] .more-link, html[data-lang="es"] .cc-meta, html[data-lang="es"] .link-pill, html[data-lang="es"] .pill{white-space:normal}
+  .lang-switch .ls-opt:active{transform:translateY(1px)}
+  .lang-switch .ls-opt:focus-visible{outline:2px solid #2E6B54;outline-offset:2px}
+  @media (max-width:420px){
+    .lang-switch{padding:2px;min-height:40px}
+    .lang-switch .ls-opt{min-width:27px;height:34px;font-size:.72rem;padding:0 3px}
+  }
+  .top-in .top-title{ min-width:0; flex:1 1 auto; }
+  .top-home .lang-switch{ margin-left:2px; }
+  @media (max-width:420px){
+    .top-home .home-link{ padding:0 8px; font-size:12px; }
+  }
 </style>
+<script>
+/* 언어 조기 적용(깜빡임 방지): ?lang=ko|en|ja|es > 저장값(localStorage) > 브라우저 언어(ja·es·en, 그 외 한국어) */
+(function(){try{var K='kuwoong_lang_v1',L=['ko','en','ja','es'],l=null,q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q){q=String(q).toLowerCase();if(q==='kr')q='ko';if(q==='jp')q='ja';if(L.indexOf(q)>-1){l=q;try{localStorage.setItem(K,q);}catch(e){}}}if(!l){var s=null;try{s=localStorage.getItem(K);}catch(e){}if(L.indexOf(s)>-1)l=s;}if(!l){var n=String(navigator.language||'ko').toLowerCase();l=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('en')===0?'en':'ko';}document.documentElement.lang=l;document.documentElement.setAttribute('data-lang',l);}catch(e){document.documentElement.setAttribute('data-lang','ko');}})();
+</script>
+<script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/i18n-common.js"></script>
+<script src="/assets/js/i18n-play.js"></script>
 </head>
 <body>
 
@@ -696,6 +735,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
       세계여행
     </a>
+    <div class="lang-switch" data-lang-toggle role="group" aria-label="언어 선택"><button type="button" class="ls-opt" data-lang="ko" aria-pressed="true">KR</button><button type="button" class="ls-opt" data-lang="en" aria-pressed="false">EN</button><button type="button" class="ls-opt" data-lang="ja" aria-pressed="false">JP</button><button type="button" class="ls-opt" data-lang="es" aria-pressed="false">ES</button></div>
   </div>
   <div class="wrap top-in">
     <img class="top-logo" src="assets/kids/logo_face.webp" alt="" width="44" height="44">
@@ -1108,6 +1148,11 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
+  /* ---------- 4개국어 도우미 (KR/EN/JA/ES) ---------- */
+  function L(){ return (window.KWI18N && KWI18N.lang()) || 'ko'; }
+  function T(key, vars){ return window.KWI18N ? KWI18N.fmt(key, vars) : key; }
+  function tt(key){ return window.KWI18N ? KWI18N.t(key) : key; }
+
   /* ---------- 저장소 도우미 ---------- */
   var store = {
     get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -1385,9 +1430,11 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     b.className = 'swatch' + (idx === 0 ? ' is-on' : '');
     b.style.setProperty('--c', hex);
     b.setAttribute('data-color', hex);
-    b.setAttribute('aria-label', name + ' 색');
+    b.setAttribute('data-colorname', name);
+    b.addEventListener('kw:lang-bind', function(){});
+    b.setAttribute('aria-label', T('{c} 색', { c: tt(name) }));
     b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
-    b.title = name;
+    b.title = tt(name);
     b.addEventListener('click', function(){
       colorSel = hex;
       $$('.swatch').forEach(function(s){
@@ -1418,13 +1465,13 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
   var clearBtn = $('#clearBtn'), clearArmed = false, clearTimer = 0;
   function resetClearBtn(){
     clearArmed = false;
-    clearBtn.textContent = '전체 지우기';
+    clearBtn.textContent = tt('전체 지우기');
     clearBtn.classList.remove('armed');
   }
   clearBtn.addEventListener('click', function(){
     if (!clearArmed){
       clearArmed = true;
-      clearBtn.textContent = '한 번 더 누르면 지워져요';
+      clearBtn.textContent = tt('한 번 더 누르면 지워져요');
       clearBtn.classList.add('armed');
       clearTimeout(clearTimer);
       clearTimer = setTimeout(resetClearBtn, 3200);
@@ -1479,7 +1526,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
 
   function updateStarsUi(){
     starPillNum.textContent = String(stars);
-    $('#starPill').setAttribute('aria-label', '모은 별 ' + stars + '개, 퀴즈로 이동');
+    $('#starPill').setAttribute('aria-label', T('모은 별 {n}개, 퀴즈로 이동', { n: stars }));
   }
   function recalcStars(){
     stars = solvedCount() + countSudoku() + countMatch();
@@ -1492,13 +1539,13 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     if (qi >= QUIZ.length){
       quizPlayEl.hidden = true;
       quizDoneEl.hidden = false;
-      quizDoneText.textContent = '지금까지 모은 별 ' + stars + '개! 참 잘했어요!';
+      quizDoneText.textContent = T('지금까지 모은 별 {n}개! 참 잘했어요!', { n: stars });
       return;
     }
     quizPlayEl.hidden = false;
     quizDoneEl.hidden = true;
     answered = false;
-    quizCountEl.textContent = '문제 ' + (qi + 1) + ' / ' + QUIZ.length;
+    quizCountEl.textContent = T('문제 {a} / {b}', { a: qi + 1, b: QUIZ.length });
     starRowEl.innerHTML = QUIZ.map(function(q, i){
       var on = store.get('quiz_' + q.id) === '1';
       return '<span class="star-slot' + (on ? ' is-on' : '') + '" data-i="' + i + '">' + STAR_SVG + '</span>';
@@ -1548,7 +1595,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       next.className = 'clay-btn primary';
       next.id = 'quizNext';
       var remaining = QUIZ.some(function(x){ return store.get('quiz_' + x.id) !== '1'; });
-      next.textContent = remaining ? '다음 문제' : '별 보러 가기';
+      next.textContent = tt(remaining ? '다음 문제' : '별 보러 가기');
       next.addEventListener('click', function(){
         if (remaining){
           var later = QUIZ.findIndex(function(x, i){ return i > qi && store.get('quiz_' + x.id) !== '1'; });
@@ -1584,6 +1631,25 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
 
   /* ---------- 3. 단어 놀이: 스도쿠 20단계 · 단어 연결 20라운드 ---------- */
   var THEMES = [{"name":"과일","ko":["사과","포도","바나나","딸기"],"en":["APPLE","GRAPE","BANANA","BERRY"],"puzzle":[1,0,-1,-1,-1,3,0,1,3,1,2,-1,0,2,1,3],"sol":[1,0,3,2,2,3,0,1,3,1,2,0,0,2,1,3]},{"name":"공룡","ko":["공룡","뿔","꼬리","날개"],"en":["DINO","HORN","TAIL","WING"],"puzzle":[1,3,2,-1,2,0,3,1,-1,2,-1,3,-1,1,0,2],"sol":[1,3,2,0,2,0,3,1,0,2,1,3,3,1,0,2]},{"name":"동물","ko":["강아지","고양이","토끼","개구리"],"en":["DOG","CAT","RABBIT","FROG"],"puzzle":[3,0,-1,1,1,2,3,-1,0,3,1,-1,2,1,-1,3],"sol":[3,0,2,1,1,2,3,0,0,3,1,2,2,1,0,3]},{"name":"바다","ko":["물고기","고래","문어","거북"],"en":["FISH","WHALE","OCTOPUS","TURTLE"],"puzzle":[-1,2,3,1,-1,-1,2,0,2,0,1,3,-1,1,0,2],"sol":[0,2,3,1,1,3,2,0,2,0,1,3,3,1,0,2]},{"name":"우주","ko":["별","달","해","우주"],"en":["STAR","MOON","SUN","SPACE"],"puzzle":[2,1,3,0,-1,-1,2,1,1,-1,0,3,-1,0,1,2],"sol":[2,1,3,0,0,3,2,1,1,2,0,3,3,0,1,2]},{"name":"날씨","ko":["비","바람","무지개","구름"],"en":["RAIN","WIND","RAINBOW","CLOUD"],"puzzle":[3,2,0,1,-1,0,3,2,2,-1,1,-1,0,-1,-1,-1],"sol":[3,2,0,1,1,0,3,2,2,3,1,0,0,1,2,3]},{"name":"색깔","ko":["빨강","파랑","노랑","초록"],"en":["RED","BLUE","YELLOW","GREEN"],"puzzle":[1,2,3,0,3,-1,2,1,2,-1,0,3,-1,-1,-1,-1],"sol":[1,2,3,0,3,0,2,1,2,1,0,3,0,3,1,2]},{"name":"숫자","ko":["하나","둘","셋","넷"],"en":["ONE","TWO","THREE","FOUR"],"puzzle":[1,-1,0,3,-1,0,2,-1,2,-1,1,-1,0,1,3,-1],"sol":[1,2,0,3,3,0,2,1,2,3,1,0,0,1,3,2]},{"name":"채소","ko":["당근","양파","옥수수","무"],"en":["CARROT","ONION","CORN","RADISH"],"puzzle":[-1,-1,3,-1,3,0,2,1,1,-1,0,2,-1,2,-1,3],"sol":[2,1,3,0,3,0,2,1,1,3,0,2,0,2,1,3]},{"name":"간식","ko":["사탕","쿠키","케이크","빵"],"en":["CANDY","COOKIE","CAKE","BREAD"],"puzzle":[-1,0,-1,3,3,-1,-1,-1,2,3,1,0,0,1,3,-1],"sol":[1,0,2,3,3,2,0,1,2,3,1,0,0,1,3,2]},{"name":"탈것","ko":["자동차","버스","기차","비행기"],"en":["CAR","BUS","TRAIN","PLANE"],"puzzle":[-1,3,-1,-1,0,-1,-1,-1,1,2,-1,0,3,0,-1,2],"sol":[2,3,0,1,0,1,2,3,1,2,3,0,3,0,1,2]},{"name":"학교","ko":["책","연필","가방","종이"],"en":["BOOK","PENCIL","BAG","PAPER"],"puzzle":[-1,1,2,3,-1,-1,-1,-1,3,2,-1,1,-1,0,3,-1],"sol":[0,1,2,3,2,3,1,0,3,2,0,1,1,0,3,2]},{"name":"집","ko":["집","침대","의자","문"],"en":["HOUSE","BED","CHAIR","DOOR"],"puzzle":[1,0,-1,-1,3,-1,-1,0,-1,3,-1,-1,-1,1,2,3],"sol":[1,0,3,2,3,2,1,0,2,3,0,1,0,1,2,3]},{"name":"악기","ko":["피아노","기타","북","피리"],"en":["PIANO","GUITAR","DRUM","FLUTE"],"puzzle":[-1,-1,0,-1,0,1,-1,-1,3,2,-1,-1,1,0,3,-1],"sol":[2,3,0,1,0,1,2,3,3,2,1,0,1,0,3,2]},{"name":"자연","ko":["꽃","나무","잎","풀"],"en":["FLOWER","TREE","LEAF","GRASS"],"puzzle":[3,-1,-1,1,-1,2,-1,-1,2,-1,0,-1,-1,3,1,2],"sol":[3,0,2,1,1,2,3,0,2,1,0,3,0,3,1,2]},{"name":"몸","ko":["눈","코","입","손"],"en":["EYE","NOSE","MOUTH","HAND"],"puzzle":[0,-1,-1,-1,2,-1,1,0,-1,-1,-1,-1,3,0,-1,-1],"sol":[0,1,3,2,2,3,1,0,1,2,0,3,3,0,2,1]},{"name":"스포츠","ko":["공","달리기","수영","축구"],"en":["BALL","RUN","SWIM","SOCCER"],"puzzle":[-1,-1,-1,0,-1,-1,1,-1,3,0,-1,1,1,-1,-1,-1],"sol":[2,1,3,0,0,3,1,2,3,0,2,1,1,2,0,3]},{"name":"장난감","ko":["인형","블록","로봇","풍선"],"en":["DOLL","BLOCK","ROBOT","BALLOON"],"puzzle":[-1,-1,0,-1,-1,1,-1,-1,-1,3,1,-1,1,-1,-1,3],"sol":[3,2,0,1,0,1,3,2,2,3,1,0,1,0,2,3]},{"name":"옷","ko":["모자","신발","바지","셔츠"],"en":["HAT","SHOES","PANTS","SHIRT"],"puzzle":[-1,0,3,2,-1,-1,1,-1,0,3,-1,-1,-1,-1,-1,-1],"sol":[1,0,3,2,3,2,1,0,0,3,2,1,2,1,0,3]},{"name":"기분","ko":["행복","슬픔","웃음","용감"],"en":["HAPPY","SAD","SMILE","BRAVE"],"puzzle":[-1,-1,-1,1,-1,3,-1,-1,-1,-1,0,-1,3,-1,1,2],"sol":[0,2,3,1,1,3,2,0,2,1,0,3,3,0,1,2]}];
+  /* 테마 이름·낱말을 현재 언어로 */
+  function themeName(t){ return tt(t.name); }
+  function localWords(t){
+    var l = L(), W = window.KW_THEMES_I18N;
+    if (!W || !t || typeof t._i === 'undefined') { return t.ko; }
+    if (l === 'ja' && W.words[t._i]) { return W.words[t._i]; }
+    if (l === 'es' && W.wordsEs[t._i]) { return W.wordsEs[t._i]; }
+    return t.ko;
+  }
+  function wordLang(){ var l = L(); if (l === 'ja') { return 'ja'; } if (l === 'es') { return 'es'; } return 'ko'; }
+  THEMES.forEach(function(t, i){ t._i = i; });
+  function syncWordLangBtn(){
+    var l = L();
+    var local = (l === 'ja') ? '日本語' : (l === 'es') ? 'Español' : (l === 'en' ? '한글' : '한글');
+    $$('.lang-btn').forEach(function(b){
+      if (b.getAttribute('data-lang') === 'ko') { b.textContent = local; }
+    });
+  }
+
   var BOXES = [[0,1,4,5],[2,3,6,7],[8,9,12,13],[10,11,14,15]];
   var WORD_TINTS = ['#D8F2E5','#FDE2CC','#D6ECFA','#FAF0BE'];
   var WORD_DOTS  = ['#5FBF9B','#F2944A','#6BC5EA','#F4C13F'];
@@ -1716,7 +1782,8 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
 
   function renderSudoku(){
     var t = THEMES[sStage];
-    var words = (sudokuLang === 'ko') ? t.ko : t.en;
+    var words = (sudokuLang === 'ko') ? localWords(t) : t.en;
+    var wLang = (sudokuLang === 'ko') ? wordLang() : 'en';
     var conflicts = sudokuConflicts(sBoard);
     var tiles = sudokuBoardEl.querySelectorAll('.s-tile');
     for (var k = 0; k < tiles.length; k++){
@@ -1729,24 +1796,24 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       if (sGiven[idx]){
         cls += ' given';
         btn.textContent = words[v] || '';
-        btn.style.fontSize = sudokuFont(sudokuLang, words[v]) + 'px';
+        btn.style.fontSize = sudokuFont(wLang, words[v]) + 'px';
         btn.disabled = false;
-        btn.setAttribute('aria-label', words[v] + ', 이미 채워진 칸');
+        btn.setAttribute('aria-label', T('{w}, 이미 채워진 칸', { w: words[v] }));
       } else if (v >= 0){
         cls += (sLocked[idx] ? ' hint' : ' filled');
         if (!sLocked[idx]) btn.style.setProperty('--tint', WORD_TINTS[v]);
-        btn.style.fontSize = sudokuFont(sudokuLang, words[v]) + 'px';
+        btn.style.fontSize = sudokuFont(wLang, words[v]) + 'px';
         btn.textContent = words[v];
         if (conflicts[idx]) cls += ' conflict';
         if (!sLocked[idx] && sSel === idx) cls += ' sel';
         btn.disabled = false;
-        btn.setAttribute('aria-label', (sLocked[idx] ? '힌트 ' : '') + words[v] + (conflicts[idx] ? ', 겹침' : ''));
+        btn.setAttribute('aria-label', T(sLocked[idx] ? '힌트 {w}' : '{w}', { w: words[v] }) + (conflicts[idx] ? tt(', 겹침') : ''));
       } else {
         cls += ' blank';
         btn.textContent = '';
         if (sSel === idx) cls += ' sel';
         btn.disabled = false;
-        btn.setAttribute('aria-label', '빈칸');
+        btn.setAttribute('aria-label', tt('빈칸'));
       }
       btn.className = cls;
     }
@@ -1757,14 +1824,14 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       b.className = 'word-card' + (sArmed === i ? ' is-on' : '');
       b.style.setProperty('--tint', WORD_TINTS[i]);
       b.style.setProperty('--dot', WORD_DOTS[i]);
-      b.style.fontSize = wordCardFont(sudokuLang, w) + 'px';
+      b.style.fontSize = wordCardFont(wLang, w) + 'px';
       b.setAttribute('data-word', String(i));
       b.innerHTML = '<span class="wc-dot" aria-hidden="true"></span><span>' + w + '</span>';
-      b.setAttribute('aria-label', w + ' 낱말 넣기');
+      b.setAttribute('aria-label', T('{w} 낱말 넣기', { w: w }));
       b.addEventListener('click', function(){ onWordCard(i); });
       wordCardsEl.appendChild(b);
     });
-    sudokuSubEl.textContent = t.name + ' · 빈칸 ' + sBlanks + '개';
+    sudokuSubEl.textContent = T('{name} · 빈칸 {n}개', { name: themeName(t), n: sBlanks });
   }
 
   function renderSudokuGrid(){
@@ -1776,7 +1843,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       b.type = 'button';
       b.className = 'stage-badge' + (done ? ' is-done' : '');
       b.setAttribute('data-stage', String(i));
-      b.setAttribute('aria-label', '스테이지 ' + (i + 1) + ' ' + t.name + (done ? ', 클리어' : ''));
+      b.setAttribute('aria-label', T('스테이지 {n} {name}{done}', { n: i + 1, name: themeName(t), done: done ? tt(', 클리어') : '' }));
       b.innerHTML = '<span class="sb-num">' + (i + 1) + '</span><span class="sb-name">' + t.name + '</span><span class="sb-star" aria-hidden="true">' + STAR_SVG + '</span>';
       b.addEventListener('click', function(){ openSudokuStage(i); });
       grid.appendChild(b);
@@ -1795,10 +1862,10 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     sArmed = null;
     sDone = false;
     sudokuInPlay = true;
-    sudokuTitleEl.textContent = '스테이지 ' + (i + 1);
+    sudokuTitleEl.textContent = T('스테이지 {n}', { n: i + 1 });
     buildSudokuBoard();
     renderSudoku();
-    setMsg(sudokuMsgEl, '칸을 탭하고 아래 낱말 카드를 탭해요!', '');
+    setMsg(sudokuMsgEl, tt('칸을 탭하고 아래 낱말 카드를 탭해요!'), '');
     switchGame('sudoku');
     window.scrollTo(0, 0);
   }
@@ -1806,7 +1873,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
   function onTileClick(idx){
     if (sDone) return;
     if (sGiven[idx] || sLocked[idx]){
-      setMsg(sudokuMsgEl, '이 칸은 이미 정해져 있어요. 빈칸을 골라 보세요!', '');
+      setMsg(sudokuMsgEl, tt('이 칸은 이미 정해져 있어요. 빈칸을 골라 보세요!'), '');
       return;
     }
     if (sArmed !== null){
@@ -1815,7 +1882,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     }
     sSel = idx;
     renderSudoku();
-    setMsg(sudokuMsgEl, '아래 낱말 카드에서 넣을 낱말을 골라요!', '');
+    setMsg(sudokuMsgEl, tt('아래 낱말 카드에서 넣을 낱말을 골라요!'), '');
   }
 
   function onWordCard(i){
@@ -1826,13 +1893,13 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     }
     var empty = sBoard.findIndex(function(v, k){ return v < 0 && !sGiven[k] && !sLocked[k]; });
     if (empty < 0){
-      setMsg(sudokuMsgEl, '빈칸이 없어요! 바꾸고 싶은 칸을 먼저 탭해 주세요.', '');
+      setMsg(sudokuMsgEl, tt('빈칸이 없어요! 바꾸고 싶은 칸을 먼저 탭해 주세요.'), '');
       return;
     }
     sArmed = (sArmed === i) ? null : i;
     if (sArmed !== null && sSel === null) sSel = empty;
     renderSudoku();
-    setMsg(sudokuMsgEl, sArmed !== null ? '낱말을 골랐어요! 넣을 칸을 탭해 보세요!' : '칸을 탭하고 낱말 카드를 골라요!', '');
+    setMsg(sudokuMsgEl, tt(sArmed !== null ? '낱말을 골랐어요! 넣을 칸을 탭해 보세요!' : '칸을 탭하고 낱말 카드를 골라요!'), '');
   }
 
   function placeWord(idx, w){
@@ -1854,11 +1921,11 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     sSel = (next >= 0) ? next : null;
     renderSudoku();
     if (Object.keys(conf).length > 0){
-      setMsg(sudokuMsgEl, '앗, 같은 낱말이 두 번 들어갔어요! 다른 낱말을 골라 봐요.', 'warn');
+      setMsg(sudokuMsgEl, tt('앗, 같은 낱말이 두 번 들어갔어요! 다른 낱말을 골라 봐요.'), 'warn');
     } else if (sBoard.every(function(v){ return v >= 0; })){
-      setMsg(sudokuMsgEl, '빈칸이 다 찼어요! 겹치는 낱말이 없는지 살펴봐요.', 'warn');
+      setMsg(sudokuMsgEl, tt('빈칸이 다 찼어요! 겹치는 낱말이 없는지 살펴봐요.'), 'warn');
     } else {
-      setMsg(sudokuMsgEl, '좋아요! 차근차근 채워 봐요.', 'ok');
+      setMsg(sudokuMsgEl, tt('좋아요! 차근차근 채워 봐요.'), 'ok');
     }
   }
 
@@ -1873,9 +1940,9 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     var t = THEMES[sStage];
     var hasNext = sStage < THEMES.length - 1;
     openClear(
-      '스테이지 ' + (sStage + 1) + ' 클리어!',
-      wasNew ? '새 별을 받았어요! ' + t.name + ' 낱말을 모두 채웠어요.' : '또 풀어 봤네요! 정말 대단해요!',
-      hasNext ? '다음 스테이지' : '스테이지 목록',
+      T('스테이지 {n} 클리어!', { n: sStage + 1 }),
+      wasNew ? T('새 별을 받았어요! {name} 낱말을 모두 채웠어요.', { name: themeName(t) }) : tt('또 풀어 봤네요! 정말 대단해요!'),
+      tt(hasNext ? '다음 스테이지' : '스테이지 목록'),
       function(){ if (hasNext) openSudokuStage(sStage + 1); else backToSudokuList(); },
       hasNext ? backToSudokuList : null
     );
@@ -1895,7 +1962,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     if (sSel !== null && sBoard[sSel] < 0 && !sGiven[sSel] && !sLocked[sSel]) target = sSel;
     if (target < 0) target = sBoard.findIndex(function(v, k){ return v < 0 && !sGiven[k] && !sLocked[k]; });
     if (target < 0){
-      setMsg(sudokuMsgEl, '빈칸이 없어요! 이제 다 채웠어요.', '');
+      setMsg(sudokuMsgEl, tt('빈칸이 없어요! 이제 다 채웠어요.'), '');
       return;
     }
     sBoard[target] = THEMES[sStage].sol[target];
@@ -1916,7 +1983,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     }
     sSel = (next >= 0) ? next : null;
     renderSudoku();
-    setMsg(sudokuMsgEl, '쿠웅이가 살짝 알려 줬어요! 이어서 채워 봐요.', 'ok');
+    setMsg(sudokuMsgEl, tt('쿠웅이가 살짝 알려 줬어요! 이어서 채워 봐요.'), 'ok');
   });
 
   document.getElementById('sudokuReset').addEventListener('click', function(){
@@ -1927,7 +1994,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     sArmed = null;
     sSel = sBoard.findIndex(function(v){ return v < 0; });
     renderSudoku();
-    setMsg(sudokuMsgEl, '처음 상태로 다시 돌아왔어요. 천천히 해 봐요!', '');
+    setMsg(sudokuMsgEl, tt('처음 상태로 다시 돌아왔어요. 천천히 해 봐요!'), '');
   });
 
   function setSudokuLang(l){
@@ -1971,7 +2038,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       b.type = 'button';
       b.className = 'stage-badge' + (done ? ' is-done' : '');
       b.setAttribute('data-round', String(i));
-      b.setAttribute('aria-label', '라운드 ' + (i + 1) + ' ' + t.name + (done ? ', 클리어' : ''));
+      b.setAttribute('aria-label', T('라운드 {n} {name}{done}', { n: i + 1, name: themeName(t), done: done ? tt(', 클리어') : '' }));
       b.innerHTML = '<span class="sb-num">' + (i + 1) + '</span><span class="sb-name">' + t.name + '</span><span class="sb-star" aria-hidden="true">' + STAR_SVG + '</span>';
       b.addEventListener('click', function(){ openMatchRound(i); });
       grid.appendChild(b);
@@ -1984,7 +2051,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     b.className = 'm-card';
     b.setAttribute('data-side', side);
     b.setAttribute('data-pair', String(pair));
-    b.setAttribute('aria-label', (side === 'ko' ? '한글 ' : '영어 ') + word);
+    b.setAttribute('aria-label', T(side === 'ko' ? '한글 {w}' : '영어 {w}', { w: word }));
     var txt = document.createElement('span');
     txt.className = 'm-txt';
     txt.textContent = word;
@@ -2014,12 +2081,13 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     var colKo = document.getElementById('matchColKo');
     var colEn = document.getElementById('matchColEn');
     colKo.innerHTML = ''; colEn.innerHTML = '';
-    koOrder.forEach(function(p){ colKo.appendChild(makeMatchCard('ko', p, t.ko[p])); });
+    var lw = localWords(t);
+    koOrder.forEach(function(p){ colKo.appendChild(makeMatchCard('ko', p, lw[p])); });
     enOrder.forEach(function(p){ colEn.appendChild(makeMatchCard('en', p, t.en[p])); });
     matchLinesEl.innerHTML = '';
-    matchTitleEl.textContent = '라운드 ' + (i + 1);
-    matchSubEl.textContent = t.name + ' · 4쌍을 짝지어 연결해요!';
-    setMsg(matchMsgEl, '왼쪽 한글 낱말과 오른쪽 영어 낱말을 차례로 탭해요!', '');
+    matchTitleEl.textContent = T('라운드 {n}', { n: i + 1 });
+    matchSubEl.textContent = T('{name} · 4쌍을 짝지어 연결해요!', { name: themeName(t) });
+    setMsg(matchMsgEl, tt('왼쪽 한글 낱말과 오른쪽 영어 낱말을 차례로 탭해요!'), '');
     matchInPlay = true;
     switchGame('match');
     window.scrollTo(0, 0);
@@ -2031,7 +2099,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     if (!mSel){
       mSel = { side:side, pair:pair, el:btn };
       btn.classList.add('is-sel');
-      setMsg(matchMsgEl, side === 'ko' ? '이제 오른쪽에서 짝이 되는 영어 낱말을 찾아요!' : '이제 왼쪽에서 짝이 되는 한글 낱말을 찾아요!', '');
+      setMsg(matchMsgEl, tt(side === 'ko' ? '이제 오른쪽에서 짝이 되는 영어 낱말을 찾아요!' : '이제 왼쪽에서 짝이 되는 한글 낱말을 찾아요!'), '');
       return;
     }
     if (mSel.side === side){
@@ -2048,7 +2116,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       mMatched[pair] = true;
       mSel = null;
       drawMatchLines();
-      setMsg(matchMsgEl, '정답이에요! ' + t.ko[pair] + ' = ' + t.en[pair] + ' 짝을 찾았어요!', 'ok');
+      setMsg(matchMsgEl, T('정답이에요! {a} = {b} 짝을 찾았어요!', { a: localWords(t)[pair], b: t.en[pair] }), 'ok');
       if (Object.keys(mMatched).length === 4){
         mMatchBusy = true;
         setTimeout(function(){ mMatchBusy = false; finishMatchRound(); }, 650);
@@ -2059,7 +2127,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       a.classList.remove('is-sel');
       a.classList.add('wrong', 'shake');
       b.classList.add('wrong', 'shake');
-      setMsg(matchMsgEl, '아쉬워요! 다시 한번 찾아볼까요?', 'warn');
+      setMsg(matchMsgEl, tt('아쉬워요! 다시 한번 찾아볼까요?'), 'warn');
       mWrongTimer = setTimeout(function(){
         a.classList.remove('wrong', 'shake');
         b.classList.remove('wrong', 'shake');
@@ -2101,9 +2169,9 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     var t = THEMES[mRound];
     var hasNext = mRound < THEMES.length - 1;
     openClear(
-      '라운드 ' + (mRound + 1) + ' 클리어!',
-      wasNew ? '새 별을 받았어요! ' + t.name + ' 짝을 모두 맞혔어요.' : '또 해 봤네요! 정말 잘했어요!',
-      hasNext ? '다음 라운드' : '라운드 목록',
+      T('라운드 {n} 클리어!', { n: mRound + 1 }),
+      wasNew ? T('새 별을 받았어요! {name} 짝을 모두 맞혔어요.', { name: themeName(t) }) : tt('또 해 봤네요! 정말 잘했어요!'),
+      tt(hasNext ? '다음 라운드' : '라운드 목록'),
       function(){ if (hasNext) openMatchRound(mRound + 1); else backToMatchList(); },
       hasNext ? backToMatchList : null
     );
@@ -2181,7 +2249,37 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     updateHabitSummary();
   }
 
+  /* 매칭 카드의 낱말·aria-label만 새 언어로 바꿔 끼우기 (맞힌 짝 유지) */
+  function relocalizeMatch(){
+    var t = THEMES[mRound]; var lw = localWords(t);
+    Array.prototype.forEach.call(document.querySelectorAll('#matchBoard .m-card'), function (c) {
+      var side = c.getAttribute('data-side');
+      var pair = parseInt(c.getAttribute('data-pair'), 10);
+      var word = side === 'ko' ? lw[pair] : t.en[pair];
+      var txt = c.querySelector('.m-txt');
+      if (txt) { txt.textContent = word; if (side === 'en') { txt.style.fontSize = matchEnFont(word.length) + 'px'; } }
+      c.setAttribute('aria-label', T(side === 'ko' ? '한글 {w}' : '영어 {w}', { w: word }));
+    });
+  }
+
+  /* ---------- 언어 바뀌면 다시 그리기 ---------- */
+  document.addEventListener('kw:lang', function () {
+    syncWordLangBtn();
+    $$('.swatch').forEach(function(b){
+      var n = b.getAttribute('data-colorname');
+      if (n) { b.setAttribute('aria-label', T('{c} 색', { c: tt(n) })); b.title = tt(n); }
+    });
+    resetClearBtn();
+    renderQuiz();
+    renderSudokuGrid();
+    renderMatchGrid();
+    if (sudokuInPlay) { sudokuTitleEl.textContent = T('스테이지 {n}', { n: sStage + 1 }); renderSudoku(); setMsg(sudokuMsgEl, tt('칸을 탭하고 아래 낱말 카드를 탭해요!'), ''); }
+    if (matchInPlay) { relocalizeMatch(); matchTitleEl.textContent = T('라운드 {n}', { n: mRound + 1 }); matchSubEl.textContent = T('{name} · 4쌍을 짝지어 연결해요!', { name: themeName(THEMES[mRound]) }); setMsg(matchMsgEl, tt('왼쪽 한글 낱말과 오른쪽 영어 낱말을 차례로 탭해요!'), ''); }
+    recalcStars();
+  });
+
   /* ---------- 시작 ---------- */
+  syncWordLangBtn();
   renderQuiz();
   initHabits();
   renderSudokuGrid();
