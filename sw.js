@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.5.0';
+const VERSION = 'v1.5.1';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -244,8 +244,14 @@ async function cacheFirstAsset(req) {
   const cache = await caches.open(CACHE_NAME);
   const isRange = req.headers.has('range');  // 오디오 탐색(Range) 요청은 캐시본(전체)으로 바로 응답
 
+  // 버전 쿼리(?v=2 등)가 붙은 동요 MP3는 정확한 URL로만 매칭해, 이전 캐시본이 대신 응답하지 않게 합니다.
+  const assetUrl = new URL(req.url);
+  const isSongsAudio = /^\/assets\/audio\/songs\/[^/]+\.mp3$/.test(assetUrl.pathname);
   let cached = null;
-  try { cached = await cache.match(req, { ignoreSearch: true }); } catch (err) {}
+  try { cached = await cache.match(req); } catch (err) {}
+  if (!cached && !isSongsAudio) {
+    try { cached = await cache.match(req, { ignoreSearch: true }); } catch (err) {}
+  }
 
   if (cached) {
     if (!isRange) {
