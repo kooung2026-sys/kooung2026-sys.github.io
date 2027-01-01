@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.4.1';
+const VERSION = 'v1.5.0';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -13,6 +13,7 @@ const PRECACHE_URLS = [
   '/story.html',
   '/play.html',
   '/world.html',
+  '/songs.html',
   '/manifest.webmanifest',
   '/assets/pwa.css',
   '/assets/pwa.js',
@@ -120,37 +121,44 @@ const PRECACHE_URLS = [
   '/assets/kids/wp_dreamland.jpg',
 
   // 세계여행(world.html) — 나라별 쿠웅이 이미지·국기·데이터,
-  '/assets/world/kr.webp',,
-  '/assets/world/kr_t.webp',,
-  '/assets/world/jp.webp',,
-  '/assets/world/jp_t.webp',,
-  '/assets/world/us.webp',,
-  '/assets/world/us_t.webp',,
-  '/assets/world/fr.webp',,
-  '/assets/world/fr_t.webp',,
-  '/assets/world/it.webp',,
-  '/assets/world/it_t.webp',,
-  '/assets/world/gb.webp',,
-  '/assets/world/gb_t.webp',,
-  '/assets/world/au.webp',,
-  '/assets/world/au_t.webp',,
-  '/assets/world/eg.webp',,
-  '/assets/world/eg_t.webp',,
-  '/assets/world/br.webp',,
-  '/assets/world/br_t.webp',,
-  '/assets/world/th.webp',,
-  '/assets/world/th_t.webp',,
-  '/assets/world/flag_kr.webp',,
-  '/assets/world/flag_jp.webp',,
-  '/assets/world/flag_us.webp',,
-  '/assets/world/flag_fr.webp',,
-  '/assets/world/flag_it.webp',,
-  '/assets/world/flag_gb.webp',,
-  '/assets/world/flag_au.webp',,
-  '/assets/world/flag_eg.webp',,
-  '/assets/world/flag_br.webp',,
-  '/assets/world/flag_th.webp',,
-  '/assets/world/countries.js'
+  '/assets/world/kr.webp',
+  '/assets/world/kr_t.webp',
+  '/assets/world/jp.webp',
+  '/assets/world/jp_t.webp',
+  '/assets/world/us.webp',
+  '/assets/world/us_t.webp',
+  '/assets/world/fr.webp',
+  '/assets/world/fr_t.webp',
+  '/assets/world/it.webp',
+  '/assets/world/it_t.webp',
+  '/assets/world/gb.webp',
+  '/assets/world/gb_t.webp',
+  '/assets/world/au.webp',
+  '/assets/world/au_t.webp',
+  '/assets/world/eg.webp',
+  '/assets/world/eg_t.webp',
+  '/assets/world/br.webp',
+  '/assets/world/br_t.webp',
+  '/assets/world/th.webp',
+  '/assets/world/th_t.webp',
+  '/assets/world/flag_kr.webp',
+  '/assets/world/flag_jp.webp',
+  '/assets/world/flag_us.webp',
+  '/assets/world/flag_fr.webp',
+  '/assets/world/flag_it.webp',
+  '/assets/world/flag_gb.webp',
+  '/assets/world/flag_au.webp',
+  '/assets/world/flag_eg.webp',
+  '/assets/world/flag_br.webp',
+  '/assets/world/flag_th.webp',
+  '/assets/world/countries.js',
+
+  // 동요방(songs.html) — 곡 커버 5장 (MP3 5곡은 용량이 커서 재생할 때 런타임 캐시로 받아요)
+  '/assets/songs/cover-hello.webp',
+  '/assets/songs/cover-brush.webp',
+  '/assets/songs/cover-numbers.webp',
+  '/assets/songs/cover-colors.webp',
+  '/assets/songs/cover-lullaby.webp'
 ];
 
 self.addEventListener('install', (event) => {

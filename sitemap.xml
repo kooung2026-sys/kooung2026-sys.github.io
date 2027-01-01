@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kooung2026-sys.github.io/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -136,6 +136,29 @@
     <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/world/au.webp</image:loc>
       <image:title>호주 — 탐험가 모자 쿠웅이와 시드니 오페라하우스</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kooung2026-sys.github.io/songs.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/og_songs.png</image:loc>
+      <image:title>쿠웅이 동요방 — 쿠웅이 오리지널 동요 5곡 연속듣기와 큰 글씨 가사지</image:title>
+      <image:caption>아기 공룡 쿠웅이와 함께 따라 부르는 오리지널 한국어 동요 5곡</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/songs/cover-hello.webp</image:loc>
+      <image:title>안녕! 쿠웅이 인사 송 — 인사 예절 동요</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/songs/cover-brush.webp</image:loc>
+      <image:title>치카포카 양치 송 — 양치 습관 동요</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/songs/cover-lullaby.webp</image:loc>
+      <image:title>반짝반짝 잘자요 송 — 오르골 자장가</image:title>
     </image:image>
   </url>
   <url>

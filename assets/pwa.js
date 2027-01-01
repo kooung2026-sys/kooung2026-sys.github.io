@@ -9,6 +9,9 @@
   'use strict';
 
   var docEl = document.documentElement;
+  /* 한국어 페이지는 그대로 한국어, <html lang="en"> 페이지(홈 EN 모드)는 영어 안내 */
+  function isEnPage() { return (String(docEl.lang || '').toLowerCase().indexOf('en') === 0); }
+  function T(ko, en) { return isEnPage() ? en : ko; }
   var APP_ICON = '/assets/icons/apple-touch-icon.png';
   var APP_URL = 'https://kooung2026-sys.github.io/';
   var FLOAT_KEY = 'kuwoongPwaFloatClosed';
@@ -70,7 +73,7 @@
     docEl.classList.add('pwa-installed');
     window.clearTimeout(floatTimer);
     removeFloat();
-    showToast('홈 화면에 쿠웅이가 추가되었어요!');
+    showToast(T('홈 화면에 쿠웅이가 추가되었어요!', 'Kuwoong has been added to your home screen!'));
   });
 
   /* ---------- 4. 「앱으로 설치하기」 클릭 처리 ---------- */
@@ -130,6 +133,18 @@
     }, 700);
   }
 
+  function syncFloatLang() {
+    if (!floatEl) { return; }
+    var btn = floatEl.querySelector('.pwa-float-btn');
+    var strong = floatEl.querySelector('.pwa-float-text strong');
+    var small = floatEl.querySelector('.pwa-float-text small');
+    var close = floatEl.querySelector('.pwa-float-close');
+    if (btn) { btn.setAttribute('aria-label', T('쿠웅이를 휴대폰 홈 화면에 앱으로 설치하기', 'Install Kuwoong on your phone home screen as an app')); }
+    if (strong) { strong.textContent = T('📱 앱으로 설치하기', '📱 Install as an App'); }
+    if (small) { small.textContent = T('홈 화면에 쿠웅이 담기', 'Add Kuwoong to your home screen'); }
+    if (close) { close.setAttribute('aria-label', T('설치 안내 닫기', 'Close install guide')); }
+  }
+
   function createFloat() {
     if (floatEl || isStandaloneMode() || docEl.classList.contains('pwa-installed')) { return; }
     if (docEl.classList.contains('pwa-float-off')) { return; }
@@ -142,6 +157,7 @@
       '</button>' +
       '<button type="button" class="pwa-float-close" aria-label="설치 안내 닫기">×</button>';
     document.body.appendChild(floatEl);
+    syncFloatLang();
     floatEl.querySelector('.pwa-float-close').addEventListener('click', function () {
       try { window.sessionStorage.setItem(FLOAT_KEY, '1'); } catch (err) {}
       docEl.classList.add('pwa-float-off');
@@ -176,17 +192,17 @@
     if (isIOS) {
       head =
         '<span class="pwa-badge">iPhone · iPad</span>' +
-        '<h3 id="pwaDlgTitle">쿠웅이를 홈 화면에<br>앱처럼 담아요</h3>' +
-        '<p>사파리에서 두 단계면 끝나요.</p>';
+        '<h3 id="pwaDlgTitle">' + T('쿠웅이를 홈 화면에<br>앱처럼 담아요', 'Put Kuwoong on your home screen<br>just like an app') + '</h3>' +
+        '<p>' + T('사파리에서 두 단계면 끝나요.', 'Two steps in Safari and you’re done.') + '</p>';
       steps =
         '<div class="pwa-step">' +
           '<span class="pwa-step-num">1</span>' +
           '<div class="pwa-step-body">' +
-            '<p class="pwa-step-title">화면 <strong>아래쪽</strong>의 <span class="pwa-kbd">□↑ 공유</span> 버튼을 눌러요</p>' +
+            '<p class="pwa-step-title">' + (isEnPage() ? 'Tap the <span class="pwa-kbd">□↑ Share</span> button at the <strong>bottom</strong> of the screen' : '화면 <strong>아래쪽</strong>의 <span class="pwa-kbd">□↑ 공유</span> 버튼을 눌러요') + '</p>' +
             '<div class="pwa-mock" aria-hidden="true"><div class="pwa-mock-bar">' +
               '<span class="pwa-mock-ic">‹</span>' +
               '<span class="pwa-mock-ic">›</span>' +
-              '<span class="pwa-mock-ic pwa-mock-hl">' + svgShare() + '<em>공유</em></span>' +
+              '<span class="pwa-mock-ic pwa-mock-hl">' + svgShare() + '<em>' + T('공유', 'Share') + '</em></span>' +
               '<span class="pwa-mock-ic">' + svgBook() + '</span>' +
               '<span class="pwa-mock-ic">' + svgTabs() + '</span>' +
             '</div></div>' +
@@ -195,61 +211,62 @@
         '<div class="pwa-step">' +
           '<span class="pwa-step-num">2</span>' +
           '<div class="pwa-step-body">' +
-            '<p class="pwa-step-title">아래로 내려 <span class="pwa-kbd">홈 화면에 추가</span>를 누르고, 오른쪽 위 <span class="pwa-kbd">추가</span>를 눌러요</p>' +
+            '<p class="pwa-step-title">' + (isEnPage() ? 'Scroll down and tap <span class="pwa-kbd">Add to Home Screen</span>, then tap <span class="pwa-kbd">Add</span> at the top right' : '아래로 내려 <span class="pwa-kbd">홈 화면에 추가</span>를 누르고, 오른쪽 위 <span class="pwa-kbd">추가</span>를 눌러요') + '</p>' +
             '<div class="pwa-mock pwa-mock-sheet" aria-hidden="true">' +
-              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">🔗</span>링크 복사</div>' +
-              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">☆</span>즐겨찾기 추가</div>' +
-              '<div class="pwa-sheet-row pwa-mock-hl"><span class="pwa-sheet-ic">＋</span>홈 화면에 추가<span class="pwa-tap">👆</span></div>' +
-              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">✉️</span>메시지 보내기</div>' +
+              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">🔗</span>' + T('링크 복사', 'Copy Link') + '</div>' +
+              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">☆</span>' + T('즐겨찾기 추가', 'Add to Favorites') + '</div>' +
+              '<div class="pwa-sheet-row pwa-mock-hl"><span class="pwa-sheet-ic">＋</span>' + T('홈 화면에 추가', 'Add to Home Screen') + '<span class="pwa-tap">👆</span></div>' +
+              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">✉️</span>' + T('메시지 보내기', 'Send Message') + '</div>' +
             '</div>' +
           '</div>' +
         '</div>';
     } else {
       head =
-        '<span class="pwa-badge">홈 화면에 앱 설치</span>' +
-        '<h3 id="pwaDlgTitle">쿠웅이를 홈 화면에<br>앱처럼 담아요</h3>' +
-        '<p>' + (isAndroid ? '크롬·삼성 인터넷에서 두 단계면 끝나요.' : '크롬 브라우저에서 두 단계면 끝나요.') + '</p>';
+        '<span class="pwa-badge">' + T('홈 화면에 앱 설치', 'Install app on home screen') + '</span>' +
+        '<h3 id="pwaDlgTitle">' + T('쿠웅이를 홈 화면에<br>앱처럼 담아요', 'Put Kuwoong on your home screen<br>just like an app') + '</h3>' +
+        '<p>' + (isAndroid ? T('크롬·삼성 인터넷에서 두 단계면 끝나요.', 'Two steps in Chrome or Samsung Internet.') : T('크롬 브라우저에서 두 단계면 끝나요.', 'Two steps in the Chrome browser.')) + '</p>';
       steps =
         '<div class="pwa-step">' +
           '<span class="pwa-step-num">1</span>' +
           '<div class="pwa-step-body">' +
-            '<p class="pwa-step-title">브라우저 오른쪽 위 <span class="pwa-kbd">⋮</span> 메뉴 버튼을 눌러요</p>' +
+            '<p class="pwa-step-title">' + (isEnPage() ? 'Tap the <span class="pwa-kbd">⋮</span> menu button at the top right of the browser' : '브라우저 오른쪽 위 <span class="pwa-kbd">⋮</span> 메뉴 버튼을 눌러요') + '</p>' +
             '<div class="pwa-mock" aria-hidden="true"><div class="pwa-mock-chrome">' +
               '<span class="pwa-mock-urlbar"><span>kooung2026-sys.github.io</span></span>' +
-              '<span class="pwa-mock-ic pwa-mock-hl">⋮<em>메뉴</em></span>' +
+              '<span class="pwa-mock-ic pwa-mock-hl">⋮<em>' + T('메뉴', 'Menu') + '</em></span>' +
             '</div></div>' +
           '</div>' +
         '</div>' +
         '<div class="pwa-step">' +
           '<span class="pwa-step-num">2</span>' +
           '<div class="pwa-step-body">' +
-            '<p class="pwa-step-title"><span class="pwa-kbd">앱 설치</span> 또는 <span class="pwa-kbd">홈 화면에 추가</span>를 선택해요</p>' +
+            '<p class="pwa-step-title">' + (isEnPage() ? 'Choose <span class="pwa-kbd">Install app</span> or <span class="pwa-kbd">Add to Home screen</span>' : '<span class="pwa-kbd">앱 설치</span> 또는 <span class="pwa-kbd">홈 화면에 추가</span>를 선택해요') + '</p>' +
             '<div class="pwa-mock pwa-mock-sheet" aria-hidden="true">' +
-              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">↗</span>새 탭에서 열기</div>' +
-              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">☆</span>북마크</div>' +
-              '<div class="pwa-sheet-row pwa-mock-hl"><span class="pwa-sheet-ic">＋</span>앱 설치 · 홈 화면에 추가<span class="pwa-tap">👆</span></div>' +
-              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">⇪</span>공유</div>' +
+              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">↗</span>' + T('새 탭에서 열기', 'Open in new tab') + '</div>' +
+              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">☆</span>' + T('북마크', 'Bookmark') + '</div>' +
+              '<div class="pwa-sheet-row pwa-mock-hl"><span class="pwa-sheet-ic">＋</span>' + T('앱 설치 · 홈 화면에 추가', 'Install app · Add to Home screen') + '<span class="pwa-tap">👆</span></div>' +
+              '<div class="pwa-sheet-row"><span class="pwa-sheet-ic">⇪</span>' + T('공유', 'Share') + '</div>' +
             '</div>' +
           '</div>' +
         '</div>';
     }
 
     var inapp = isInApp
-      ? '<div class="pwa-inapp-note">지금은 카카오톡 같은 앱 안의 브라우저에서 열려 있어요. 오른쪽 위 <strong>⋮ ···</strong> → <strong>다른 브라우저로 열기(사파리/크롬)</strong>를 누른 뒤 다시 설치해 주세요.<br>' +
-        '<button type="button" class="pwa-copy-url">🔗 주소 복사하기</button></div>'
+      ? '<div class="pwa-inapp-note">' + (isEnPage()
+          ? 'You’re viewing this in an in-app browser such as KakaoTalk. Tap <strong>⋮ ···</strong> at the top right → <strong>Open in browser (Safari/Chrome)</strong>, then try installing again.<br><button type="button" class="pwa-copy-url">🔗 Copy address</button></div>'
+          : '지금은 카카오톡 같은 앱 안의 브라우저에서 열려 있어요. 오른쪽 위 <strong>⋮ ···</strong> → <strong>다른 브라우저로 열기(사파리/크롬)</strong>를 누른 뒤 다시 설치해 주세요.<br><button type="button" class="pwa-copy-url">🔗 주소 복사하기</button></div>')
       : '';
 
     return '' +
       '<div class="pwa-dlg-head">' +
-        '<button type="button" class="pwa-dlg-close" aria-label="닫기">×</button>' +
-        '<img class="pwa-dlg-icon" src="' + APP_ICON + '" alt="쿠웅이 앱 아이콘" width="76" height="76">' +
+        '<button type="button" class="pwa-dlg-close" aria-label="' + T('닫기', 'Close') + '">×</button>' +
+        '<img class="pwa-dlg-icon" src="' + APP_ICON + '" alt="' + T('쿠웅이 앱 아이콘', 'Kuwoong app icon') + '" width="76" height="76">' +
         head +
       '</div>' +
       inapp +
       '<div class="pwa-steps">' + steps + '</div>' +
       '<div class="pwa-dlg-foot">' +
-        '<button type="button" class="pwa-dlg-ok">알겠어요</button>' +
-        '<p class="pwa-dlg-tip">설치하면 홈 화면에 쿠웅이 아이콘이 생기고, 주소창 없이 앱처럼 열려요.</p>' +
+        '<button type="button" class="pwa-dlg-ok">' + T('알겠어요', 'Got it') + '</button>' +
+        '<p class="pwa-dlg-tip">' + T('설치하면 홈 화면에 쿠웅이 아이콘이 생기고, 주소창 없이 앱처럼 열려요.', 'Once installed, a Kuwoong icon appears on your home screen and the site opens like an app, without the address bar.') + '</p>' +
       '</div>';
   }
 
@@ -316,7 +333,7 @@
 
   function copyUrl() {
     var done = function () {
-      showToast('주소를 복사했어요. 사파리·크롬 주소창에 붙여넣어 열어 주세요');
+      showToast(T('주소를 복사했어요. 사파리·크롬 주소창에 붙여넣어 열어 주세요', 'Address copied. Paste it into Safari or Chrome to open it.'));
     };
     var legacy = function () {
       try {
@@ -360,6 +377,14 @@
   function init() {
     docEl.classList.toggle('pwa-standalone', isStandaloneMode());
     if (!isStandaloneMode()) { scheduleFloat(); }
+    document.addEventListener('kw:lang', function () {
+      syncFloatLang();
+      if (dialogEl && dialogEl.open) {
+        dialogEl.innerHTML = guideHTML();
+        var ok = dialogEl.querySelector('.pwa-dlg-ok');
+        if (ok) { try { ok.focus({ preventScroll: true }); } catch (err) {} }
+      }
+    });
 
     if (window.matchMedia) {
       try {

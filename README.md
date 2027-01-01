@@ -7,6 +7,7 @@
 
 ## 구성
 - `index.html` — 홈페이지 본체 (본문·스타일·스크립트 포함, SEO 메타태그·Open Graph·구조화 데이터(JSON-LD)·공유 버튼 포함)
+- `songs.html` — 「쿠웅이 동요방」: 오리지널 동요 5곡 플레이리스트·전곡 연속재생·큰 글씨 가사지·오늘 들은 동요 스티커 (음원 `assets/audio/songs/`, 곡 커버 `assets/songs/`)
 - `robots.txt` — 검색엔진 크롤링 허용 + 사이트맵 주소
 - `sitemap.xml` — 홈페이지·무료 PDF·배경화면 이미지 사이트맵
 - `assets/img/og_cover.png` — 카카오톡·SNS 공유 미리보기 이미지 (1200×630)
