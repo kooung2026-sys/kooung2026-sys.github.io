@@ -2626,7 +2626,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
   var savedTab = null;
   try{ savedTab = sessionStorage.getItem('kw_tab'); }catch(e){}
   var urlTab = null;
-  try{ urlTab = new URLSearchParams(location.search).get('tab'); }catch(e){}
+  try{ var _q=new URLSearchParams(location.search); urlTab=_q.get('tab')||({spot:'diff'})[_q.get('game')]||_q.get('game'); }catch(e){}
   var initTab = (urlTab && TABS.indexOf(urlTab) >= 0) ? urlTab : (TABS.indexOf(savedTab) >= 0 ? savedTab : 'color');
   setTab(initTab, { save:false });
 })();
