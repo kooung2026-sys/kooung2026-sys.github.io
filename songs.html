@@ -925,7 +925,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   var cur = 0;
   var started = false;      // 이번 방문에서 한 번이라도 재생을 시작했는지
   var seeking = false;
-  var continuous = true;    // 전곡 연속재생 (기본 ON)
+  var continuous = true; repeatOne = false;    // 전곡 연속재생 (기본 ON)
   var repeatOne = false;    // 한 곡 반복 (기본 OFF)
   var dockVisible = false;
   var toastTimer = null;
@@ -1209,7 +1209,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   }
   function playAll() {
     if (!continuous) {
-      continuous = true;
+      continuous = true; repeatOne = false;
       savePrefs();
       updateTogglesUI();
     }
