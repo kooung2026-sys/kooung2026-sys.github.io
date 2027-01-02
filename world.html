@@ -495,6 +495,8 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
 .cd-intro p{ font-size:13.5px; line-height:1.5; color:var(--ink-soft); }
 .cd-intro strong{ display:block; font-family:var(--font-title); font-weight:400; font-size:14px; color:var(--mint-deep); margin-bottom:1px; }
 
+.cd-stamp-hint{ margin:0; padding:8px 12px; border-radius:15px; background:#EAF7F1; color:#1F5240; font-size:13px; font-weight:700; line-height:1.45; text-align:center; box-shadow:inset 0 0 0 2px rgba(255,255,255,.7); }
+.cd-stamp-hint.is-done{ background:#FFF1C9; color:#6B4E0E; }
 .cd-actions{ display:flex; flex-direction:column; gap:8px; }
 .stamp-btn{ width:100%; min-height:52px; font-size:17px; }
 .stamp-btn.is-done{ background:#FFF1C9; color:#6B4E0E; box-shadow:inset 0 2px 0 #FFF7DD, inset 0 -4px 0 #E8C97A, 0 2px 0 #D2B25C; }
@@ -636,7 +638,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
 
   <div class="hello-line">
     <span class="hl-emoji" aria-hidden="true">🌍</span>
-    <span><strong>30개국 대장정의 첫걸음 · 1차 10개국</strong>지도에서 나라를 고르면 인사말을 들려주고, 여권 도장도 쾅 찍어 줘요.</span>
+    <span><strong>30개국 대장정의 첫걸음 · 1차 10개국</strong>지도에서 나라를 콕 고르고, 나라 창의 ‘🛂 여권 도장 쾅!’ 버튼을 누르면 여권에 도장이 찍혀요.</span>
   </div>
 
   <!-- ================= 1. 세계지도 ================= -->
@@ -870,8 +872,9 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
             <p><strong>쿠웅이의 한 줄 여행기</strong><span id="cdIntro"></span></p>
           </div>
 
+          <p class="cd-stamp-hint" id="cdStampHint"></p>
           <div class="cd-actions">
-            <button type="button" class="clay-btn primary stamp-btn" id="cdStampBtn">🛂 여권 도장 쾅!</button>
+            <button type="button" class="clay-btn primary stamp-btn" id="cdStampBtn" aria-describedby="cdStampHint">🛂 여권 도장 쾅!</button>
             <div class="cd-nav">
               <button type="button" class="nav-btn" id="cdPrev">‹ <span id="cdPrevName"></span></button>
               <button type="button" class="nav-btn" id="cdNext"><span id="cdNextName"></span> ›</button>
@@ -1207,6 +1210,12 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     var btn = $('cdStampBtn');
     btn.classList.toggle('is-done', vis);
     btn.textContent = tt(vis ? '✅ 도장 찍힘! 다시 눌러 볼까요?' : '🛂 여권 도장 쾅!');
+    /* 나라를 고른 뒤 별도의 도장 버튼을 눌러야 찍힌다는 순서를 버튼 바로 위에서 안내해요 */
+    var hint = $('cdStampHint');
+    if (hint) {
+      hint.classList.toggle('is-done', vis);
+      hint.textContent = tt(vis ? '✅ 여권에 도장이 찍혔어요! 다른 나라도 골라 볼까요?' : '👇 ‘🛂 여권 도장 쾅!’ 버튼을 누르면 여권에 도장이 찍혀요.');
+    }
     var dlg = $('cd');
     dlg.setAttribute('data-vis', vis ? '1' : '0');
   }

@@ -305,6 +305,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
 .toggle[aria-checked="true"] .tg-track::after{ transform:translateX(16px); }
 .toggle:active{ transform:translateY(1px); }
 .toggle .tg-lbl b{ font-weight:400; }
+.play-mode{ margin:8px 0 0; text-align:center; font-size:12.5px; font-weight:700; line-height:1.45; color:#3F6355; }
 
 /* ---------- 2. 플레이리스트 ---------- */
 .song-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
@@ -620,6 +621,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
         </button>
         <button type="button" class="clay-btn primary" id="playAllBtn">▶ 전체 재생</button>
       </div>
+      <p class="play-mode" id="playMode">지금은 ‘전곡 연속재생’이 켜져 있어요. 재생을 누르면 다음 곡이 저절로 이어져요.</p>
       <p class="sr-only" id="playerStatus" role="status" aria-live="polite"></p>
     </section>
 
@@ -694,7 +696,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       <span class="more-arrow" aria-hidden="true">↗</span></a>
   </nav>
 
-  <p class="foot">© 2026 Kuwoong. All rights reserved.<br>쿠웅이 동요방 · 무료 오리지널 동요 7곡</p>
+  <p class="foot">© 2027 Kuwoong. All rights reserved.<br>쿠웅이 동요방 · 무료 오리지널 동요 7곡</p>
 </main>
 
 <!-- 아래 고정 미니 플레이어 (재생을 시작하고 플레이어가 화면 밖으로 사라지면 나타나요) -->
@@ -744,7 +746,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       tip: "손을 흔들며 '안녕하세요!'를 크게 따라 해 봐요. 고마울 땐 '고맙습니다', 미안할 땐 '미안합니다'도 함께 말해 봐요.",
       src: 'assets/audio/songs/song-hello.mp3?v=2',
       cover: 'assets/songs/cover-hello.webp',
-      sec: 73.456,
+      sec: 73.456, secs: { en: 75.050, ja: 78.028, es: 78.028 },
       ac: '#FFB37A', acs: '#FFE9D6',
       sections: [
         { label: '1절', type: 'verse', lines: ['아침 해가 반짝반짝 웃어요', '쿠웅이 문을 열고 나와요', '안녕하세요 두 손 흔들며', '오늘도 반갑게 인사해요'] },
@@ -764,7 +766,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       tip: "칫솔을 챙겨 오고 '쓱싹쓱싹' 할 때 위아래로 칫솔질해 봐요. '가글 가글'에서는 물로 입을 헹궈요!",
       src: 'assets/audio/songs/song-brush.mp3?v=2',
       cover: 'assets/songs/cover-brush.webp',
-      sec: 80.179,
+      sec: 80.179, secs: { en: 78.028, ja: 78.689, es: 80.000 },
       ac: '#6EC5E9', acs: '#DEF2FB',
       sections: [
         { label: '1절', type: 'verse', lines: ['치카치카 퐁퐁 물을 묻혀요', '칫솔에 치약을 콩콩 짜요', '위아래로 쓱싹쓱싹', '이 사이사이 쏙쏙 닦아요'] },
@@ -786,7 +788,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       tip: "노래에 맞춰 하나부터 열까지 손가락으로 꼽아 세어 봐요. '열!' 할 때는 다 같이 크게 점프!",
       src: 'assets/audio/songs/song-numbers.mp3?v=2',
       cover: 'assets/songs/cover-numbers.webp',
-      sec: 75.497,
+      sec: 75.497, secs: { en: 76.042, ja: 74.031, es: 76.042 },
       ac: '#F2C14E', acs: '#FFF1C9',
       sections: [
         { label: '1절', type: 'verse', lines: ['하나 둘 셋 쿠웅이 춤춰요', '손을 올리고 폴짝폴짝', '넷 다섯 여섯 뛰어 봐요', '땡그랑 땡그랑 박수 쳐요'] },
@@ -806,7 +808,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       tip: '방 안에서 빨강, 주황, 노랑, 초록, 파랑, 보라 물건을 하나씩 찾아봐요. 찾으면 신나게 손을 들어요!',
       src: 'assets/audio/songs/song-colors.mp3?v=2',
       cover: 'assets/songs/cover-colors.webp',
-      sec: 77.888,
+      sec: 77.888, secs: { en: 75.050, ja: 76.042, es: 76.042 },
       ac: '#F28FB0', acs: '#FDE1EA',
       sections: [
         { label: '1절', type: 'verse', lines: ['하늘 위에 무지개가 떴어요', '빨강 주황 노랑 초록', '파랑 보라 반짝반짝', '쿠웅이랑 함께 세어 봐요'] },
@@ -826,7 +828,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       tip: '조명을 살짝 끄고 이불을 포근히 덮은 뒤, 천천히 숨을 쉬며 들어 보세요. 잘 자요, 내 친구!',
       src: 'assets/audio/songs/song-lullaby.mp3?v=2',
       cover: 'assets/songs/cover-lullaby.webp',
-      sec: 80.174,
+      sec: 80.174, secs: { en: 78.028, ja: 78.046, es: 78.106 },
       ac: '#9C8BE0', acs: '#EDE7FB',
       sections: [
         { label: '1절', type: 'verse', lines: ['오늘 하루 참 즐거웠어요', '쿠웅이랑 놀던 시간', '달님이 창문에 살며시 웃어요', '잘 자요 내 친구'] },
@@ -846,7 +848,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       tip: "\"쿠웅! 쿠웅!\" 할 때는 손을 입가에 대고 크게 따라 외쳐 봐요. '쿵쿵쿵'에서는 발을 쿵쿵 구르고, '손뼉 짝짝'에서는 두 번 박수!",
       src: 'assets/audio/songs/song-rap.mp3?v=2',
       cover: 'assets/songs/cover-rap.webp',
-      sec: 70.506,
+      sec: 70.506, secs: { en: 76.042, ja: 71.027, es: 77.913 },
       ac: '#8BD45B', acs: '#E7F8D8',
       sections: [
         { label: '1절', type: 'verse', lines: ['쿵쿵쿵 공룡 발소리', '쿵짝쿵짝 쿠웅이 왔어요', '냠냠냠 밥 한 숟갈 냠냠', '골고루 먹으니 힘이 쑥쑥'] },
@@ -858,6 +860,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     },
     {
       id: 'melodyrap',
+      slug: 'melody-rap',
       emoji: '🎵',
       title: '쿠웅이 멜로디 랩 (애기들 버전)',
       short: '멜로디 랩',
@@ -866,7 +869,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       tip: "\"쿠웅! 붐!\" 할 때 손뼉을 짝짝 맞추며 크게 따라 외쳐 봐요. '손뼉 짝짝 팝 팝 팝'에서는 신나게 박수를 쳐요!",
       src: 'assets/audio/songs/song-melody-rap.mp3?v=1',
       cover: 'assets/songs/cover-melody-rap.webp',
-      sec: 80.27,
+      sec: 80.27, secs: { en: 78.028, ja: 78.028, es: 78.028 },
       ac: '#3FC9A4', acs: '#D6F7EA',
       sections: [
         { label: '1절', type: 'verse', lines: ['안녕 안녕 내 이름 쿠웅', '민트색 아기 공룡 쿠웅 쿵쿵', '작은 발자국 쿵쿵 쿵', '꼬리 살랑살랑 톡톡 톡', '두 팔 번쩍 들고 하이', '구름 위로 날아 스카이', '활짝 웃어 스마일', '쿠웅이 멋쟁이 스타일'] },
@@ -881,7 +884,10 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   function L(){ return (window.KWI18N && KWI18N.lang()) || 'ko'; }
   function T(key, vars){ return window.KWI18N ? KWI18N.fmt(key, vars) : key; }
   function S(s, f){ var l = L(); if (l === 'ko') { return s[f]; } var d = window.KW_SONGS_I18N && window.KW_SONGS_I18N[s.id]; if (d && d[f]) { return d[f][l === 'en' ? 0 : (l === 'ja' ? 1 : 2)] || s[f]; } return s[f]; }
-  function srcFor(s){ var l = L(); if (l === 'ko') { return s.src; } return 'assets/audio/songs/' + l + '/song-' + s.id + '.mp3?v=1'; }
+  /* 언어별 음원 파일 이름: 기본은 song-<id>.mp3, 파일명이 다른 곡은 slug를 씁니다 (예: melodyrap → song-melody-rap.mp3) */
+  function srcFor(s){ var l = L(); if (l === 'ko') { return s.src; } return 'assets/audio/songs/' + l + '/song-' + (s.slug || s.id) + '.mp3?v=1'; }
+  /* 언어별 실제 음원 길이(초) — ko는 sec, 다른 언어는 secs[언어]. ffprobe 실측값(초) */
+  function secOf(s){ var l = L(); if (l !== 'ko' && s.secs && typeof s.secs[l] === 'number') { return s.secs[l]; } return s.sec; }
 
   var LS_PREFS = 'kuwoong_songs_prefs_v1';
   var LS_HEARD = 'kuwoong_songs_heard_v1';
@@ -902,6 +908,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   var contToggle = document.getElementById('contToggle');
   var repToggle = document.getElementById('repToggle');
   var playAllBtn = document.getElementById('playAllBtn');
+  var playModeEl = document.getElementById('playMode');
   var listEl = document.getElementById('songList');
   var lyricsCard = document.getElementById('lyricsCard');
   var lyEmoji = document.getElementById('lyEmoji');
@@ -926,7 +933,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   var cur = 0;
   var started = false;      // 이번 방문에서 한 번이라도 재생을 시작했는지
   var seeking = false;
-  var continuous = true; repeatOne = false;    // 전곡 연속재생 (기본 ON)
+  var continuous = true;    // 전곡 연속재생 (기본 ON)
   var repeatOne = false;    // 한 곡 반복 (기본 OFF)
   var dockVisible = false;
   var toastTimer = null;
@@ -987,7 +994,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   function currentDuration() {
     var d = audio.duration;
     if (isFinite(d) && d > 0) { return d; }
-    return SONGS[cur].sec;
+    return secOf(SONGS[cur]);
   }
   function announce(msg) { if (statusEl) { statusEl.textContent = msg; } }
 
@@ -1003,13 +1010,13 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       var s = SONGS[i];
       html +=
         '<li class="song-item" data-i="' + i + '" style="--ac:' + s.ac + ';--acs:' + s.acs + '">' +
-          '<button type="button" class="song-btn" aria-label="' + T('{t} — {g}, {d}', { t: S(s, 'title'), g: S(s, 'tag'), d: fmt(s.sec) }) + '">' +
+          '<button type="button" class="song-btn" aria-label="' + T('{t} — {g}, {d}', { t: S(s, 'title'), g: S(s, 'tag'), d: fmt(secOf(s)) }) + '">' +
             '<span class="song-cover">' +
               '<img src="' + s.cover + '" alt="" width="62" height="62"' + (i === 0 ? '' : ' loading="lazy"') + '>' +
               '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
             '</span>' +
             '<span class="song-info">' +
-              '<span class="song-top"><span class="song-tag">' + s.emoji + ' ' + S(s, 'tag') + '</span><span class="song-dur">' + fmt(s.sec) + '</span></span>' +
+              '<span class="song-top"><span class="song-tag">' + s.emoji + ' ' + S(s, 'tag') + '</span><span class="song-dur">' + fmt(secOf(s)) + '</span></span>' +
               '<strong class="song-title">' + S(s, 'title') + '</strong>' +
               '<span class="song-desc">' + S(s, 'desc') + '</span>' +
             '</span>' +
@@ -1033,13 +1040,13 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     var s = SONGS[cur];
     lyEmoji.textContent = s.emoji;
     lySong.textContent = S(s, 'title');
-    lyMeta.textContent = s.emoji + ' ' + S(s, 'tag') + ' · ' + fmt(s.sec);
+    lyMeta.textContent = s.emoji + ' ' + S(s, 'tag') + ' · ' + fmt(secOf(s));
     var html = '';
     for (var i = 0; i < s.sections.length; i++) {
       var sec = s.sections[i];
       html += '<div class="ly-sec ' + sec.type + '"><span class="ly-label">' + (window.KWI18N ? KWI18N.t(sec.label) : sec.label) + '</span>';
       for (var j = 0; j < sec.lines.length; j++) {
-        /* 가사 원문은 한국어 그대로 — data-i18n-skip 으로 번역 제외 */
+        /* 가사 원문(한국어)을 넣으면 i18n 사전(i18n-songs.js)이 선택한 언어로 번역해 줍니다. */
         html += '<p class="ly-line">' + sec.lines[j] + '</p>';
       }
       html += '</div>';
@@ -1076,7 +1083,9 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       stickerMsg.classList.remove('is-all');
     } else {
       heardPill.classList.remove('is-full');
-      stickerMsg.textContent = T('오늘 {n}곡 들었어요! {m}곡 더 들으면 스티커를 모두 모아요.', { n: n, m: TOTAL - n });
+      stickerMsg.textContent = (n === 1)
+        ? T('오늘 1곡 들었어요! {m}곡 더 들으면 스티커를 모두 모아요.', { m: TOTAL - n })
+        : T('오늘 {n}곡 들었어요! {m}곡 더 들으면 스티커를 모두 모아요.', { n: n, m: TOTAL - n });
       stickerMsg.classList.remove('is-all');
     }
   }
@@ -1101,7 +1110,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     npTag.textContent = s.emoji + ' ' + S(s, 'tag');
     npTitle.textContent = S(s, 'title');
     npSub.textContent = T('{n}번 곡 · 쿠웅이 동요방', { n: cur + 1 });
-    durTimeEl.textContent = fmt(s.sec);
+    durTimeEl.textContent = fmt(secOf(s));
     dockArt.src = s.cover;
     dockTitle.textContent = S(s, 'title');
     var d = currentDuration();
@@ -1111,7 +1120,8 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       itemEls[i].classList.toggle('is-active', on);
       btnEls[i].setAttribute('aria-current', on ? 'true' : 'false');
     }
-    seek.setAttribute('aria-valuetext', T('{m}분 {s}초', { m: Math.floor(s.sec / 60), s: Math.floor(s.sec % 60) }));
+    var sd = secOf(s);
+    seek.setAttribute('aria-valuetext', T('{m}분 {s}초', { m: Math.floor(sd / 60), s: Math.floor(sd % 60) }));
   }
   function updatePlayUI() {
     var playing = !audio.paused && !audio.ended;
@@ -1150,6 +1160,14 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   function updateTogglesUI() {
     contToggle.setAttribute('aria-checked', continuous ? 'true' : 'false');
     repToggle.setAttribute('aria-checked', repeatOne ? 'true' : 'false');
+    /* 지금 켜져 있는 재생 방식에 맞춰 안내 문구도 함께 바꿔요 (기본: 전곡 연속재생) */
+    if (playModeEl) {
+      playModeEl.textContent = repeatOne
+        ? T('지금은 ‘한 곡 반복’이 켜져 있어요. 지금 곡만 계속 반복해요.')
+        : (continuous
+          ? T('지금은 ‘전곡 연속재생’이 켜져 있어요. 재생을 누르면 다음 곡이 저절로 이어져요.')
+          : T('지금은 ‘전곡 연속재생’이 꺼져 있어요. 한 곡이 끝나면 멈춰요.'));
+    }
   }
 
   /* ---------- 곡 선택/재생 ---------- */
@@ -1399,6 +1417,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
       } else if (wasPlaying) { startPlay(); }
     }
     /* 재생 전에도 곡 제목·목록·가사를 새 언어로 다시 그린다 */
+    updateTogglesUI();
     renderPlaylist();
     renderLyrics();
     renderStickers();
