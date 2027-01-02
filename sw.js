@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.7.3';
+const VERSION = 'v1.8.0';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -109,6 +109,31 @@ const PRECACHE_URLS = [
   '/assets/audio/story2/scene5.mp3',
   '/assets/audio/story2/scene6.mp3',
   '/assets/audio/story2/scene7.mp3',
+
+  // 그림동화 3편 — 그림 7장면 (원본 + 800px)
+  '/assets/story/story3/scene1.webp',
+  '/assets/story/story3/scene1_800.webp',
+  '/assets/story/story3/scene2.webp',
+  '/assets/story/story3/scene2_800.webp',
+  '/assets/story/story3/scene3.webp',
+  '/assets/story/story3/scene3_800.webp',
+  '/assets/story/story3/scene4.webp',
+  '/assets/story/story3/scene4_800.webp',
+  '/assets/story/story3/scene5.webp',
+  '/assets/story/story3/scene5_800.webp',
+  '/assets/story/story3/scene6.webp',
+  '/assets/story/story3/scene6_800.webp',
+  '/assets/story/story3/scene7.webp',
+  '/assets/story/story3/scene7_800.webp',
+
+  // 그림동화 3편 — 쿠웅이 목소리 오디오 7장면
+  '/assets/audio/story3/scene1.mp3',
+  '/assets/audio/story3/scene2.mp3',
+  '/assets/audio/story3/scene3.mp3',
+  '/assets/audio/story3/scene4.mp3',
+  '/assets/audio/story3/scene5.mp3',
+  '/assets/audio/story3/scene6.mp3',
+  '/assets/audio/story3/scene7.mp3',
 
   // 키즈 놀이터(play.html) — 틀린그림 찾기 3스테이지 (원본/다른 그림)
   '/assets/games/spot/stage1-a.webp',
