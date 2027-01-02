@@ -295,25 +295,45 @@
   }
 
   /* 증가 없는 읽기 전용 호출 — 없으면 0, 실패하면 null */
+  var RETRY_WAIT = [800, 1600];
   async function getVal(key) {
     var url = API + '/get/' + NS + '/' + encodeURIComponent(key);
-    for (var attempt = 0; attempt < 2; attempt++) {
+    for (var attempt = 0; attempt <= RETRY_WAIT.length; attempt++) {
       try {
         var res = await fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' });
         if (res.status === 404 || res.status === 410) { return 0; }          // 아직 한 번도 없었던 키 = 0
-        if (res.status === 429) { await sleep(1400); continue; }             // 무료 API 요청 제한 → 잠시 후 1회 재시도
-        if (!res.ok) { await sleep(350); continue; }
-        var data = await res.json();
-        var v = data && typeof data.value !== 'undefined' ? Number(data.value) : NaN;
-        return isFinite(v) ? v : null;
-      } catch (err) {
-        if (attempt === 0) { await sleep(350); }
-      }
+        if (res.ok) {
+          var data = await res.json();
+          var v = data && typeof data.value !== 'undefined' ? Number(data.value) : NaN;
+          return isFinite(v) ? v : null;
+        }
+        // 429(무료 API 요청 제한) 등은 CORS 헤더 없이 올 수 있어 잠시 뒤 다시 시도
+      } catch (err) { /* 네트워크 오류·요청 제한 → 재시도 */ }
+      if (attempt < RETRY_WAIT.length) { await sleep(RETRY_WAIT[attempt]); }
     }
     return null;
   }
 
-  /* 동시 요청 수를 제한하는 병렬 처리 */
+  /* 직전에 성공한 값을 브라우저에 기억해 두었다가, 일시 오류 때 대신 표시 */
+  var STORE_KEY = 'kuwoong-stats-last-v1';
+  function readStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) { return null; }
+      var o = JSON.parse(raw);
+      return (o && o.v && typeof o.v === 'object') ? o : null;
+    } catch (err) { return null; }
+  }
+  function writeStore(fresh) {
+    try {
+      var prev = readStore();
+      var merged = (prev && prev.v) ? prev.v : {};
+      Object.keys(fresh).forEach(function (k) { merged[k] = fresh[k]; });
+      localStorage.setItem(STORE_KEY, JSON.stringify({ t: Date.now(), v: merged }));
+    } catch (err) {}
+  }
+
+  /* 동시 요청 수를 제한하는 병렬 처리 (요청 사이에 짧은 간격을 둬 무료 API 요청 제한을 피함) */
   async function mapLimit(items, limit, worker) {
     var out = new Array(items.length);
     var i = 0;
@@ -321,6 +341,7 @@
       while (i < items.length) {
         var idx = i++;
         out[idx] = await worker(items[idx], idx);
+        await sleep(70);
       }
     }
     var runners = [];
@@ -338,16 +359,23 @@
   }
 
   function renderRanks(counts) {
-    var rows = PAGES.map(function (p, i) { return { p: p, v: counts[i] || 0, order: i }; });
-    rows.sort(function (a, b) { return (b.v - a.v) || (a.order - b.order); });
-    var max = rows.reduce(function (m, r) { return Math.max(m, r.v); }, 0);
-    var sum = rows.reduce(function (s, r) { return s + r.v; }, 0);
+    var rows = PAGES.map(function (p, i) { return { p: p, v: (typeof counts[i] === 'number' ? counts[i] : null), order: i }; });
+    rows.sort(function (a, b) {
+      if (a.v === null && b.v === null) { return a.order - b.order; }
+      if (a.v === null) { return 1; }
+      if (b.v === null) { return -1; }
+      return (b.v - a.v) || (a.order - b.order);
+    });
+    var max = rows.reduce(function (m, r) { return typeof r.v === 'number' ? Math.max(m, r.v) : m; }, 0);
+    var sum = rows.reduce(function (s, r) { return typeof r.v === 'number' ? s + r.v : s; }, 0);
 
     rankList.innerHTML = '';
     rows.forEach(function (r, i) {
-      var pct = max > 0 ? Math.round(r.v / max * 1000) / 10 : 0;
-      if (r.v > 0 && pct < 1.5) { pct = 1.5; }                // 0이 아닌데 막대가 안 보이면 최소 폭
-      var share = sum > 0 ? Math.round(r.v / sum * 1000) / 10 : 0;
+      var known = typeof r.v === 'number';
+      var val = known ? r.v : 0;
+      var pct = (known && max > 0) ? Math.round(val / max * 1000) / 10 : 0;
+      if (val > 0 && pct < 1.5) { pct = 1.5; }                // 0이 아닌데 막대가 안 보이면 최소 폭
+      var share = (known && sum > 0) ? Math.round(val / sum * 1000) / 10 : 0;
 
       var li = document.createElement('li');
       li.className = 'rank-row';
@@ -374,10 +402,10 @@
       num.className = 'rank-num';
       var cnt = document.createElement('span');
       cnt.className = 'rank-count';
-      cnt.textContent = fmt(r.v);
+      cnt.textContent = known ? fmt(r.v) : '–';
       var sh = document.createElement('span');
       sh.className = 'rank-share';
-      sh.textContent = share + '%';
+      sh.textContent = known ? (share + '%') : '';
       num.appendChild(cnt);
       num.appendChild(sh);
 
@@ -463,43 +491,52 @@
     var today = kstDate(0);
     var dates = [];
     for (var d = -6; d <= 0; d++) { dates.push(kstDate(d)); }
+    todaySub.textContent = today + ' (' + dowOf(today) + ') KST';
 
     var keys = ['total', 'day-' + today];
     PAGES.forEach(function (p) { keys.push('page-' + p.slug); });
     dates.forEach(function (dt) { if (dt !== today) { keys.push('day-' + dt); } });
 
     try {
-      var vals = await mapLimit(keys, 5, getVal);
-      var map = {};
-      keys.forEach(function (k, i) { map[k] = vals[i]; });
+      var vals = await mapLimit(keys, 4, getVal);
+      var raw = {};
+      keys.forEach(function (k, i) { raw[k] = (typeof vals[i] === 'number' ? vals[i] : null); });
 
-      var todayV = map['day-' + today];
-      var totalV = map['total'];
-      var pageVals = PAGES.map(function (p) { return map['page-' + p.slug]; });
-      var anyPageOk = pageVals.some(function (v) { return v !== null; });
-      var received = todayV !== null || totalV !== null || anyPageOk;
-
-      if (todayV !== null) {
-        todayVal.textContent = fmt(todayV);
-        cardToday.classList.remove('is-loading');
-      }
-      if (totalV !== null) {
-        totalVal.textContent = fmt(totalV);
-        cardTotal.classList.remove('is-loading');
-      }
-      todaySub.textContent = today + ' (' + dowOf(today) + ') KST';
-
-      if (anyPageOk) {
-        renderRanks(pageVals.map(function (v) { return v === null ? 0 : v; }));
+      // 못 받아온 값은 브라우저에 기억해 둔 직전 성공값으로 대신 표시
+      var store = readStore();
+      var usedStale = false;
+      var eff = {};
+      keys.forEach(function (k) {
+        if (raw[k] !== null) { eff[k] = raw[k]; }
+        else if (store && typeof store.v[k] === 'number') { eff[k] = store.v[k]; usedStale = true; }
+        else { eff[k] = null; }
+      });
+      var received = keys.some(function (k) { return raw[k] !== null; });
+      if (received) {
+        var fresh = {};
+        keys.forEach(function (k) { if (raw[k] !== null) { fresh[k] = raw[k]; } });
+        writeStore(fresh);
       }
 
-      var dailyVals = dates.map(function (dt) { return map['day-' + dt]; });
-      // 오늘 값을 못 받았으면 일자별 영역에서도 오늘은 '–'로
+      var todayV = eff['day-' + today];
+      var totalV = eff['total'];
+      var pageVals = PAGES.map(function (p) { return eff['page-' + p.slug]; });
+      var dailyVals = dates.map(function (dt) { return eff['day-' + dt]; });
+
+      if (todayV !== null) { todayVal.textContent = fmt(todayV); }
+      cardToday.classList.remove('is-loading');
+      if (totalV !== null) { totalVal.textContent = fmt(totalV); }
+      cardTotal.classList.remove('is-loading');
+
+      if (pageVals.some(function (v) { return v !== null; })) { renderRanks(pageVals); }
       renderDaily(dates, dailyVals);
 
       if (received) {
         updated.classList.remove('is-error');
-        updatedText.textContent = '마지막 갱신 ' + kstClock() + ' (KST) · 자동 집계 중';
+        updatedText.textContent = '마지막 갱신 ' + kstClock() + ' (KST)' + (usedStale ? ' · 일부 값은 직전 조회값' : ' · 자동 집계 중');
+      } else if (usedStale) {
+        updated.classList.add('is-error');
+        updatedText.textContent = '외부 카운터 응답이 지연돼 직전 조회값을 보여 줍니다. 잠시 후 새로고침해 주세요. (' + kstClock() + ' KST)';
       } else {
         updated.classList.add('is-error');
         updatedText.textContent = '지금은 조회수를 불러오지 못했어요. 잠시 후 새로고침해 주세요. (' + kstClock() + ' KST)';
