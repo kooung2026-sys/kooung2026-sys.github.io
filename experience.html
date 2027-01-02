@@ -386,7 +386,12 @@
   .hub-hero{padding:8px 0 36px}
   .hub-hero .hero-lead{max-width:38em}
   .hub-collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}
-  .hub-collage .hc-tile{position:relative;display:block;overflow:hidden;border-radius:24px;border:1px solid #E6EFE8;background:#F4EFE6;box-shadow:0 24px 44px -34px rgba(47,64,56,.55);aspect-ratio:1/1}
+  .hub-collage .hc-tile{position:relative;display:block;overflow:hidden;border-radius:24px;border:1px solid #E6EFE8;background:#F4EFE6;box-shadow:0 24px 44px -34px rgba(47,64,56,.55);aspect-ratio:1/1;cursor:pointer;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .hub-collage .hc-tile:hover{transform:translateY(-3px);border-color:var(--mint-200);box-shadow:0 28px 48px -30px rgba(47,64,56,.6)}
+  .hub-collage .hc-tile:active{transform:translateY(-1px) scale(.985);box-shadow:0 14px 26px -24px rgba(47,64,56,.6)}
+  .hub-collage .hc-tile:focus-visible{outline:3px solid var(--mint-400);outline-offset:3px}
+  .hub-collage .hc-tile img{transition:transform .4s ease}
+  .hub-collage .hc-tile:hover img{transform:scale(1.035)}
   .hub-collage .hc-tile:nth-child(-n+3){grid-column:span 2}
   .hub-collage .hc-tile:nth-child(n+4){grid-column:span 3;aspect-ratio:16/9}
   .hub-collage img{width:100%;height:100%;object-fit:cover}
@@ -443,9 +448,14 @@
     .xp-card:last-child:nth-child(odd){grid-column:1/-1}
   }
   @media (max-width: 900px){
-    .hub-collage{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .hub-collage .hc-tile,.hub-collage .hc-tile:nth-child(n+4){grid-column:auto;aspect-ratio:1/1}
-    .hub-collage .hc-tile:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/9}
+    /* 모바일·태블릿: 다섯 장을 모두 같은 크기의 아담한 정사각 타일로 통일 (3+2 중앙 정렬) */
+    .hub-collage{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .hub-collage .hc-tile,
+    .hub-collage .hc-tile:nth-child(-n+3),
+    .hub-collage .hc-tile:nth-child(n+4),
+    .hub-collage .hc-tile:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:1/1}
+    .hub-collage .hc-tile:nth-child(4){grid-column:2 / span 2}
+    .hub-collage .hc-tile:nth-child(5){grid-column:4 / span 2}
   }
   @media (max-width: 640px){
     .hub-hero{padding:2px 0 22px}
@@ -529,12 +539,12 @@
         </div>
       </div>
       <figure class="hero-art" style="margin:0">
-        <div class="hub-collage" role="img" aria-label="다섯 가지 체험학습 미리보기">
-          <span class="hc-tile hc-1"><img src="assets/world/kr.webp" alt="" width="900" height="900" fetchpriority="high"><span class="hc-label">세계여행</span></span>
-          <span class="hc-tile hc-2"><img src="assets/market/shopkeeper.webp" alt="" width="800" height="800"><span class="hc-label">과자 가게</span></span>
-          <span class="hc-tile hc-3"><img src="assets/traffic/cover_640.webp" alt="" width="640" height="640"><span class="hc-label">신호등 체험</span></span>
-          <span class="hc-tile hc-4"><img src="assets/hospital/cover_640.webp" alt="" width="640" height="640" loading="lazy"><span class="hc-label">아기 병원</span></span>
-          <span class="hc-tile hc-5"><img src="assets/recycle/cover_640.webp" alt="" width="640" height="480" loading="lazy"><span class="hc-label">분리수거 대작전</span></span>
+        <div class="hub-collage" role="group" aria-label="다섯 가지 체험학습 미리보기">
+          <a class="hc-tile hc-1" href="world.html" aria-label="세계여행 놀이 시작하기"><img src="assets/world/kr.webp" alt="" width="900" height="900" fetchpriority="high"><span class="hc-label">세계여행</span></a>
+          <a class="hc-tile hc-2" href="market.html" aria-label="과자 가게 놀이 시작하기"><img src="assets/market/shopkeeper.webp" alt="" width="800" height="800"><span class="hc-label">과자 가게</span></a>
+          <a class="hc-tile hc-3" href="traffic.html" aria-label="신호등 체험 시작하기"><img src="assets/traffic/cover_640.webp" alt="" width="640" height="640"><span class="hc-label">신호등 체험</span></a>
+          <a class="hc-tile hc-4" href="hospital.html" aria-label="아기 병원 놀이 시작하기"><img src="assets/hospital/cover_640.webp" alt="" width="640" height="640" loading="lazy"><span class="hc-label">아기 병원</span></a>
+          <a class="hc-tile hc-5" href="recycle.html" aria-label="분리수거 대작전 시작하기"><img src="assets/recycle/cover_640.webp" alt="" width="640" height="480" loading="lazy"><span class="hc-label">분리수거 대작전</span></a>
         </div>
       </figure>
     </div>

@@ -63,6 +63,11 @@ KWI18N.addDict({
 "체험학습 고르기": ["Choose an activity", "たいけん学習を えらぶ", "Elegir actividad"],
 "본문으로 바로가기": ["Skip to main content", "本文へスキップ", "Saltar al contenido"],
 "홈으로": ["Home", "ホーム", "Inicio"],
-"더 놀아 보기": ["More fun", "もっと あそぶ", "Más diversión"]
+"더 놀아 보기": ["More fun", "もっと あそぶ", "Más diversión"],
+"세계여행 놀이 시작하기": ["Start the World Tour", "せかいりょこうを はじめる", "Empezar la vuelta al mundo"],
+"과자 가게 놀이 시작하기": ["Start the Snack Shop", "おかしやさんを はじめる", "Empezar la tienda de dulces"],
+"신호등 체험 시작하기": ["Start the traffic light activity", "しんごうたいけんを はじめる", "Empezar el semáforo"],
+"아기 병원 놀이 시작하기": ["Start the Baby Hospital", "あかちゃんびょういんを はじめる", "Empezar el hospital de bebés"],
+"분리수거 대작전 시작하기": ["Start the Recycling Mission", "ごみぶんべつ大作戦を はじめる", "Empezar la misión de reciclaje"]
 });
 KWI18N.setTitles({"ko": "쿠웅이 체험학습 🎒 | 세계여행·과자 가게·신호등·아기 병원·분리수거 | Kuwoong", "en": "Kuwoong Hands-on Learning 🎒 | World Tour, Snack Shop, Traffic Lights, Baby Hospital & Recycling", "ja": "クウンのたいけん学習 🎒｜せかいりょこう・おかしやさん・しんごう・あかちゃんびょういん・ごみぶんべつ", "es": "Aprender jugando con Kuwoong 🎒 | Vuelta al mundo, tienda de dulces, semáforo, hospital y reciclaje"});
