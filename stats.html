@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FDF9F1">
+<meta name="format-detection" content="telephone=no">
+<title>쿠웅이 조회수 대시보드 🔒 | 대표님 전용 (비노출)</title>
+<link rel="icon" type="image/webp" href="assets/img/favicon.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<style>
+  :root{
+    --ivory:#FDF9F1;
+    --ivory-2:#F7F1E4;
+    --cream:#FFFDF8;
+    --mint-50:#EEF8F2;
+    --mint-100:#DDF1E5;
+    --mint-200:#C3E5D2;
+    --mint-400:#8BC9AA;
+    --green-700:#3F7A63;
+    --green-900:#28483C;
+    --ink:#2F4038;
+    --muted:#62736A;
+    --soft:#8A978F;
+    --peach:#FFB089;
+    --peach-soft:#FFE3D1;
+    --orange:#F59E5C;
+    --line:#EFE7D7;
+    --line-strong:#E4DCCA;
+    color-scheme:only light;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--ivory);-webkit-text-size-adjust:100%}
+  html, body{color-scheme:only light;background:var(--ivory)}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    background:
+      radial-gradient(680px 340px at 8% -60px, #E4F4EA 0%, rgba(228,244,234,0) 70%),
+      radial-gradient(620px 320px at 100% 40px, #FFEFE2 0%, rgba(255,239,226,0) 70%),
+      var(--ivory);
+    background-attachment:fixed;
+  }
+  img{display:block;max-width:100%;height:auto}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--mint-400);outline-offset:2px;border-radius:8px}
+
+  .wrap{width:min(920px,100% - 32px);margin-inline:auto;padding:26px 0 40px}
+
+  /* ---------- 헤더 ---------- */
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:13px;min-width:0}
+  .brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 6px 16px -6px rgba(63,90,78,.38);flex:none}
+  .brand-kicker{font-size:.72rem;font-weight:800;letter-spacing:.13em;color:#7C8B83;line-height:1.2}
+  .brand h1{margin:2px 0 0;font-size:1.55rem;font-weight:800;letter-spacing:-.03em;color:#243B31;line-height:1.2}
+  .lock-pill{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none;background:var(--peach-soft);color:#96552A;border:1px solid #FFD3B8;border-radius:999px;padding:7px 14px;font-size:.78rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:.92rem;text-decoration:none;line-height:1.2;padding:12px 20px;white-space:nowrap;transition:transform .15s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-refresh{background:var(--green-900);color:#fff;box-shadow:0 10px 22px -14px rgba(40,72,60,.6)}
+  .btn-refresh:hover{background:#1F3A30}
+  .btn-refresh svg{width:16px;height:16px;flex:none}
+  .btn-refresh.is-loading svg{animation:spin .9s linear infinite}
+  .btn-refresh[disabled]{opacity:.72;cursor:progress}
+  .btn-ga4{background:var(--cream);color:var(--green-900);border-color:var(--line-strong);box-shadow:0 8px 18px -16px rgba(47,64,56,.4)}
+  .btn-ga4:hover{background:#fff;border-color:var(--mint-400)}
+  .btn-ga4 svg{width:15px;height:15px;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .updated{margin:12px 2px 0;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .updated .dot{width:7px;height:7px;border-radius:50%;background:var(--mint-400);flex:none}
+  .updated.is-error .dot{background:#E2685A}
+  .updated.is-error{color:#A5463B}
+
+  /* ---------- 큰 카드 2장 ---------- */
+  .hero-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+  .big-card{position:relative;border-radius:26px;padding:22px 22px 18px;border:1px solid var(--line);background:var(--cream);box-shadow:0 18px 40px -30px rgba(47,64,56,.25);overflow:hidden}
+  .big-card::after{content:"";position:absolute;right:-36px;top:-36px;width:120px;height:120px;border-radius:50%;opacity:.55;pointer-events:none}
+  .card-today{background:linear-gradient(160deg,#F4FBF7 0%,#FFFDF8 62%);border-color:#D5EBDD}
+  .card-today::after{background:radial-gradient(circle,#C3E5D2 0%,rgba(195,229,210,0) 70%)}
+  .card-total{background:linear-gradient(160deg,#FFF7EF 0%,#FFFDF8 62%);border-color:#F7E0CC}
+  .card-total::after{background:radial-gradient(circle,#FFD3B5 0%,rgba(255,211,181,0) 70%)}
+  .big-card .label{display:flex;align-items:center;gap:7px;font-size:.86rem;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .big-card .label .ico{font-size:1.05rem;line-height:1}
+  .big-card .value{display:block;margin-top:8px;font-size:clamp(2.15rem,9.5vw,3.35rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#243B31;font-variant-numeric:tabular-nums}
+  .big-card .value small{font-size:.42em;font-weight:800;color:var(--muted);margin-left:4px;letter-spacing:0}
+  .big-card .sub{display:block;margin-top:8px;font-size:.78rem;color:var(--muted);font-weight:600}
+  .big-card.is-loading .value{color:#B9C4BD}
+
+  /* ---------- 패널 ---------- */
+  .panel{margin-top:14px;background:var(--cream);border:1px solid var(--line);border-radius:26px;padding:22px 22px 20px;box-shadow:0 18px 40px -32px rgba(47,64,56,.22)}
+  .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .panel h2{margin:0;font-size:1.06rem;font-weight:800;letter-spacing:-.02em;color:#243B31;display:flex;align-items:center;gap:8px}
+  .panel h2 .ico{font-size:1.08rem;line-height:1}
+  .panel-note{font-size:.76rem;color:var(--soft);font-weight:600}
+
+  /* ---------- 페이지별 순위 ---------- */
+  .rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+  .rank-row{display:flex;align-items:center;gap:12px}
+  .rank-no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:.8rem;font-weight:800;background:var(--ivory-2);color:var(--muted);font-variant-numeric:tabular-nums}
+  .rank-row:nth-child(1) .rank-no{background:var(--peach-soft);color:#96552A}
+  .rank-row:nth-child(2) .rank-no{background:var(--mint-100);color:#2F6A54}
+  .rank-row:nth-child(3) .rank-no{background:#EFEAFB;color:#5B4C9E}
+  .rank-main{flex:1;min-width:0}
+  .rank-head{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .rank-name{font-size:.94rem;font-weight:800;color:#2B3D35;letter-spacing:-.01em;white-space:nowrap}
+  .rank-file{font-size:.73rem;color:var(--soft);font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .rank-num{margin-left:auto;flex:none;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+  .rank-count{font-size:.98rem;font-weight:800;color:#243B31}
+  .rank-share{font-size:.72rem;font-weight:700;color:var(--soft);min-width:42px;text-align:right}
+  .rank-bar{height:9px;margin-top:5px;border-radius:999px;background:#F2EDE1;overflow:hidden}
+  .rank-bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#C3E5D2 0%,#8BC9AA 100%);transition:width .5s ease}
+  .rank-row:nth-child(1) .rank-bar span{background:linear-gradient(90deg,#FFD3B5 0%,#FF9E68 100%)}
+  .rank-row:nth-child(2) .rank-bar span{background:linear-gradient(90deg,#CBEBDA 0%,#6FB795 100%)}
+  .rank-row:nth-child(3) .rank-bar span{background:linear-gradient(90deg,#DDD4F8 0%,#A995E6 100%)}
+
+  /* ---------- 최근 7일 ---------- */
+  .daily{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
+  .day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+  .day-val{font-size:.76rem;font-weight:800;color:#3C5147;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .day-track{width:100%;height:112px;display:flex;align-items:flex-end;justify-content:center}
+  .day-bar{width:min(100%,34px);border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,#C3E5D2 0%,#8BC9AA 100%);height:0;min-height:0;transition:height .5s ease}
+  .day.is-zero .day-bar{background:#ECE5D6}
+  .day.is-today .day-bar{background:linear-gradient(180deg,#FFCDB0 0%,#FF9E68 100%)}
+  .day-date{font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .day-dow{display:block;font-size:.68rem;font-weight:600;color:var(--soft);text-align:center}
+  .day.is-today .day-date{color:#B0632F}
+  .day.is-today .day-dow{color:#C98054}
+  .daily-msg{margin:0;font-size:.84rem;color:var(--muted);padding:10px 0 4px}
+
+  /* ---------- 안내 + 푸터 ---------- */
+  .foot-note{margin-top:16px;background:var(--ivory-2);border:1px solid #EFE5D0;border-radius:18px;padding:14px 16px;font-size:.8rem;color:#6A776E;line-height:1.65}
+  .foot-note strong{color:#4C5E55;font-weight:800}
+  .site-foot{margin-top:26px;text-align:center;font-size:.78rem;color:var(--soft);line-height:1.8}
+  .site-foot .copy{font-weight:700;color:#7C8B83}
+
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 28px);padding:18px 0 32px}
+    .brand img{width:46px;height:46px}
+    .brand h1{font-size:1.32rem}
+    .lock-pill{margin-left:0;order:3;font-size:.74rem;padding:6px 12px}
+    .toolbar{margin-top:14px}
+    .btn{padding:11px 16px;font-size:.86rem;flex:1 1 auto}
+    .hero-cards{gap:10px;margin-top:16px}
+    .big-card{padding:17px 15px 14px;border-radius:22px}
+    .big-card .label{font-size:.78rem}
+    .big-card .sub{font-size:.71rem;line-height:1.45}
+    .panel{padding:18px 15px 16px;border-radius:22px}
+    .rank-row{gap:9px}
+    .rank-no{width:24px;height:24px;font-size:.74rem}
+    .rank-name{font-size:.88rem}
+    .rank-file{font-size:.68rem}
+    .rank-count{font-size:.9rem}
+    .rank-share{min-width:38px;font-size:.68rem}
+    .daily{gap:5px}
+    .day-track{height:92px}
+    .day-val{font-size:.68rem}
+    .day-date{font-size:.66rem}
+    .day-dow{font-size:.62rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rank-bar span,.day-bar{transition:none}
+    .btn-refresh.is-loading svg{animation:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <img src="assets/img/logo_face.webp" alt="쿠웅이 로고" width="52" height="52">
+      <div>
+        <div class="brand-kicker">쿠웅이 공식 홈페이지 · KUWOONG</div>
+        <h1>조회수 대시보드</h1>
+      </div>
+    </div>
+    <span class="lock-pill">🔒 대표님 전용 · 비노출</span>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn btn-refresh" id="refreshBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      <span id="refreshLabel">새로고침</span>
+    </button>
+    <a class="btn btn-ga4" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17V11"/><path d="M12 17V5"/><path d="M17 17v-8"/></svg>
+      GA4 대시보드 바로가기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+    </a>
+  </div>
+  <p class="updated" id="updated" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="updatedText">불러오는 중…</span></p>
+
+  <section class="hero-cards" aria-label="오늘·전체 조회수">
+    <article class="big-card card-today is-loading" id="cardToday">
+      <span class="label"><span class="ico" aria-hidden="true">☀️</span>오늘 조회수 (KST)</span>
+      <strong class="value" id="todayVal">–</strong>
+      <span class="sub" id="todaySub">오늘 날짜 확인 중…</span>
+    </article>
+    <article class="big-card card-total is-loading" id="cardTotal">
+      <span class="label"><span class="ico" aria-hidden="true">📚</span>전체 누적 조회수</span>
+      <strong class="value" id="totalVal">–</strong>
+      <span class="sub">11개 페이지 · 페이지를 열 때마다 +1</span>
+    </article>
+  </section>
+
+  <section class="panel" aria-labelledby="rankTitle">
+    <div class="panel-head">
+      <h2 id="rankTitle"><span class="ico" aria-hidden="true">🏆</span>페이지별 누적 조회수 순위</h2>
+      <span class="panel-note">11개 페이지 전체 · 많은 순</span>
+    </div>
+    <ol class="rank-list" id="rankList"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="dailyTitle" id="dailyPanel">
+    <div class="panel-head">
+      <h2 id="dailyTitle"><span class="ico" aria-hidden="true">📅</span>최근 7일 일자별 조회수</h2>
+      <span class="panel-note" id="dailyNote">KST 기준 · 오늘 포함</span>
+    </div>
+    <div class="daily" id="dailyBars"></div>
+    <p class="daily-msg" id="dailyMsg" hidden></p>
+  </section>
+
+  <p class="foot-note">
+    <strong>안내</strong> · 카운터는 무료 외부 API(abacus.jasoncameron.dev)로 집계됩니다. <code>noindex</code> 비노출 페이지라 검색엔진·메뉴엔 나타나지 않지만 URL을 아는 사람은 열람할 수 있어요.
+    이 페이지는 조회수에 포함되지 않으며, 새로고침해도 숫자가 오르지 않습니다.
+  </p>
+
+  <footer class="site-foot">
+    <div class="copy">© 2027 Kuwoong. All rights reserved.</div>
+    <div>쿠웅이 공식 홈페이지 · 대표님 전용 비노출 통계 페이지 (robots: noindex, nofollow)</div>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'kuwoong2026-stats';
+  var PAGES = [
+    { slug: 'index',      ko: '홈',             file: 'index.html' },
+    { slug: 'songs',      ko: '동요방',          file: 'songs.html' },
+    { slug: 'story',      ko: '그림동화',        file: 'story.html' },
+    { slug: 'world',      ko: '세계여행',        file: 'world.html' },
+    { slug: 'play',       ko: '키즈 놀이터',     file: 'play.html' },
+    { slug: 'experience', ko: '체험학습',        file: 'experience.html' },
+    { slug: 'market',     ko: '과자 가게',       file: 'market.html' },
+    { slug: 'traffic',    ko: '신호등 체험',     file: 'traffic.html' },
+    { slug: 'hospital',   ko: '아기 병원',       file: 'hospital.html' },
+    { slug: 'recycle',    ko: '분리수거 대작전', file: 'recycle.html' },
+    { slug: 'goods',      ko: '굿즈',            file: 'goods.html' }
+  ];
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var refreshBtn = $('refreshBtn'), refreshLabel = $('refreshLabel');
+  var updated = $('updated'), updatedText = $('updatedText');
+  var todayVal = $('todayVal'), todaySub = $('todaySub'), totalVal = $('totalVal');
+  var cardToday = $('cardToday'), cardTotal = $('cardTotal');
+  var rankList = $('rankList'), dailyBars = $('dailyBars'), dailyMsg = $('dailyMsg'), dailyPanel = $('dailyPanel');
+
+  var loading = false;
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* KST(UTC+9) 기준 날짜 키: offsetDays=0 오늘, -1 어제 … */
+  function kstDate(offsetDays) {
+    var d = new Date(Date.now() + 9 * 3600 * 1000 + (offsetDays || 0) * 86400 * 1000);
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  }
+  function dowOf(dateStr) {
+    var p = dateStr.split('-');
+    return DOW[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+  }
+  function kstClock() {
+    try {
+      return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
+    } catch (err) {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds());
+    }
+  }
+
+  /* 증가 없는 읽기 전용 호출 — 없으면 0, 실패하면 null */
+  async function getVal(key) {
+    var url = API + '/get/' + NS + '/' + encodeURIComponent(key);
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        var res = await fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' });
+        if (res.status === 404 || res.status === 410) { return 0; }          // 아직 한 번도 없었던 키 = 0
+        if (res.status === 429) { await sleep(1400); continue; }             // 무료 API 요청 제한 → 잠시 후 1회 재시도
+        if (!res.ok) { await sleep(350); continue; }
+        var data = await res.json();
+        var v = data && typeof data.value !== 'undefined' ? Number(data.value) : NaN;
+        return isFinite(v) ? v : null;
+      } catch (err) {
+        if (attempt === 0) { await sleep(350); }
+      }
+    }
+    return null;
+  }
+
+  /* 동시 요청 수를 제한하는 병렬 처리 */
+  async function mapLimit(items, limit, worker) {
+    var out = new Array(items.length);
+    var i = 0;
+    async function run() {
+      while (i < items.length) {
+        var idx = i++;
+        out[idx] = await worker(items[idx], idx);
+      }
+    }
+    var runners = [];
+    for (var k = 0; k < Math.min(limit, items.length); k++) { runners.push(run()); }
+    await Promise.all(runners);
+    return out;
+  }
+
+  function setLoading(on) {
+    refreshBtn.disabled = on;
+    refreshBtn.classList.toggle('is-loading', on);
+    refreshLabel.textContent = on ? '불러오는 중…' : '새로고침';
+    cardToday.classList.toggle('is-loading', on && todayVal.textContent === '–');
+    cardTotal.classList.toggle('is-loading', on && totalVal.textContent === '–');
+  }
+
+  function renderRanks(counts) {
+    var rows = PAGES.map(function (p, i) { return { p: p, v: counts[i] || 0, order: i }; });
+    rows.sort(function (a, b) { return (b.v - a.v) || (a.order - b.order); });
+    var max = rows.reduce(function (m, r) { return Math.max(m, r.v); }, 0);
+    var sum = rows.reduce(function (s, r) { return s + r.v; }, 0);
+
+    rankList.innerHTML = '';
+    rows.forEach(function (r, i) {
+      var pct = max > 0 ? Math.round(r.v / max * 1000) / 10 : 0;
+      if (r.v > 0 && pct < 1.5) { pct = 1.5; }                // 0이 아닌데 막대가 안 보이면 최소 폭
+      var share = sum > 0 ? Math.round(r.v / sum * 1000) / 10 : 0;
+
+      var li = document.createElement('li');
+      li.className = 'rank-row';
+
+      var no = document.createElement('span');
+      no.className = 'rank-no';
+      no.textContent = (i + 1);
+
+      var main = document.createElement('div');
+      main.className = 'rank-main';
+
+      var head = document.createElement('div');
+      head.className = 'rank-head';
+
+      var name = document.createElement('span');
+      name.className = 'rank-name';
+      name.textContent = r.p.ko;
+
+      var file = document.createElement('span');
+      file.className = 'rank-file';
+      file.textContent = r.p.file;
+
+      var num = document.createElement('span');
+      num.className = 'rank-num';
+      var cnt = document.createElement('span');
+      cnt.className = 'rank-count';
+      cnt.textContent = fmt(r.v);
+      var sh = document.createElement('span');
+      sh.className = 'rank-share';
+      sh.textContent = share + '%';
+      num.appendChild(cnt);
+      num.appendChild(sh);
+
+      head.appendChild(name);
+      head.appendChild(file);
+      head.appendChild(num);
+
+      var bar = document.createElement('div');
+      bar.className = 'rank-bar';
+      var fill = document.createElement('span');
+      fill.style.width = '0%';
+      bar.appendChild(fill);
+
+      main.appendChild(head);
+      main.appendChild(bar);
+      li.appendChild(no);
+      li.appendChild(main);
+      rankList.appendChild(li);
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { fill.style.width = pct + '%'; });
+      });
+    });
+  }
+
+  function renderDaily(dates, values) {
+    // 하나도 못 받아오면(null만) 안내 문구로 대체
+    var anyOk = values.some(function (v) { return v !== null; });
+    if (!anyOk) {
+      dailyBars.innerHTML = '';
+      dailyBars.hidden = true;
+      dailyMsg.hidden = false;
+      dailyMsg.textContent = '일자별 조회수를 지금은 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+      return;
+    }
+    dailyBars.hidden = false;
+    dailyMsg.hidden = true;
+    var vals = values.map(function (v) { return v === null ? 0 : v; });
+    var max = vals.reduce(function (m, v) { return Math.max(m, v); }, 0);
+    var last = dates.length - 1;
+
+    dailyBars.innerHTML = '';
+    dates.forEach(function (date, i) {
+      var v = vals[i];
+      var isToday = i === last;
+      var day = document.createElement('div');
+      day.className = 'day' + (isToday ? ' is-today' : '') + (v === 0 ? ' is-zero' : '');
+
+      var val = document.createElement('span');
+      val.className = 'day-val';
+      val.textContent = values[i] === null ? '–' : fmt(v);
+
+      var track = document.createElement('div');
+      track.className = 'day-track';
+      var bar = document.createElement('div');
+      bar.className = 'day-bar';
+      var h = max > 0 ? Math.max(v > 0 ? 6 : 3, Math.round(v / max * 100)) : 3;
+      bar.style.height = h + '%';
+      track.appendChild(bar);
+
+      var dt = document.createElement('span');
+      dt.className = 'day-date';
+      var mmdd = date.slice(5, 7).replace(/^0/, '') + '/' + date.slice(8, 10).replace(/^0/, '');
+      dt.appendChild(document.createTextNode(mmdd));
+      var dow = document.createElement('span');
+      dow.className = 'day-dow';
+      dow.textContent = (isToday ? '오늘' : dowOf(date));
+      dt.appendChild(dow);
+
+      day.appendChild(val);
+      day.appendChild(track);
+      day.appendChild(dt);
+      dailyBars.appendChild(day);
+    });
+  }
+
+  async function load() {
+    if (loading) { return; }
+    loading = true;
+    setLoading(true);
+    updated.classList.remove('is-error');
+
+    var today = kstDate(0);
+    var dates = [];
+    for (var d = -6; d <= 0; d++) { dates.push(kstDate(d)); }
+
+    var keys = ['total', 'day-' + today];
+    PAGES.forEach(function (p) { keys.push('page-' + p.slug); });
+    dates.forEach(function (dt) { if (dt !== today) { keys.push('day-' + dt); } });
+
+    try {
+      var vals = await mapLimit(keys, 5, getVal);
+      var map = {};
+      keys.forEach(function (k, i) { map[k] = vals[i]; });
+
+      var todayV = map['day-' + today];
+      var totalV = map['total'];
+      var pageVals = PAGES.map(function (p) { return map['page-' + p.slug]; });
+      var anyPageOk = pageVals.some(function (v) { return v !== null; });
+      var received = todayV !== null || totalV !== null || anyPageOk;
+
+      if (todayV !== null) {
+        todayVal.textContent = fmt(todayV);
+        cardToday.classList.remove('is-loading');
+      }
+      if (totalV !== null) {
+        totalVal.textContent = fmt(totalV);
+        cardTotal.classList.remove('is-loading');
+      }
+      todaySub.textContent = today + ' (' + dowOf(today) + ') KST';
+
+      if (anyPageOk) {
+        renderRanks(pageVals.map(function (v) { return v === null ? 0 : v; }));
+      }
+
+      var dailyVals = dates.map(function (dt) { return map['day-' + dt]; });
+      // 오늘 값을 못 받았으면 일자별 영역에서도 오늘은 '–'로
+      renderDaily(dates, dailyVals);
+
+      if (received) {
+        updated.classList.remove('is-error');
+        updatedText.textContent = '마지막 갱신 ' + kstClock() + ' (KST) · 자동 집계 중';
+      } else {
+        updated.classList.add('is-error');
+        updatedText.textContent = '지금은 조회수를 불러오지 못했어요. 잠시 후 새로고침해 주세요. (' + kstClock() + ' KST)';
+      }
+    } catch (err) {
+      updated.classList.add('is-error');
+      updatedText.textContent = '지금은 조회수를 불러오지 못했어요. 잠시 후 새로고침해 주세요. (' + kstClock() + ' KST)';
+    } finally {
+      loading = false;
+      setLoading(false);
+    }
+  }
+
+  refreshBtn.addEventListener('click', load);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', load);
+  } else {
+    load();
+  }
+})();
+</script>
+</body>
+</html>
