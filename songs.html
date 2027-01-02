@@ -1162,11 +1162,16 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     repToggle.setAttribute('aria-checked', repeatOne ? 'true' : 'false');
     /* 지금 켜져 있는 재생 방식에 맞춰 안내 문구도 함께 바꿔요 (기본: 전곡 연속재생) */
     if (playModeEl) {
-      playModeEl.textContent = repeatOne
-        ? T('지금은 ‘한 곡 반복’이 켜져 있어요. 지금 곡만 계속 반복해요.')
+      var modeKey = repeatOne
+        ? '지금은 ‘한 곡 반복’이 켜져 있어요. 지금 곡만 계속 반복해요.'
         : (continuous
-          ? T('지금은 ‘전곡 연속재생’이 켜져 있어요. 재생을 누르면 다음 곡이 저절로 이어져요.')
-          : T('지금은 ‘전곡 연속재생’이 꺼져 있어요. 한 곡이 끝나면 멈춰요.'));
+          ? '지금은 ‘전곡 연속재생’이 켜져 있어요. 재생을 누르면 다음 곡이 저절로 이어져요.'
+          : '지금은 ‘전곡 연속재생’이 꺼져 있어요. 한 곡이 끝나면 멈춰요.');
+      var modeTxt = T(modeKey);
+      /* 사전(i18n-songs.js)이 아직 새 버전으로 바뀌지 않은 캐시에서 열렸을 때 외국어 화면에 한국어가 나오지 않게 숨겨요 */
+      var modeMissing = (L() !== 'ko' && modeTxt === modeKey);
+      playModeEl.hidden = modeMissing;
+      if (!modeMissing) { playModeEl.textContent = modeTxt; }
     }
   }
 

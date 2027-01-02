@@ -1214,7 +1214,11 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
     var hint = $('cdStampHint');
     if (hint) {
       hint.classList.toggle('is-done', vis);
-      hint.textContent = tt(vis ? '✅ 여권에 도장이 찍혔어요! 다른 나라도 골라 볼까요?' : '👇 ‘🛂 여권 도장 쾅!’ 버튼을 누르면 여권에 도장이 찍혀요.');
+      var hintKey = vis ? '✅ 여권에 도장이 찍혔어요! 다른 나라도 골라 볼까요?' : '👇 ‘🛂 여권 도장 쾅!’ 버튼을 누르면 여권에 도장이 찍혀요.';
+      var hintTxt = tt(hintKey);
+      /* 사전(i18n-world.js)이 아직 새 버전이 아닌 캐시에서 열렸을 때 외국어 화면에 한국어 문구가 나오지 않게 숨겨요 */
+      hint.hidden = (window.KWI18N && KWI18N.lang() !== 'ko' && hintTxt === hintKey);
+      hint.textContent = hintTxt;
     }
     var dlg = $('cd');
     dlg.setAttribute('data-vis', vis ? '1' : '0');
