@@ -390,7 +390,7 @@
 
   /* ---------- free ---------- */
   .free-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-  .free-card{display:flex;flex-direction:column;background:var(--cream);border:1px solid #CFE6D8;border-radius:26px;padding:26px;box-shadow:var(--shadow-card)}
+  .free-card{position:relative;display:flex;flex-direction:column;background:var(--cream);border:1px solid #CFE6D8;border-radius:26px;padding:26px;box-shadow:var(--shadow-card);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
   .free-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
   .free-icon{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#E3F1E8;color:var(--green-700)}
   .free-badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:4px;padding:4px 11px;border-radius:999px;background:#D9F0E2;color:#2F6A54;font-size:.7rem;font-weight:800;letter-spacing:.06em}
@@ -401,8 +401,15 @@
   .free-thumbs.phone.four{grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}
   .free-thumbs.wide{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px}
   .free-thumbs.wide img{height:auto;aspect-ratio:16/9;object-fit:cover}
-  .free-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .free-actions{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
   .free-actions .btn{padding:11px 18px;font-size:.9rem}
+  /* 카드 빈 곳·아이콘·제목·설명 클릭 → 전체 미리보기 모달 (버튼은 그대로 동작) */
+  .free-hit{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;border:0;border-radius:26px;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .free-hit:focus-visible{outline:3px solid var(--mint-400);outline-offset:-3px}
+  .free-card:hover{border-color:var(--mint-400);transform:translateY(-2px);box-shadow:0 24px 44px -28px rgba(47,64,56,.38)}
+  .free-hit:active{background:rgba(63,122,99,.06)}
+  #freeDialog.is-all .fd-panel + .fd-panel{margin-top:26px;padding-top:22px;border-top:1px dashed #E4DCCA}
+  #freeDialog.is-all #fdColoring2 .fd-total{display:none}
 
   /* ---------- giving ---------- */
   .giving-card{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px;border-radius:40px;border:1px solid #EFE2D0;background:linear-gradient(135deg,#FFF3E8 0%,#E7F4EC 100%)}
@@ -730,6 +737,9 @@
   .goods-banner-copy h2{margin:4px 0 6px;font-size:clamp(1.3rem,2.3vw,1.65rem);line-height:1.28;letter-spacing:-.03em;font-weight:800;color:#243B31}
   .goods-banner-copy p{margin:0;color:#5B6C63;font-size:.93rem}
   .goods-banner .btn{white-space:nowrap}
+  a.goods-banner{text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease}
+  a.goods-banner:hover{transform:translateY(-3px);box-shadow:0 26px 50px -34px rgba(47,64,56,.45)}
+  a.goods-banner:hover .btn{background:#336652}
   .giving-card.giving-slim{display:block;padding:38px 40px;border-radius:36px}
   .giving-slim .giving-quote{margin:4px 0 14px;font-size:clamp(1.5rem,2.8vw,2.15rem)}
   .giving-line{margin:0 0 10px;color:#5B6C63;font-size:.97rem}
@@ -788,13 +798,13 @@
         <li><a href="play.html">키즈놀이터</a></li>
         <li><a href="#hub-video">영상</a></li>
         <li><a href="experience.html">체험학습</a></li>
-        <li class="nav-sub-first"><a href="#goods">굿즈</a></li>
+        <li class="nav-sub-first"><a href="goods.html">굿즈</a></li>
         <li><a href="#free">무료 콘텐츠</a></li>
         <li><a href="#giving">기부 이야기</a></li>
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-soft header-goods" href="#goods">굿즈</a>
+      <a class="btn btn-soft header-goods" href="goods.html">굿즈</a>
       <a class="btn-youtube" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer" aria-label="유튜브 쿠웅 채널 열기(새 창)">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26.3 26.3 0 0 0 2 12a26.3 26.3 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26.3 26.3 0 0 0 22 12a26.3 26.3 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
         <span class="yt-label">유튜브</span>
@@ -822,7 +832,7 @@
             <a class="hero-cat hc-video" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer" aria-label="유튜브 쿠웅 채널 열기(새 창)"><span class="hero-cat-ico" aria-hidden="true">🎬</span><span class="hero-cat-label">영상 보기</span></a>
           </div>
           <div class="hero-utils">
-            <a class="hero-util" href="#goods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span class="hero-util-label">굿즈</span></a>
+            <a class="hero-util" href="goods.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span class="hero-util-label">굿즈</span></a>
             <button type="button" class="hero-util hu-install" data-pwa-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg><span class="hero-util-label">앱 설치</span></button>
             <button type="button" class="hero-util hu-share share-btn" data-share="hero" aria-label="친구에게 쿠웅이 홈페이지 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="hero-util-label">공유</span></button>
           </div>
@@ -941,6 +951,7 @@
       </div>
       <div class="free-grid">
         <article class="free-card">
+          <button type="button" class="free-hit" data-free="coloringAll" aria-label="쿠웅이 색칠공부 도안 7종 미리보기 열기"></button>
           <div class="free-head">
             <div class="free-icon" aria-hidden="true">🎨</div>
             <div>
@@ -955,6 +966,7 @@
           </div>
         </article>
         <article class="free-card">
+          <button type="button" class="free-hit" data-free="wallpaperAll" aria-label="쿠웅이 배경화면 6종 미리보기 열기"></button>
           <div class="free-head">
             <div class="free-icon" aria-hidden="true">📱</div>
             <div>
@@ -975,15 +987,15 @@
   <!-- GOODS (1 배너) -->
   <section class="section section-tight" id="goods">
     <div class="container">
-      <div class="goods-banner">
+      <a class="goods-banner" href="goods.html" aria-label="쿠웅이 굿즈 4종 보러 가기 — 봉제인형, 식판·머그컵, 아크릴 키링, 에코백·스티커 팩">
         <img src="assets/img/plush.webp" alt="파스텔 연두빛 쿠웅이 소프트 봉제인형 스튜디오 제품 컷" width="1000" height="750" loading="lazy">
         <div class="goods-banner-copy">
           <p class="eyebrow">KUWOONG GOODS</p>
           <h2>곧 만나요, 쿠웅이 굿즈</h2>
           <p>출시를 준비 중이에요. 굿즈 수익의 50%는 아이들의 웃음으로 돌려드려요.</p>
         </div>
-        <button type="button" class="btn btn-primary notify-btn" data-product="쿠웅이 굿즈">출시 알림 신청</button>
-      </div>
+        <span class="btn btn-primary">굿즈 4종 보기</span>
+      </a>
     </div>
   </section>
 
@@ -1027,6 +1039,7 @@
       <li><a href="story.html">그림동화</a></li>
       <li><a href="play.html">키즈놀이터</a></li>
       <li><a href="experience.html">체험학습</a></li>
+      <li><a href="goods.html">굿즈</a></li>
       <li><a href="#free">무료 콘텐츠</a></li>
       <li><a href="#giving">기부 이야기</a></li>
     </ul>
@@ -1241,6 +1254,18 @@
     desktop: document.getElementById('fdDesktop')
   };
   var freeCopy = {
+    coloringAll: {
+      ko: {
+        title: '쿠웅이 색칠공부 도안 7종',
+        desc: 'Vol.1 3종과 Vol.2 새 도안 4종, 총 7종을 한 번에 미리 보고 내려받아요. A4 인쇄용 PDF와 고화질 PNG로 저장할 수 있어요.'
+      }
+    },
+    wallpaperAll: {
+      ko: {
+        title: '쿠웅이 배경화면 6종',
+        desc: '휴대폰 4종과 PC·태블릿 2종, 총 6종을 한 번에 미리 보고 저장해요. 휴대폰은 1080×1920, PC·태블릿은 1920×1080 고화질 PNG예요.'
+      }
+    },
     coloring: {
       ko: {
         title: '쿠웅이 색칠공부 도안 7종 — Vol.1 (3종)',
@@ -1293,7 +1318,15 @@
   function openFree(kind){
     lastFreeKind = kind || 'coloring';
     syncFreeText();
-    Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== lastFreeKind); });
+    var isAll = (lastFreeKind === 'coloringAll' || lastFreeKind === 'wallpaperAll');
+    freeDialog.classList.toggle('is-all', isAll);
+    if (lastFreeKind === 'coloringAll') {
+      panels.coloring.hidden = false; panels.coloring2.hidden = false; panels.wallpaper.hidden = true; panels.desktop.hidden = true;
+    } else if (lastFreeKind === 'wallpaperAll') {
+      panels.coloring.hidden = true; panels.coloring2.hidden = true; panels.wallpaper.hidden = false; panels.desktop.hidden = false;
+    } else {
+      Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== lastFreeKind); });
+    }
     if (!freeDialog.open) { freeDialog.showModal(); }
     freeDialog.scrollTop = 0;
   }
@@ -1380,6 +1413,35 @@
       }
       afterCopy();
     });
+  });
+})();
+</script>
+<script>
+/* 모바일 햄버거 메뉴: 메뉴·토글 바깥을 누르거나 Escape를 누르면 바로 닫힘 */
+(function(){
+  var nav = document.getElementById('main-nav');
+  var btn = document.querySelector('.menu-toggle');
+  if (!nav || !btn) { return; }
+  function closeMenu(){
+    if (!nav.classList.contains('open')) { return; }
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', '메뉴 열기');
+  }
+  function isOutside(target){
+    return !!target && !nav.contains(target) && !btn.contains(target);
+  }
+  if (window.PointerEvent) {
+    document.addEventListener('pointerdown', function(e){ if (isOutside(e.target)) { closeMenu(); } }, true);
+  } else {
+    document.addEventListener('touchstart', function(e){ if (isOutside(e.target)) { closeMenu(); } }, true);
+    document.addEventListener('click', function(e){ if (isOutside(e.target)) { closeMenu(); } }, true);
+  }
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'Escape' || e.key === 'Esc') && nav.classList.contains('open')) {
+      closeMenu();
+      try { btn.focus(); } catch (err) {}
+    }
   });
 })();
 </script>
