@@ -875,11 +875,11 @@
 
   /* ---------- 4개국어 도우미 (KR/EN/JA/ES) ---------- */
   /* ---------- 내레이션 음원 언어 ----------
-     지금은 한국어(ko) 내레이션만 있어요(assets/audio/story{id}/scene{n}.mp3).
-     외국어 내레이션 MP3를 assets/audio/story{id}/{lang}/scene{n}.mp3 로 올리면
-     아래 NARRATION_LANGS 에 'en': 'en' 처럼 한 줄만 더하면 그 언어 화면에서
-     해당 음원이 재생되고 한국어 안내 배지가 자동으로 사라져요. */
-  var NARRATION_LANGS = { ko: '' };
+     한국어(ko)는 assets/audio/story{id}/scene{n}.mp3,
+     영어·일본어·스페인어는 assets/audio/story{id}/{en,ja,es}/scene{n}.mp3 에 있어요.
+     아래 NARRATION_LANGS 에 등록된 언어는 그 언어 화면에서 해당 음원이 재생되고
+     한국어 안내 배지가 자동으로 사라져요. */
+  var NARRATION_LANGS = { ko: '', en: 'en', ja: 'ja', es: 'es' };
   var AUDIO_NOTICE = {
     ko: '🇰🇷 읽어 주는 목소리는 한국어예요 — 글자도 한국어로 보여요.',
     en: '🇰🇷 The read-aloud voice is in Korean — the story text is in English.',
@@ -1036,7 +1036,7 @@
     if (state.loaded !== i) {
       state.loaded = i;
       audio.src = sceneAudioUrl(currentId, i, L());
-      audio.lang = 'ko';
+      audio.lang = hasOwnNarration(L()) ? L() : 'ko';
       resetProgress();
     }
   }
