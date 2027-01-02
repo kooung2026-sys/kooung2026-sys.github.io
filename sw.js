@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.9.0';
+const VERSION = 'v1.10.0';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -14,6 +14,9 @@ const PRECACHE_URLS = [
   '/play.html',
   '/world.html',
   '/market.html',
+  '/traffic.html',
+  '/hospital.html',
+  '/recycle.html',
   '/songs.html',
   '/manifest.webmanifest',
   '/assets/pwa.css',
@@ -28,6 +31,9 @@ const PRECACHE_URLS = [
   '/assets/js/i18n-world.js',
   '/assets/js/i18n-story.js',
   '/assets/js/i18n-market.js',
+  '/assets/js/i18n-traffic.js',
+  '/assets/js/i18n-hospital.js',
+  '/assets/js/i18n-recycle.js',
 
   // 앱 아이콘
   '/assets/icons/apple-touch-icon.png',
@@ -215,7 +221,34 @@ const PRECACHE_URLS = [
   '/assets/market/juice.webp',
   '/assets/market/shopkeeper.webp',
   '/assets/market/shopkeeper_t.webp',
-  '/assets/img/og_market.png'
+  '/assets/img/og_market.png',
+
+  // 체험학습 — 쿠웅이 신호등 체험(traffic.html) 일러스트
+  '/assets/traffic/cover.webp',
+  '/assets/traffic/cover_640.webp',
+  '/assets/traffic/look.webp',
+  '/assets/traffic/look_640.webp',
+  '/assets/traffic/walk.webp',
+  '/assets/traffic/walk_640.webp',
+  '/assets/img/og_traffic.png',
+
+  // 체험학습 — 쿠웅이 아기 병원(hospital.html) 일러스트
+  '/assets/hospital/cover.webp',
+  '/assets/hospital/cover_640.webp',
+  '/assets/hospital/treat.webp',
+  '/assets/hospital/treat_640.webp',
+  '/assets/hospital/happy.webp',
+  '/assets/hospital/happy_640.webp',
+  '/assets/img/og_hospital.png',
+
+  // 체험학습 — 쿠웅이 분리수거 대작전(recycle.html) 일러스트
+  '/assets/recycle/cover.webp',
+  '/assets/recycle/cover_640.webp',
+  '/assets/recycle/sort.webp',
+  '/assets/recycle/sort_640.webp',
+  '/assets/recycle/earth.webp',
+  '/assets/recycle/earth_640.webp',
+  '/assets/img/og_recycle.png'
 ];
 
 self.addEventListener('install', (event) => {

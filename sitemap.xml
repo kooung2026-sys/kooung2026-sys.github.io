@@ -184,6 +184,63 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kooung2026-sys.github.io/traffic.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/og_traffic.png</image:loc>
+      <image:title>쿠웅이 신호등 체험 — 횡단보도 안전 4단계·안전 퀴즈 무료 체험학습</image:title>
+      <image:caption>횡단보도 앞에서 빨간 신호등을 바라보며 차례를 기다리는 아기 공룡 쿠웅이</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/traffic/cover.webp</image:loc>
+      <image:title>빨간불에 멈춰 서서 기다리는 쿠웅이</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/traffic/walk.webp</image:loc>
+      <image:title>손을 들고 횡단보도를 안전하게 건너는 쿠웅이</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kooung2026-sys.github.io/hospital.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/og_hospital.png</image:loc>
+      <image:title>쿠웅이 아기 병원 체험 — 체온계·청진기·밴드 토닥토닥 진찰 놀이</image:title>
+      <image:caption>의사 가운과 청진기를 갖춘 아기 공룡 쿠웅이가 진료실에서 체온계를 들고 웃고 있어요</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/hospital/cover.webp</image:loc>
+      <image:title>의사 가운을 입은 쿠웅이</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/hospital/happy.webp</image:loc>
+      <image:title>진찰 후 함께 웃는 쿠웅이와 또리</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kooung2026-sys.github.io/recycle.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/og_recycle.png</image:loc>
+      <image:title>쿠웅이 분리수거 대작전 — 쓰레기 16종 분리수거 놀이 무료 체험학습</image:title>
+      <image:caption>알록달록한 분리수거통 네 개 앞에서 손짓하며 웃는 아기 공룡 쿠웅이</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/recycle/cover.webp</image:loc>
+      <image:title>분리수거통 네 개 앞의 쿠웅이</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/recycle/earth.webp</image:loc>
+      <image:title>지구본을 안고 웃는 쿠웅이</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kooung2026-sys.github.io/songs.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
