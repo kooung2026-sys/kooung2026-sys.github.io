@@ -569,7 +569,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
 
   <div class="grid-main">
 
-    <p class="lang-note">🇰🇷 노래는 한국어로 부르고, 가사는 선택한 언어로 보여요</p>
+    <p class="lang-note">🎵 노래도 가사도 선택한 언어로 나와요</p>
 
   <!-- ================= 1. 지금 듣는 동요 (플레이어) ================= -->
     <section class="card player-card" id="playerCard" aria-labelledby="npTitle">
@@ -881,6 +881,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   function L(){ return (window.KWI18N && KWI18N.lang()) || 'ko'; }
   function T(key, vars){ return window.KWI18N ? KWI18N.fmt(key, vars) : key; }
   function S(s, f){ var l = L(); if (l === 'ko') { return s[f]; } var d = window.KW_SONGS_I18N && window.KW_SONGS_I18N[s.id]; if (d && d[f]) { return d[f][l === 'en' ? 0 : (l === 'ja' ? 1 : 2)] || s[f]; } return s[f]; }
+  function srcFor(s){ var l = L(); if (l === 'ko') { return s.src; } return 'assets/audio/songs/' + l + '/song-' + s.id + '.mp3?v=1'; }
 
   var LS_PREFS = 'kuwoong_songs_prefs_v1';
   var LS_HEARD = 'kuwoong_songs_heard_v1';
@@ -1155,7 +1156,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
   function setSong(i, autoplay) {
     cur = ((i % TOTAL) + TOTAL) % TOTAL;
     var s = SONGS[cur];
-    audio.src = s.src;
+    audio.src = srcFor(s);
     try { audio.load(); } catch (err) {}
     updateNowPlayingUI();
     renderLyrics();
@@ -1368,7 +1369,7 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
     renderStickers();
     updateTogglesUI();
     cur = 0;
-    audio.src = SONGS[0].src;
+    audio.src = srcFor(SONGS[0]);
     updateNowPlayingUI();
     renderLyrics();
     updateSeekUI();
@@ -1382,6 +1383,21 @@ main.wrap{ padding-top:10px; padding-bottom:calc(112px + env(safe-area-inset-bot
 
   /* 언어가 바뀌면 화면 문구를 새 언어로 다시 그립니다 */
   document.addEventListener('kw:lang', function () {
+    /* 언어가 바뀌면 노래 음원도 해당 언어로 교체 (재생 위치·상태 유지) */
+    var want = srcFor(SONGS[cur]);
+    if (audio.getAttribute('src') !== want) {
+      var wasPlaying = !audio.paused && !audio.ended;
+      var at = audio.currentTime || 0;
+      audio.src = want;
+      try { audio.load(); } catch (err) {}
+      if (at > 0) {
+        audio.addEventListener('loadedmetadata', function once() {
+          audio.removeEventListener('loadedmetadata', once);
+          try { audio.currentTime = Math.min(at, (audio.duration || at) - 0.1); } catch (err) {}
+          if (wasPlaying) { startPlay(); }
+        });
+      } else if (wasPlaying) { startPlay(); }
+    }
     /* 재생 전에도 곡 제목·목록·가사를 새 언어로 다시 그린다 */
     renderPlaylist();
     renderLyrics();
