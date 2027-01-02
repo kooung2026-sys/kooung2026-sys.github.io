@@ -154,6 +154,12 @@ img{ max-width:100%; }
   box-shadow:0 10px 14px -12px rgba(120,90,40,.35);
 }
 .top-nav{ display:flex; align-items:center; gap:5px; padding-bottom:6px; }
+.exp-crumb-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:0 0 6px; }
+.exp-crumb{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--muted); }
+.exp-crumb a{ text-decoration:none; color:#2E7A5E; background:#E7F5EC; border:1px solid #CFE8D9; border-radius:999px; padding:4px 11px; font-weight:800; line-height:1.2; }
+.exp-crumb [aria-current]{ color:var(--ink); font-weight:800; }
+.exp-shop-link{ display:inline-flex; align-items:center; gap:4px; min-height:34px; padding:4px 12px; border-radius:999px; background:#FFF1DC; border:1px solid #F2D4AE; color:#8A5416; font-size:12.5px; font-weight:800; text-decoration:none; white-space:nowrap; box-shadow:inset 0 1px 0 #FFF; }
+.exp-shop-link:hover{ filter:brightness(1.03); }
 .pill-link{
   display:inline-flex; align-items:center; gap:2px; min-height:34px; padding:0 11px 0 7px;
   border-radius:999px; background:var(--paper); text-decoration:none; white-space:nowrap;
@@ -599,6 +605,14 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
       <span>나라</span>
       <span class="pp-goal">목표 30개국</span>
     </span>
+  </div>
+  <div class="wrap exp-crumb-row">
+    <nav class="exp-crumb" aria-label="위치">
+      <a href="index.html#experience">체험학습</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">세계여행</span>
+    </nav>
+    <a class="exp-shop-link" href="market.html"><span aria-hidden="true">🛒</span> <span>쿠웅이 과자 가게</span> <span aria-hidden="true">→</span></a>
   </div>
   <div class="wrap top-in">
     <img class="top-logo" src="assets/img/logo_face.webp" alt="" width="44" height="44">

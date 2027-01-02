@@ -131,7 +131,7 @@
   </url>
   <url>
     <loc>https://kooung2026-sys.github.io/world.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -150,6 +150,37 @@
     <image:image>
       <image:loc>https://kooung2026-sys.github.io/assets/world/au.webp</image:loc>
       <image:title>호주 — 탐험가 모자 쿠웅이와 시드니 오페라하우스</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kooung2026-sys.github.io/market.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/img/og_market.png</image:loc>
+      <image:title>쿠웅이 과자 가게 — 과자 고르고 동전 내고 거스름돈 받기 무료 체험학습</image:title>
+      <image:caption>계산대에 선 아기 공룡 쿠웅이와 파스텔 3D 클레이 과자·간식</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/market/shopkeeper.webp</image:loc>
+      <image:title>쿠웅이 가게 주인 — 계산대와 금전등록기</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/market/cookie.webp</image:loc>
+      <image:title>딸기 쿠키 — 300원</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/market/candy.webp</image:loc>
+      <image:title>별 사탕 — 200원</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/market/milk.webp</image:loc>
+      <image:title>우유 — 500원</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kooung2026-sys.github.io/assets/market/donut.webp</image:loc>
+      <image:title>초코 도넛 — 600원</image:title>
     </image:image>
   </url>
   <url>

@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.8.1';
+const VERSION = 'v1.9.0';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -13,6 +13,7 @@ const PRECACHE_URLS = [
   '/story.html',
   '/play.html',
   '/world.html',
+  '/market.html',
   '/songs.html',
   '/manifest.webmanifest',
   '/assets/pwa.css',
@@ -26,6 +27,7 @@ const PRECACHE_URLS = [
   '/assets/js/i18n-play.js',
   '/assets/js/i18n-world.js',
   '/assets/js/i18n-story.js',
+  '/assets/js/i18n-market.js',
 
   // 앱 아이콘
   '/assets/icons/apple-touch-icon.png',
@@ -202,7 +204,18 @@ const PRECACHE_URLS = [
   '/assets/songs/cover-colors.webp',
   '/assets/songs/cover-lullaby.webp',
   '/assets/songs/cover-rap.webp',
-  '/assets/songs/cover-melody-rap.webp'
+  '/assets/songs/cover-melody-rap.webp',
+
+  // 체험학습 — 쿠웅이 과자 가게(market.html) 과자·가게 주인·대표 이미지
+  '/assets/market/cookie.webp',
+  '/assets/market/candy.webp',
+  '/assets/market/milk.webp',
+  '/assets/market/chips.webp',
+  '/assets/market/donut.webp',
+  '/assets/market/juice.webp',
+  '/assets/market/shopkeeper.webp',
+  '/assets/market/shopkeeper_t.webp',
+  '/assets/img/og_market.png'
 ];
 
 self.addEventListener('install', (event) => {

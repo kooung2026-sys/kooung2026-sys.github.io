@@ -776,6 +776,85 @@
     .nav-songs-pill{font-size:.6rem;padding:1px 5px}
   }
   .menu-toggle{display:none}@media (max-width:860px){.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin-left:auto;border:2px solid #e8e2d4;border-radius:999px;background:#fff;color:var(--green-900);font-size:1.25rem;cursor:pointer;flex:none}.main-nav.open{display:block;position:absolute;top:calc(100% + 6px);left:12px;right:12px;background:#fff;border:2px solid #e8e2d4;border-radius:18px;padding:10px 16px;box-shadow:0 16px 40px rgba(0,0,0,.16);z-index:60}.main-nav.open ul{flex-direction:column;align-items:stretch;gap:2px}.main-nav.open a{display:block;padding:10px 6px}}@media (max-width:640px){.header-actions .header-goods{display:none}}.fd-total{margin:10px 0 0;padding:9px 14px;border-radius:14px;background:var(--mint-50);border:1px solid #D5ECDD;color:#2F6A54;font-size:.86rem;font-weight:700;text-align:center}
+
+  /* ---------- 4-category hub ---------- */
+  .btn-market{background:linear-gradient(135deg,#FFE8C9 0%,#FFD49B 100%);color:#7A4A12;border-color:#F5C98A;padding:14px 24px;font-size:1rem;box-shadow:0 8px 20px rgba(245,158,92,.22)}
+  .btn-market:hover{background:#FFCC8C}
+  .hub-section{padding:64px 0 68px;background:linear-gradient(180deg,#FFFDF8 0%,#F3FAF5 100%);border-top:1px solid var(--line);scroll-margin-top:80px}
+  .hub-head{margin-bottom:26px}
+  .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .hub-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px 24px 22px;border-radius:32px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow-card);text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;min-width:0;scroll-margin-top:92px}
+  a.hub-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-float);border-color:var(--mint-200)}
+  .hub-card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hub-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:20px;font-size:1.75rem;line-height:1;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.05)}
+  .hub-songs .hub-icon{background:#FFE3EC}
+  .hub-play .hub-icon{background:#FFEAD2}
+  .hub-exp .hub-icon{background:#DDF1E5}
+  .hub-video .hub-icon{background:#E3ECFF}
+  .hub-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:var(--mint-50);border:1px solid #D5ECDD;color:#2F6A54;font-size:.76rem;font-weight:800;letter-spacing:.01em}
+  .hub-songs .hub-badge{background:#FFF0F5;border-color:#F7D5E3;color:#B3436F}
+  .hub-play .hub-badge{background:#FFF4E6;border-color:#F5DEC2;color:#A65E22}
+  .hub-video .hub-badge{background:#EEF3FF;border-color:#D6E1FA;color:#395C9E}
+  .hub-title{font-size:clamp(1.35rem,2.2vw,1.65rem);font-weight:800;letter-spacing:-.03em;color:#243B31;line-height:1.25}
+  .hub-desc{font-size:.94rem;color:#5B6C63;line-height:1.6;max-width:34em}
+  .hub-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .hub-chips span{display:inline-flex;padding:5px 11px;border-radius:999px;background:#F7FAF8;border:1px solid #E7EFEA;font-size:.78rem;font-weight:700;color:#3F5A4E}
+  .hub-cta{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding:11px 20px;border-radius:999px;background:var(--green-700);color:#fff;font-size:.9rem;font-weight:800;box-shadow:0 10px 20px -14px rgba(63,122,99,.7)}
+  .hub-songs .hub-cta{background:#C2477C;box-shadow:0 10px 20px -14px rgba(194,71,124,.7)}
+  .hub-play .hub-cta{background:#C9772F;box-shadow:0 10px 20px -14px rgba(201,119,47,.7)}
+  a.hub-card:hover .hub-cta{filter:brightness(1.06)}
+  .hub-exp{background:linear-gradient(150deg,#F6FCF8 0%,#FFFDF6 100%);border-color:#D5ECDD}
+  .hub-exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:4px}
+  .exp-mini{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-radius:22px;background:#fff;border:1.5px solid var(--line);text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;min-width:0}
+  .exp-mini:hover{border-color:var(--mint-200);transform:translateY(-2px);box-shadow:0 14px 26px -22px rgba(47,64,56,.4)}
+  .exp-mini-art{display:flex;gap:4px;flex:none}
+  .exp-mini-art img{width:36px;height:36px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+  .exp-mini-copy{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+  .exp-mini-copy strong{font-size:.9rem;font-weight:800;color:#243B31;letter-spacing:-.02em}
+  .exp-mini-copy small{font-size:.7rem;font-weight:600;color:#7C8B83;margin-top:2px}
+  .exp-mini-go{flex:none;display:grid;place-items:center;width:28px;height:28px;font-size:.85rem;border-radius:50%;background:var(--mint-50);color:#2F6A54;font-weight:800}
+  .hub-exp .exp-market .exp-mini-go{background:#FFF1DF;color:#A15C22}
+  .hub-video-links{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:2px}
+  .video-link{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px;border-radius:16px;text-decoration:none;font-size:.9rem;font-weight:800;transition:transform .15s ease,filter .15s ease}
+  .video-link:hover{transform:translateY(-2px);filter:brightness(1.03)}
+  .video-link svg{flex:none}
+  .video-link.yt{background:#FFECEC;border:1px solid #F7CFCF;color:#B4232A}
+  .video-link.tt{background:#EEF0F4;border:1px solid #D9DEE8;color:#1F2A37}
+  /* #free 체험학습 block */
+  .exp-block{margin:6px 0 26px}
+  .exp-head{margin:0 0 14px}
+  .exp-head h3{margin:6px 0 4px;font-size:clamp(1.3rem,2.3vw,1.6rem);font-weight:800;letter-spacing:-.03em;color:#243B31}
+  .exp-head p{margin:0;max-width:42em;font-size:.94rem;color:#5B6C63}
+  .exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .exp-card{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:28px;background:linear-gradient(150deg,#FFF7EA 0%,#EEF8F2 100%);border:1.5px solid #E7E8D9;box-shadow:var(--shadow-card);text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;min-width:0}
+  .exp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-float);border-color:var(--mint-200)}
+  .exp-card.exp-market{background:linear-gradient(150deg,#FFF3E2 0%,#FDF7EC 55%,#EAF6EE 100%);border-color:#F2DDC2}
+  .exp-art{display:flex;gap:8px;flex:none}
+  .exp-art .pb-tile{width:76px;height:76px;border-radius:20px;background:#fff;border:1px solid #EFE3D2;overflow:hidden;display:grid;place-items:center;box-shadow:0 10px 22px -14px rgba(120,90,40,.35);transform:rotate(-2deg)}
+  .exp-art .pb-tile + .pb-tile{transform:translateY(6px) rotate(2deg)}
+  .exp-art img{width:100%;height:100%;object-fit:cover}
+  .exp-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+  .exp-copy strong{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:#243B31;line-height:1.3}
+  .exp-sub{font-size:.88rem;color:#5B6C63;line-height:1.55}
+  .exp-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:auto;padding:11px 18px;border-radius:999px;background:var(--green-700);color:#fff;font-weight:800;font-size:.88rem;align-self:flex-start;box-shadow:0 10px 22px -12px rgba(63,122,99,.55)}
+  .exp-world .exp-cta{background:#3D7BA6;box-shadow:0 10px 22px -12px rgba(61,123,166,.55)}
+  .exp-market .exp-cta{background:#B5681F;box-shadow:0 10px 22px -12px rgba(181,104,31,.55)}
+  @media (max-width: 860px){
+    .hub-grid{grid-template-columns:1fr;gap:14px}
+    .exp-grid{grid-template-columns:1fr}
+  }
+  @media (max-width: 640px){
+    .hub-section{padding:40px 0 48px}
+    .hub-card{padding:18px 16px;border-radius:26px}
+    .hub-icon{width:48px;height:48px;border-radius:16px;font-size:1.5rem}
+    .hub-exp-grid{grid-template-columns:1fr}
+    .exp-card{padding:16px;border-radius:24px}
+    .exp-cta{align-self:stretch;justify-content:center}
+  }
+  .hero-primary .btn-primary,.hero-primary .btn-play{flex:1 1 240px;padding:18px 28px;font-size:1.15rem;box-shadow:0 12px 26px rgba(31,58,46,.22)}
+  .hero-primary .btn-world,.hero-primary .btn-market{padding:10px 14px;font-size:.88rem;opacity:.94;box-shadow:0 4px 12px rgba(31,58,46,.10)}
+  .hero-sub .btn{padding:11px 18px;font-size:.92rem;opacity:.94;box-shadow:0 4px 12px rgba(31,58,46,.10)}
+  @media (max-width:640px){.hero-primary .btn-primary,.hero-primary .btn-play{padding:16px 20px;font-size:1.05rem}}
 </style>
 <script>
 /* 언어 조기 적용(깜빡임 방지): ?lang=ko|en|ja|es > 저장값(localStorage) > 브라우저 언어(ja·es·en, 그 외 한국어) */
@@ -801,11 +880,11 @@
     </a>
     <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav" onclick="var n=document.getElementById('main-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')">☰</button><nav class="main-nav" id="main-nav" aria-label="주요 메뉴" onclick="if(event.target.closest('a')){this.classList.remove('open');var b=document.querySelector('.menu-toggle');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','메뉴 열기')}">
       <ul>
-        <li><a href="#story">캐릭터 소개</a></li>
+        <li><a class="nav-songs" href="songs.html">동요 <span class="nav-songs-pill">7곡</span></a></li>
+        <li><a href="play.html">키즈놀이터</a></li>
+        <li><a href="#experience">체험학습</a></li>
+        <li><a href="#hub-video">영상</a></li>
         <li><a href="#storybook">그림동화</a></li>
-        <li><a href="play.html">놀이터</a></li>
-        <li><a class="nav-songs" href="songs.html">동요방 <span class="nav-songs-pill">7곡</span></a></li>
-        <li><a href="world.html">세계여행</a></li>
         <li><a href="#goods">굿즈</a></li>
         <li><a href="#free">무료 콘텐츠</a></li>
         <li><a href="#giving">기부 이야기</a></li>
@@ -836,6 +915,7 @@
             <a class="btn btn-songs btn-songs-hero" href="songs.html" aria-label="쿠웅이 동요방으로 가기 — 오리지널 동요 7곡, 전곡 연속재생, 큰 글씨 가사지"><span class="songs-note" aria-hidden="true">🎵</span><span class="songs-cta-main">쿠웅이 동요방</span><span class="songs-cta-pill">7곡 듣기</span></a>
             <a class="btn btn-play" href="play.html">🎨 키즈 놀이터에서 놀기</a>
             <a class="btn btn-world" href="world.html">🌍 쿠웅이랑 세계여행</a>
+            <a class="btn btn-market" href="market.html">🛒 쿠웅이 과자 가게</a>
           </div>
           <a class="btn btn-primary" href="#goods">굿즈 미리보기</a>
           <a class="btn btn-ghost" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer">유튜브에서 만나기</a>
@@ -859,6 +939,81 @@
         <div class="hero-badge">
           <span class="pulse" aria-hidden="true"></span>
           <span>오늘도 쿠웅이와 춤춰요<small>매일 저녁 7시, 새 영상이 도착해요</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 CATEGORY HUB -->
+  <section class="section hub-section" id="hub" aria-labelledby="hubTitle">
+    <div class="container">
+      <div class="section-head hub-head">
+        <p class="eyebrow">EXPLORE KUWOONG</p>
+        <h2 id="hubTitle">쿠웅이와 무엇을 해 볼까요?</h2>
+        <p class="sub">노래하고, 놀고, 체험하고, 영상으로 만나요. 쿠웅이의 네 가지 놀이를 한눈에 모았어요.</p>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card hub-songs" href="songs.html" aria-label="쿠웅이 동요방으로 가기 — 오리지널 동요 7곡, 전곡 연속재생, 큰 글씨 가사지">
+          <span class="hub-card-top">
+            <span class="hub-icon" aria-hidden="true">🎵</span>
+            <span class="hub-badge">무료 · 오리지널 7곡</span>
+          </span>
+          <strong class="hub-title">동요</strong>
+          <span class="hub-desc">쿠웅이 오리지널 동요 7곡을 연속으로 듣고, 큰 글씨 가사지를 보며 따라 불러요.</span>
+          <span class="hub-chips"><span>오리지널 7곡</span><span>연속듣기</span><span>큰 글씨 가사지</span></span>
+          <span class="hub-cta">동요 듣기 <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="hub-card hub-play" href="play.html" aria-label="쿠웅이 키즈 놀이터로 놀러 가기 — 색칠놀이, 틀린그림 찾기, 단어 스도쿠 20단계, 단어 연결 20라운드, 습관 스티커">
+          <span class="hub-card-top">
+            <span class="hub-icon" aria-hidden="true">🎨</span>
+            <span class="hub-badge">무료 · 바로 놀이</span>
+          </span>
+          <strong class="hub-title">키즈놀이터</strong>
+          <span class="hub-desc">손가락으로 칠하고, 틀린그림도 찾고, 낱말을 맞히고, 오늘의 습관 스티커도 붙여요.</span>
+          <span class="hub-chips"><span>색칠놀이</span><span>틀린그림 찾기</span><span>단어 스도쿠</span><span>단어 연결</span><span>습관 스티커</span></span>
+          <span class="hub-cta">놀이터 가기 <span aria-hidden="true">→</span></span>
+        </a>
+
+        <div class="hub-card hub-exp" id="experience">
+          <span class="hub-card-top">
+            <span class="hub-icon" aria-hidden="true">🎒</span>
+            <span class="hub-badge">무료 체험학습</span>
+          </span>
+          <strong class="hub-title">체험학습</strong>
+          <span class="hub-desc">직접 눌러 보고 세어 보며 배우는 체험 놀이. 세계여행과 과자 가게, 그리고 새로운 체험학습이 계속 더해져요.</span>
+          <div class="hub-exp-grid">
+            <a class="exp-mini exp-world" href="world.html" aria-label="쿠웅이랑 세계여행으로 떠나기 — 10개국 인사말, 발음 듣기, 여권 도장">
+              <span class="exp-mini-art" aria-hidden="true"><img src="assets/world/kr_t.webp" alt="" width="100" height="100" loading="lazy"><img src="assets/world/fr_t.webp" alt="" width="100" height="100" loading="lazy"></span>
+              <span class="exp-mini-copy"><strong>쿠웅이랑 세계여행</strong><small>10개국 인사말 · 여권 도장</small></span>
+              <span class="exp-mini-go" aria-hidden="true">→</span>
+            </a>
+            <a class="exp-mini exp-market" href="market.html" aria-label="쿠웅이 과자 가게로 놀러 가기 — 과자 고르기, 장바구니, 돈 내기, 거스름돈, 영수증 스티커">
+              <span class="exp-mini-art" aria-hidden="true"><img src="assets/market/shopkeeper_t.webp" alt="" width="100" height="100" loading="lazy"><img src="assets/market/cookie.webp" alt="" width="100" height="100" loading="lazy"></span>
+              <span class="exp-mini-copy"><strong>쿠웅이 과자 가게</strong><small>과자 고르기 · 돈 내기 · 거스름돈</small></span>
+              <span class="exp-mini-go" aria-hidden="true">→</span>
+            </a>
+            <!-- 앞으로 공개될 체험학습(교통·병원·분리수거)도 이 그리드에 같은 형태의 exp-mini 카드로 추가됩니다. -->
+          </div>
+        </div>
+
+        <div class="hub-card hub-video" id="hub-video">
+          <span class="hub-card-top">
+            <span class="hub-icon" aria-hidden="true">🎬</span>
+            <span class="hub-badge">매일 저녁 7시</span>
+          </span>
+          <strong class="hub-title">영상</strong>
+          <span class="hub-desc">매일 저녁 7시, 쿠웅이의 새 쇼츠가 올라와요. 유튜브와 틱톡에서 만나 보세요.</span>
+          <div class="hub-video-links">
+            <a class="video-link yt" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer" aria-label="유튜브 쿠웅 채널 열기(새 창)">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26.3 26.3 0 0 0 2 12a26.3 26.3 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26.3 26.3 0 0 0 22 12a26.3 26.3 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+              <span>유튜브 @kuwoong2026</span>
+            </a>
+            <a class="video-link tt" href="https://www.tiktok.com/@kuwoong2026" target="_blank" rel="noopener noreferrer" aria-label="틱톡 쿠웅 채널 열기(새 창)">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.2v13.3a2.7 2.7 0 1 1-2.7-2.7c.2 0 .5 0 .7.1V9.4a6.1 6.1 0 1 0 5.2 6V8.7a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-4.8Z"/></svg>
+              <span>틱톡 @kuwoong2026</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1047,7 +1202,7 @@
       <div class="section-head">
         <p class="eyebrow">FREE FOR EVERYONE</p>
         <h2>무료로 먼저 만나요</h2>
-        <p class="sub">굿즈를 사지 않아도 쿠웅이와 놀 수 있어요. 직접 칠하고 맞히는 「쿠웅이 키즈 놀이터」, 10개국 인사말과 여권 도장을 찍는 「쿠웅이랑 세계여행」, 새로 만든 오리지널 동요 7곡을 듣는 「쿠웅이 동요방」, 그리고 휴대폰·PC·태블릿 배경화면 6종을 지금 바로 무료로 즐겨 보세요.</p>
+        <p class="sub">굿즈를 사지 않아도 쿠웅이와 놀 수 있어요. 직접 칠하고 맞히는 「쿠웅이 키즈 놀이터」, 10개국 인사말과 여권 도장을 찍는 「쿠웅이랑 세계여행」, 상점에서 과자를 고르고 계산하는 「쿠웅이 과자 가게」, 새로 만든 오리지널 동요 7곡을 듣는 「쿠웅이 동요방」, 그리고 휴대폰·PC·태블릿 배경화면 6종을 지금 바로 무료로 즐겨 보세요.</p>
       </div>
       <a class="play-banner" href="play.html" aria-label="쿠웅이 키즈 놀이터로 놀러 가기 — 색칠놀이, 틀린그림 찾기, 단어 스도쿠 20단계, 단어 연결 20라운드, 습관 스티커">
         <span class="play-banner-art" aria-hidden="true">
@@ -1082,24 +1237,49 @@
         <span class="diff-teaser-cta">바로 놀러 가기 →</span>
       </a>
 
-      <a class="play-banner world-banner" href="world.html" aria-label="쿠웅이랑 세계여행으로 떠나기 — 10개국 인사말, 발음 듣기, 여권 도장">
-        <span class="play-banner-art" aria-hidden="true">
-          <span class="pb-tile"><img src="assets/world/kr_t.webp" alt="" width="100" height="100" loading="lazy"></span>
-          <span class="pb-tile"><img src="assets/world/fr_t.webp" alt="" width="100" height="100" loading="lazy"></span>
-        </span>
-        <span class="play-banner-copy">
-          <span class="free-badge">NEW · 무료 세계여행</span>
-          <strong>쿠웅이랑 세계여행</strong>
-          <span class="play-banner-sub">세계지도에서 나라를 콕 누르면 쿠웅이가 그 나라 인사말을 들려줘요. 여권 도장을 찍으며 현재 10개국 대장정을 시작해요!</span>
-          <span class="play-chips">
-            <span>🗺️ 세계지도</span>
-            <span>👋 10개국 인사말</span>
-            <span>🔊 발음 듣기</span>
-            <span>🛂 여권 도장</span>
-          </span>
-        </span>
-        <span class="play-banner-cta">세계여행 떠나기 <span aria-hidden="true">→</span></span>
-      </a>
+      <div class="exp-block" id="experience-free">
+        <div class="exp-head">
+          <span class="free-badge">무료 체험학습</span>
+          <h3>체험학습</h3>
+          <p>직접 눌러 보고 세어 보며 배우는 무료 체험 놀이예요. 세계여행도 떠나고, 과자 가게에서 과자를 고르고 계산도 해 봐요. 새로운 체험학습도 계속 더해져요.</p>
+        </div>
+        <div class="exp-grid">
+          <a class="exp-card exp-world" href="world.html" aria-label="쿠웅이랑 세계여행으로 떠나기 — 10개국 인사말, 발음 듣기, 여권 도장">
+            <span class="exp-art" aria-hidden="true">
+              <span class="pb-tile"><img src="assets/world/kr_t.webp" alt="" width="100" height="100" loading="lazy"></span>
+              <span class="pb-tile"><img src="assets/world/fr_t.webp" alt="" width="100" height="100" loading="lazy"></span>
+            </span>
+            <span class="exp-copy">
+              <strong>쿠웅이랑 세계여행</strong>
+              <span class="exp-sub">세계지도에서 나라를 콕 누르면 쿠웅이가 그 나라 인사말을 들려줘요. 여권 도장을 찍으며 현재 10개국 대장정을 시작해요!</span>
+              <span class="play-chips">
+                <span>🗺️ 세계지도</span>
+                <span>👋 10개국 인사말</span>
+                <span>🔊 발음 듣기</span>
+                <span>🛂 여권 도장</span>
+              </span>
+            </span>
+            <span class="exp-cta">세계여행 떠나기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="exp-card exp-market" href="market.html" aria-label="쿠웅이 과자 가게로 놀러 가기 — 과자 고르기, 장바구니, 돈 내기, 거스름돈, 영수증 스티커">
+            <span class="exp-art" aria-hidden="true">
+              <span class="pb-tile"><img src="assets/market/shopkeeper_t.webp" alt="" width="100" height="100" loading="lazy"></span>
+              <span class="pb-tile"><img src="assets/market/cookie.webp" alt="" width="100" height="100" loading="lazy"></span>
+            </span>
+            <span class="exp-copy">
+              <strong>쿠웅이 과자 가게</strong>
+              <span class="exp-sub">상점에서 과자를 고르고 장바구니에 담아 동전과 지폐로 계산해요. 거스름돈과 영수증·쇼핑 스티커까지 받아 보세요!</span>
+              <span class="play-chips">
+                <span>🍓 과자 고르기</span>
+                <span>🧺 장바구니</span>
+                <span>💰 돈 내기</span>
+                <span>🧾 영수증 스티커</span>
+              </span>
+            </span>
+            <span class="exp-cta">과자 가게 놀러 가기 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
       <a class="play-banner songs-banner" href="songs.html" aria-label="쿠웅이 동요방으로 가기 — 오리지널 동요 7곡, 전곡 연속재생, 큰 글씨 가사지">
         <span class="play-banner-art" aria-hidden="true">
           <span class="pb-tile"><img src="assets/songs/cover-hello.webp" alt="" width="100" height="100" loading="lazy"></span>
@@ -1264,10 +1444,12 @@
       </div>
       <ul class="footer-links">
         <li><a href="#story">캐릭터 소개</a></li>
+        <li><a href="#hub">네 가지 놀이</a></li>
         <li><a href="#storybook">그림동화</a></li>
         <li><a href="play.html">키즈 놀이터</a></li>
         <li><a href="songs.html">동요방</a></li>
         <li><a href="world.html">세계여행</a></li>
+        <li><a href="market.html">과자 가게</a></li>
         <li><a href="#goods">굿즈</a></li>
         <li><a href="#free">무료 콘텐츠</a></li>
         <li><a href="#giving">기부 이야기</a></li>
@@ -1632,11 +1814,3 @@
 
 </body>
 </html>
-<style>
-  
-
-  .hero-primary .btn-primary,.hero-primary .btn-play{flex:1 1 240px;padding:18px 28px;font-size:1.15rem;box-shadow:0 12px 26px rgba(31,58,46,.22)}
-.hero-primary .btn-world,.hero-sub .btn{padding:11px 18px;font-size:.92rem;opacity:.94;box-shadow:0 4px 12px rgba(31,58,46,.10)}
-@media(max-width:640px){.hero-primary .btn-primary,.hero-primary .btn-play{padding:16px 20px;font-size:1.05rtyle>
-  
-                                                                           </style>
