@@ -2,7 +2,7 @@
  * 오프라인/빠른 실행 지원. 정적 자산을 업데이트할 때는 아래 VERSION을 올려 주세요.
  * (버전이 바뀌면 install에서 새 캐시를 만들고, activate에서 이전 캐시를 지웁니다.)
  */
-const VERSION = 'v1.12.3';
+const VERSION = 'v1.12.4';
 const CACHE_PREFIX = 'kuwoong-pwa-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -175,6 +175,12 @@ const PRECACHE_URLS = [
   '/assets/kids/wp_dreamland.jpg',
   '/assets/kids/wp_day.jpg',
   '/assets/kids/wp_night.jpg',
+  '/assets/kids/hub_color.webp',
+  '/assets/kids/hub_quiz.webp',
+  '/assets/kids/hub_word.webp',
+  '/assets/kids/hub_diff.webp',
+  '/assets/kids/hub_wall.webp',
+  '/assets/kids/hub_habit.webp',
 
   // 세계여행(world.html) — 나라별 쿠웅이 이미지·국기·데이터,
   '/assets/world/kr.webp',

@@ -777,6 +777,56 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
   @media (max-width:420px){
     .top-home .home-link{ padding:0 8px; font-size:12px; }
   }
+
+  /* ---------- 6가지 놀이 선택 허브 (2027-01-02) ---------- */
+  body.in-hub .nav{ display:none; }
+  body.in-hub main.wrap{ padding-bottom:28px; }
+  .play-backbar{ margin:2px 0 10px; }
+  .play-back{
+    display:inline-flex; align-items:center; gap:4px; min-height:40px; padding:0 14px 0 11px;
+    border:none; border-radius:999px; background:var(--paper); color:var(--ink-soft);
+    font-family:var(--font-title); font-size:14px; line-height:1;
+    box-shadow:inset 0 2px 0 #FFF, inset 0 -3px 0 rgba(206,180,134,.3), 0 2px 0 var(--clay-edge);
+    transition:transform .08s ease;
+  }
+  .play-back:active{ transform:translateY(2px); }
+  .hub-head{ margin:4px 0 14px; }
+  .hub-head h2{ font-size:26px; line-height:1.2; color:var(--ink); }
+  .hub-head p{ margin-top:4px; font-size:14.5px; color:var(--muted); line-height:1.45; }
+  .play-hub{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:stretch; }
+  .play-card{
+    display:flex; flex-direction:column; min-width:0; padding:0; overflow:hidden; text-align:left;
+    border:1px solid #E9E1D2; border-radius:22px; background:var(--paper); color:var(--ink);
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+    box-shadow:inset 0 2px 0 #FFF, inset 0 -4px 0 rgba(206,180,134,.20), 0 3px 0 var(--clay-edge), 0 8px 16px rgba(120,90,40,.08);
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .play-card:hover{ transform:translateY(-3px); border-color:#CFE7DB; box-shadow:0 0 0 2px rgba(102,196,162,.22), 0 5px 0 var(--clay-edge), 0 14px 24px rgba(120,90,40,.12); }
+  .play-card:active{ transform:translateY(2px); }
+  .play-card.pc-color{ background:linear-gradient(160deg,#F1FAF4 0%,#FFFDF8 62%); }
+  .play-card.pc-quiz{ background:linear-gradient(160deg,#FFF8E5 0%,#FFFDF8 62%); }
+  .play-card.pc-word{ background:linear-gradient(160deg,#EFF6FF 0%,#FFFDF8 62%); }
+  .play-card.pc-diff{ background:linear-gradient(160deg,#FFF3ED 0%,#FFFDF8 62%); }
+  .play-card.pc-wall{ background:linear-gradient(160deg,#EEF9F5 0%,#FFFDF8 62%); }
+  .play-card.pc-habit{ background:linear-gradient(160deg,#FFF2F5 0%,#FFFDF8 62%); }
+  .pc-art{ position:relative; display:block; width:100%; aspect-ratio:16/10; overflow:hidden; background:#EEF6F1; }
+  .pc-art img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
+  .play-card:hover .pc-art img{ transform:scale(1.03); }
+  .pc-body{ display:flex; flex-direction:column; gap:2px; padding:10px 11px 12px; min-width:0; flex:1 1 auto; }
+  .pc-name{ font-family:var(--font-title); font-weight:400; font-size:16.5px; line-height:1.2; letter-spacing:-.01em; color:var(--ink); }
+  .pc-desc{ font-size:12px; color:var(--muted); line-height:1.38; }
+  html[data-lang="en"] .pc-name, html[data-lang="es"] .pc-name{ font-size:15px; }
+  @media (min-width:720px){
+    .hub-head{ margin:8px 0 18px; }
+    .hub-head h2{ font-size:30px; }
+    .hub-head p{ font-size:15.5px; }
+    .play-hub{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .play-card{ border-radius:26px; }
+    .pc-body{ padding:12px 14px 14px; gap:3px; }
+    .pc-name{ font-size:19px; }
+    .pc-desc{ font-size:13px; }
+    html[data-lang="en"] .pc-name, html[data-lang="es"] .pc-name{ font-size:17px; }
+  }
 </style>
 <script>
 /* 언어 조기 적용(깜빡임 방지): ?lang=ko|en|ja|es > 저장값(localStorage) > 브라우저 언어(ja·es·en, 그 외 한국어) */
@@ -818,8 +868,48 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
 
 <main class="wrap">
 
+  <div class="play-backbar" id="playBackBar" hidden>
+    <button type="button" class="play-back" id="playBackBtn" aria-label="전체 놀이로 돌아가기">
+      <span aria-hidden="true">&lt;</span><span>전체 놀이</span>
+    </button>
+  </div>
+
+  <!-- ================= 0. 6가지 놀이 선택 허브 ================= -->
+  <section class="panel" id="panel-hub" aria-labelledby="hubTitle">
+    <div class="hub-head">
+      <h2 id="hubTitle">어떤 놀이를 해 볼까요?</h2>
+      <p>여섯 가지 놀이 중 좋아하는 걸 골라 바로 시작해요!</p>
+    </div>
+    <div class="play-hub">
+      <a class="play-card pc-color" href="?tab=color" data-play-tab="color">
+        <span class="pc-art"><img src="assets/kids/hub_color.webp" alt="" width="800" height="500" fetchpriority="high"></span>
+        <span class="pc-body"><strong class="pc-name">색칠놀이</strong><span class="pc-desc">도안을 골라 알록달록 칠해요</span></span>
+      </a>
+      <a class="play-card pc-quiz" href="?tab=quiz" data-play-tab="quiz">
+        <span class="pc-art"><img src="assets/kids/hub_quiz.webp" alt="" width="800" height="500"></span>
+        <span class="pc-body"><strong class="pc-name">친구·퀴즈</strong><span class="pc-desc">친구들과 함께 퀴즈를 풀어요</span></span>
+      </a>
+      <a class="play-card pc-word" href="?tab=word" data-play-tab="word">
+        <span class="pc-art"><img src="assets/kids/hub_word.webp" alt="" width="800" height="500"></span>
+        <span class="pc-body"><strong class="pc-name">단어게임</strong><span class="pc-desc">단어 스도쿠와 단어 연결</span></span>
+      </a>
+      <a class="play-card pc-diff" href="?tab=diff" data-play-tab="diff">
+        <span class="pc-art"><img src="assets/kids/hub_diff.webp" alt="" width="800" height="500"></span>
+        <span class="pc-body"><strong class="pc-name">틀린그림 찾기</strong><span class="pc-desc">두 그림에서 다른 곳을 찾아요</span></span>
+      </a>
+      <a class="play-card pc-wall" href="?tab=wall" data-play-tab="wall">
+        <span class="pc-art"><img src="assets/kids/hub_wall.webp" alt="" width="800" height="500"></span>
+        <span class="pc-body"><strong class="pc-name">배경화면</strong><span class="pc-desc">쿠웅이 배경화면을 저장해요</span></span>
+      </a>
+      <a class="play-card pc-habit" href="?tab=habit" data-play-tab="habit">
+        <span class="pc-art"><img src="assets/kids/hub_habit.webp" alt="" width="800" height="500"></span>
+        <span class="pc-body"><strong class="pc-name">습관스티커</strong><span class="pc-desc">오늘 해낸 습관에 도장을 찍어요</span></span>
+      </a>
+    </div>
+  </section>
+
   <!-- ================= 1. 색칠놀이 ================= -->
-  <section class="panel" id="panel-color" role="tabpanel" aria-labelledby="tabBtn-color">
+  <section class="panel" id="panel-color" role="tabpanel" aria-labelledby="tabBtn-color" hidden>
     <div class="panel-head">
       <h2>쿠웅이 색칠놀이</h2>
       <p>도안을 고르고, 손가락으로 알록달록 칠해 보세요!</p>
@@ -971,7 +1061,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
   </section>
 
   <!-- ================= 3. 단어 놀이 (스도쿠 · 단어 연결) ================= -->
-  <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tabBtn-game" hidden>
+  <section class="panel" id="panel-word" role="tabpanel" aria-labelledby="tabBtn-word" hidden>
     <div class="panel-head">
       <h2>쿠웅이 단어 놀이</h2>
       <p>단어 스도쿠 20단계 · 단어 연결 20라운드로 낱말을 신나게 익혀요!</p>
@@ -1232,7 +1322,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
 
 </main>
 
-<nav class="nav" aria-label="놀이 고르기">
+<nav class="nav" aria-label="놀이 고르기" hidden>
   <div class="nav-in" role="tablist">
     <button type="button" class="tab" id="tabBtn-color" role="tab" data-tab="color" aria-selected="true" aria-controls="panel-color">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L9 20H4v-5L14.5 4.5z"/><path d="M12.5 6.5l5 5"/></svg>
@@ -1242,7 +1332,7 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9L12 3.2z"/></svg>
       <span>친구·퀴즈</span>
     </button>
-    <button type="button" class="tab" id="tabBtn-game" role="tab" data-tab="game" aria-selected="false" aria-controls="panel-game" tabindex="-1">
+    <button type="button" class="tab" id="tabBtn-word" role="tab" data-tab="word" aria-selected="false" aria-controls="panel-word" tabindex="-1">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><path d="M16.8 13.2l.95 2 2.1.3-1.5 1.45.36 2.1-1.9-1-1.9 1 .36-2.1-1.5-1.45 2.1-.3z"/></svg>
       <span>단어게임</span>
     </button>
@@ -1293,31 +1383,90 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
     getNum:function(k,d){ var v=parseInt(this.get(k),10); return isNaN(v)?d:v; }
   };
 
-  /* ---------- 탭 ---------- */
-  var TABS = ['color','quiz','game','diff','wall','habit'];
+  /* ---------- 탭 & 6가지 놀이 허브 ---------- */
+  var TABS = ['color','quiz','word','diff','wall','habit'];
+  var TAB_ALIAS = { game:'word', word:'word', sudoku:'word', match:'word', spot:'diff' };
   var tabBtns = $$('.tab');
+  var backBar = $('#playBackBar');
+  var backBtn = $('#playBackBtn');
+  var navEl = $('.nav');
+  var currentTab = null;
+
+  function normTab(raw){
+    if (!raw) return null;
+    var id = TAB_ALIAS[raw] || raw;
+    return TABS.indexOf(id) >= 0 ? id : null;
+  }
+  function tabFromLocation(){
+    try{
+      var q = new URLSearchParams(location.search);
+      var t = q.get('tab') || q.get('game');
+      return normTab(t ? String(t).toLowerCase() : '');
+    }catch(e){ return null; }
+  }
+  function tabUrl(id){
+    try{
+      var u = new URL(location.href);
+      u.searchParams.delete('game');
+      if (id) u.searchParams.set('tab', id); else u.searchParams.delete('tab');
+      u.hash = '';
+      return u.pathname + u.search;
+    }catch(e){ return id ? ('?tab=' + id) : location.pathname; }
+  }
+  function syncUrl(id, mode){
+    var fn = mode === 'push' ? 'pushState' : (mode === 'replace' ? 'replaceState' : '');
+    if (!fn || !window.history || !history[fn]) return;
+    try{ history[fn]({ tab: id || null }, '', tabUrl(id)); }catch(e){}
+  }
   function setTab(id, opts){
-    if (TABS.indexOf(id) < 0) id = 'color';
+    id = normTab(id);
+    if (!id) return showHub(opts);
+    currentTab = id;
     tabBtns.forEach(function(btn){
       var on = btn.getAttribute('data-tab') === id;
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
       btn.tabIndex = on ? 0 : -1;
     });
     $$('.panel').forEach(function(p){ p.hidden = (p.id !== 'panel-' + id); });
-    if (!opts || opts.save !== false){ try{ sessionStorage.setItem('kw_tab', id); }catch(e){} }
+    document.body.classList.remove('in-hub');
+    if (backBar) backBar.hidden = false;
+    if (navEl) navEl.hidden = false;
+    if (opts && opts.history) syncUrl(id, opts.history);
     window.scrollTo(0, 0);
   }
+  function showHub(opts){
+    currentTab = null;
+    $$('.panel').forEach(function(p){ p.hidden = (p.id !== 'panel-hub'); });
+    tabBtns.forEach(function(btn){ btn.setAttribute('aria-selected', 'false'); btn.tabIndex = -1; });
+    document.body.classList.add('in-hub');
+    if (backBar) backBar.hidden = true;
+    if (navEl) navEl.hidden = true;
+    if (opts && opts.history) syncUrl(null, opts.history);
+    if (!opts || opts.scroll !== false) window.scrollTo(0, 0);
+  }
   tabBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){ setTab(btn.getAttribute('data-tab')); });
+    btn.addEventListener('click', function(){ setTab(btn.getAttribute('data-tab'), { history:'replace' }); });
     btn.addEventListener('keydown', function(e){
       var i = TABS.indexOf(btn.getAttribute('data-tab'));
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
         e.preventDefault();
         var n = (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
-        setTab(TABS[n]);
+        setTab(TABS[n], { history:'replace' });
         tabBtns[n].focus();
       }
     });
+  });
+  $$('[data-play-tab]').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+      e.preventDefault();
+      setTab(card.getAttribute('data-play-tab'), { history:'push' });
+    });
+  });
+  if (backBtn) backBtn.addEventListener('click', function(){ showHub({ history:'push' }); });
+  window.addEventListener('popstate', function(){
+    var t = tabFromLocation();
+    if (t) setTab(t); else showHub({ scroll:false });
   });
 
   /* ---------- 1. 색칠놀이 ---------- */
@@ -2644,12 +2793,8 @@ main.wrap{ padding-top:8px; padding-bottom:calc(116px + env(safe-area-inset-bott
   switchGame('sudoku');
   selectArt('egg', true);
   renderDiffStage();
-  var savedTab = null;
-  try{ savedTab = sessionStorage.getItem('kw_tab'); }catch(e){}
-  var urlTab = null;
-  try{ var _q=new URLSearchParams(location.search); urlTab=_q.get('tab')||({spot:'diff'})[_q.get('game')]||_q.get('game'); }catch(e){}
-  var initTab = (urlTab && TABS.indexOf(urlTab) >= 0) ? urlTab : (TABS.indexOf(savedTab) >= 0 ? savedTab : 'color');
-  setTab(initTab, { save:false });
+  var initTab = tabFromLocation();
+  if (initTab) setTab(initTab); else showHub({ scroll:false });
 })();
 </script>
 </body>
