@@ -395,6 +395,7 @@
   .hub-collage .hc-tile:nth-child(-n+3){grid-column:span 2}
   .hub-collage .hc-tile:nth-child(n+4){grid-column:span 3;aspect-ratio:16/9}
   .hub-collage img{width:100%;height:100%;object-fit:cover}
+  .hub-collage img[src*="recycle"]{object-fit:contain}
   .hub-collage .hc-1 img{object-position:center 32%}
   .hub-collage .hc-2 img{object-position:center 30%}
   .hub-collage .hc-3 img{object-position:center 40%}
@@ -417,7 +418,7 @@
   .xp-card.xp-hospital{background:linear-gradient(160deg,#F1F6FF 0%,#FFFFFF 60%)}
   .xp-card.xp-recycle{background:linear-gradient(160deg,#EEF9F0 0%,#FFFFFF 60%)}
   .xp-art{position:relative;display:block;aspect-ratio:16/11;overflow:hidden;background:#F4EFE6}
-  .xp-art img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .xp-art img{width:100%;height:100%;object-fit:contain;transition:transform .4s ease}
   .xp-card:hover .xp-art img{transform:scale(1.035)}
   .xp-world .xp-art img{object-position:center 32%}
   .xp-market .xp-art img{object-position:center 28%}
