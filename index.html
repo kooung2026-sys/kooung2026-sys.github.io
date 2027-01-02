@@ -790,8 +790,11 @@
   .hero-sky h1 .brown{font-size:.78em}
   .hero-sky h1 .blue{color:#3E9BD6}
   .hero-sky .sky-sub{position:relative;margin:14px 0 0;font-size:clamp(1rem,2.6vw,1.25rem);font-weight:700;color:#6B584C}
-  .hero-sky .sky-kuwoong{position:relative;width:min(300px,68vw);margin:18px auto 0}
-  .hero-sky .sky-kuwoong img{width:100%;height:auto;object-fit:contain}
+  .hero-sky .sky-kuwoong{position:relative;width:min(262px,62vw);margin:14px auto 0;padding-bottom:26px}
+  .hero-sky .sky-kuwoong::before,.hero-sky .sky-kuwoong::after{content:"";position:absolute;bottom:0;background:#fff;border-radius:999px;opacity:.96;pointer-events:none}
+  .hero-sky .sky-kuwoong::before{left:50%;transform:translateX(-50%);width:118%;height:52px;box-shadow:0 14px 24px -18px rgba(62,155,214,.55)}
+  .hero-sky .sky-kuwoong::after{left:4%;width:48%;height:64px;bottom:6px;box-shadow:118px 8px 0 -8px #fff}
+  .hero-sky .sky-kuwoong img{position:relative;z-index:1;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(62,120,160,.18))}
   .sky-cta-row{position:relative;display:flex;gap:12px;justify-content:center;max-width:640px;margin:-8px auto 0;padding:0 4px}
   .sky-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;text-decoration:none;font-weight:900;letter-spacing:-.02em;border-radius:999px;white-space:nowrap;font-size:clamp(1.05rem,4.6vw,1.4rem);padding:14px 18px}
   .sky-cta-song{flex:1.35;background:linear-gradient(180deg,#FF7A7A,#F95D63);color:#fff;box-shadow:0 16px 28px -14px rgba(249,93,99,.75)}
@@ -880,7 +883,7 @@
     <div class="container">
       <h1><span class="orange">쿠웅이</span><span class="brown">와</span><br><span class="blue">함께 놀아요!</span></h1>
       <p class="sky-sub">동요 · 동화 · 놀이를 무료로 즐겨요</p>
-      <div class="sky-kuwoong"><img src="assets/kids/friend_kuwoong_full.webp" alt="민트 몸에 크림 배, 주황 등판을 가진 아기 공룡 쿠웅이 전신" width="600" height="600"></div>
+      <div class="sky-kuwoong"><img src="assets/kids/friend_kuwoong_transparent.webp" alt="민트 몸에 크림 배, 주황 등판을 가진 아기 공룡 쿠웅이 전신" width="415" height="670"></div>
       <div class="sky-cta-row">
         <a class="sky-cta sky-cta-song" href="songs.html" aria-label="쿠웅이 동요방으로 가기 — 오리지널 동요 7곡"><span aria-hidden="true">♪</span> 동요 들으러 가기</a>
         <a class="sky-cta sky-cta-video" href="https://www.youtube.com/@kuwoong2026" target="_blank" rel="noopener noreferrer" aria-label="유튜브 쿠웅 채널 영상 보기(새 창)"><span class="play" aria-hidden="true">▶</span> 영상 보기</a>
