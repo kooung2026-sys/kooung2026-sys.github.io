@@ -116,3 +116,5 @@ KWI18N.setTitles({
   ja: "クウンの あかちゃんびょういん｜たいおんけい・ちょうしんき・ばんそうこうの しんさつあそび・ちいさな おいしゃさん スタンプ｜Kuwoong",
   es: "El hospital de bebés de Kuwoong | Juego de revisión con termómetro, estetoscopio y tirita · Sello de Pequeño Médico | Kuwoong"
 });
+/* 전체 보기 · 다른 체험학습 문구 (2027-01-02) */
+KWI18N.addDict({"다른 체험학습도 골라서 즐겨요. 쿠웅이와 함께 놀며 배워요!": ["Pick another activity and enjoy! Play and learn with Kuwoong!", "ほかの たいけん学習も えらんで たのしもう！クウンと いっしょに あそんで まなぼう！", "¡Elige otra actividad y disfruta! Juega y aprende con Kuwoong."], "전체 보기": ["See all", "ぜんぶみる", "Ver todo"]});

@@ -69,7 +69,7 @@
       "@id": "https://kooung2026-sys.github.io/market.html#breadcrumb",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "쿠웅이 홈", "item": "https://kooung2026-sys.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "체험학습", "item": "https://kooung2026-sys.github.io/#experience" },
+        { "@type": "ListItem", "position": 2, "name": "쿠웅이 체험학습", "item": "https://kooung2026-sys.github.io/experience.html" },
         { "@type": "ListItem", "position": 3, "name": "쿠웅이 과자 가게", "item": "https://kooung2026-sys.github.io/market.html" }
       ]
     }
@@ -133,6 +133,7 @@
   .main-nav a{text-decoration:none;font-size:.93rem;font-weight:600;color:#52655B;padding:6px 0;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;white-space:nowrap}
   .main-nav a:hover{color:var(--green-900);border-bottom-color:var(--mint-400)}
   .main-nav a[aria-current="page"]{color:var(--green-900);border-bottom-color:var(--mint-400)}
+  .main-nav a[aria-current="true"]{color:var(--green-900);border-bottom-color:var(--mint-200)}
   .header-actions{display:flex;align-items:center;gap:10px;flex:none}
   .btn-youtube{display:inline-flex;align-items:center;gap:8px;background:var(--green-900);color:#fff;text-decoration:none;font-size:.86rem;font-weight:700;padding:9px 16px;border-radius:999px;transition:background .15s ease}
   .btn-youtube:hover{background:#1F3A30}
@@ -446,7 +447,7 @@
     <nav class="main-nav" aria-label="주요 메뉴">
       <ul>
         <li><a href="index.html">홈</a></li>
-        <li><a href="index.html#experience">체험학습</a></li>
+        <li><a href="experience.html" aria-current="true">체험학습</a></li>
         <li><a href="world.html">세계여행</a></li>
         <li><a href="market.html" aria-current="page">과자 가게</a></li>
       </ul>
@@ -469,7 +470,7 @@
       <nav class="crumbs" aria-label="위치">
         <a href="index.html">홈</a>
         <span aria-hidden="true">›</span>
-        <a href="index.html#experience">체험학습</a>
+        <a href="experience.html">체험학습</a>
         <span aria-hidden="true">›</span>
         <span aria-current="page">과자 가게</span>
       </nav>
@@ -629,12 +630,13 @@
   <section class="more-section" aria-labelledby="moreTitle">
     <div class="container">
       <div class="more-card">
-        <h2 id="moreTitle">다른 체험학습도 해 보세요</h2>
+        <h2 id="moreTitle">다른 체험학습도 해 볼까요?</h2>
         <div class="more-actions">
-          <a class="btn btn-soft" href="world.html">🌍 쿠웅이랑 세계여행</a>
-          <a class="btn btn-soft" href="play.html">🎨 놀이터</a>
-          <a class="btn btn-soft" href="story.html">📖 그림동화</a>
-          <a class="btn btn-soft" href="songs.html">🎵 동요방</a>
+          <a class="btn btn-soft" href="world.html">🌍 세계여행</a>
+          <a class="btn btn-soft" href="traffic.html">🚦 신호등 체험</a>
+          <a class="btn btn-soft" href="hospital.html">🩺 아기 병원</a>
+          <a class="btn btn-soft" href="recycle.html">♻️ 분리수거 대작전</a>
+          <a class="btn btn-soft more-all" href="experience.html">🎒 전체 보기</a>
         </div>
       </div>
     </div>
@@ -653,7 +655,7 @@
       </div>
       <ul class="footer-links">
         <li><a href="index.html">홈</a></li>
-        <li><a href="index.html#experience">체험학습</a></li>
+        <li><a href="experience.html">체험학습</a></li>
         <li><a href="world.html">세계여행</a></li>
         <li><a href="market.html">과자 가게</a></li>
         <li><a href="play.html">놀이터</a></li>

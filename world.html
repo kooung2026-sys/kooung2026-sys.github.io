@@ -169,6 +169,7 @@ img{ max-width:100%; }
 }
 .pill-link svg{ width:14px; height:14px; flex:none; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
 .pill-link:active{ transform:translateY(1px); }
+.pill-link[aria-current="true"]{ background:#DDF1E5; color:#1F5240; box-shadow:inset 0 1px 0 #FFF, inset 0 -2px 0 rgba(120,180,150,.4), 0 2px 0 #9CCFB4; }
 .passport-pill{
   margin-left:auto; display:inline-flex; align-items:center; gap:5px;
   min-height:36px; padding:0 13px 0 9px;
@@ -540,6 +541,10 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
 }
 @media (max-width:420px){
   .pill-link{ padding:0 9px 0 6px; font-size:12px; }
+  .passport-pill .pp-goal{ display:none; }
+  .top-nav{ flex-wrap:wrap; row-gap:4px; }
+  .top-nav .pill-link.xp-link{ padding:0 8px 0 6px; }
+  html:not([data-lang="ko"]) .top-nav .pill-link.xp-link{ font-size:11px; padding:0 7px 0 5px; }
   .passport-pill{ padding:0 10px 0 7px; font-size:13px; gap:4px; }
   .passport-pill .pp-goal{ font-size:9.5px; }
 }
@@ -599,6 +604,7 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
       놀이터
     </a>
+    <a class="pill-link xp-link" href="experience.html" aria-current="true" aria-label="쿠웅이 체험학습 전체 보기">🎒 체험학습</a>
     <span class="passport-pill" id="headPassport">
       <span class="pp-ico" aria-hidden="true">🛂</span>
       <span id="headCount">0 / 10</span>
@@ -608,11 +614,13 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
   </div>
   <div class="wrap exp-crumb-row">
     <nav class="exp-crumb" aria-label="위치">
-      <a href="index.html#experience">체험학습</a>
+      <a href="index.html">홈</a>
+      <span aria-hidden="true">›</span>
+      <a href="experience.html">체험학습</a>
       <span aria-hidden="true">›</span>
       <span aria-current="page">세계여행</span>
     </nav>
-    <a class="exp-shop-link" href="market.html"><span aria-hidden="true">🛒</span> <span>쿠웅이 과자 가게</span> <span aria-hidden="true">→</span></a>
+    <a class="exp-shop-link" href="experience.html"><span aria-hidden="true">🎒</span> <span>체험학습 전체 보기</span> <span aria-hidden="true">→</span></a>
   </div>
   <div class="wrap top-in">
     <img class="top-logo" src="assets/img/logo_face.webp" alt="" width="44" height="44">
@@ -755,6 +763,35 @@ dialog.cd::backdrop{ background:rgba(38,56,48,.45); -webkit-backdrop-filter:blur
         <div class="coming-grid" id="comingGrid" aria-hidden="true"></div>
       </div>
     </div>
+  </section>
+
+  <section class="more xp-more" aria-label="다른 체험학습">
+    <h3>다른 체험학습도 해 볼까요?</h3>
+    <a class="more-link" href="market.html">
+      <span class="more-ico" aria-hidden="true">🛒</span>
+      <span><strong>쿠웅이 과자 가게</strong><small>과자 고르기 · 돈 내기 · 거스름돈</small></span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="more-link" href="traffic.html">
+      <span class="more-ico" aria-hidden="true">🚦</span>
+      <span><strong>신호등 체험</strong><small>빨간불 멈춤 · 초록불 확인 · 횡단보도</small></span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="more-link" href="hospital.html">
+      <span class="more-ico" aria-hidden="true">🩺</span>
+      <span><strong>아기 병원</strong><small>체온 재기 · 청진기 · 밴드 붙이기</small></span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="more-link" href="recycle.html">
+      <span class="more-ico" aria-hidden="true">♻️</span>
+      <span><strong>분리수거 대작전</strong><small>쓰레기 16종 · 수거함 4개</small></span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="more-link more-all" href="experience.html">
+      <span class="more-ico" aria-hidden="true">🎒</span>
+      <span><strong>전체 보기</strong><small>다섯 가지 체험학습을 한눈에</small></span>
+      <span class="more-arrow" aria-hidden="true">→</span>
+    </a>
   </section>
 
   <section class="more" aria-label="쿠웅이 더 만나기">

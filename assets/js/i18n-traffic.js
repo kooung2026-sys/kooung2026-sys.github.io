@@ -149,3 +149,5 @@ KWI18N.setTitles({
   ja: "クウンのしんごうたいけん｜おうだんほどう あんぜん 4ステップ・あんぜんクイズ・きょうの あんぜん まもりびと スタンプ｜Kuwoong",
   es: "El semáforo de Kuwoong | 4 pasos para cruzar seguros · Quiz de seguridad · Sello de Guardián de la Seguridad | Kuwoong"
 });
+/* 전체 보기 · 다른 체험학습 문구 (2027-01-02) */
+KWI18N.addDict({"다른 체험학습도 골라서 즐겨요. 쿠웅이와 함께 놀며 배워요!": ["Pick another activity and enjoy! Play and learn with Kuwoong!", "ほかの たいけん学習も えらんで たのしもう！クウンと いっしょに あそんで まなぼう！", "¡Elige otra actividad y disfruta! Juega y aprende con Kuwoong."], "전체 보기": ["See all", "ぜんぶみる", "Ver todo"]});
