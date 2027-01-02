@@ -277,6 +277,8 @@
   .book-body{padding:24px 14px 2px;text-align:center}
   .book-text{margin:0 auto 22px;max-width:34em;font-size:clamp(1.1rem,2.3vw,1.42rem);line-height:1.95;letter-spacing:-.012em;font-weight:600;color:#2F4038}
   .audio-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px}
+  .audio-notice{display:none;align-items:flex-start;gap:6px;max-width:520px;margin:14px auto 0;padding:9px 14px;border-radius:14px;background:#FFF1D6;border:1px solid #F1D9A8;color:#7A5410;font-size:.8rem;font-weight:700;line-height:1.45;text-align:left}
+  html:not([data-lang="ko"]) .audio-notice{display:flex}
   .listen-btn{min-width:230px;padding:15px 26px;font-size:1.02rem}
   .listen-btn .eq{display:none;align-items:flex-end;gap:2px;height:14px}
   .listen-btn.playing .eq{display:inline-flex}
@@ -556,6 +558,8 @@
             </label>
           </div>
 
+          <p class="audio-notice" id="audioNotice" data-i18n-skip role="note" hidden></p>
+
           <div class="audio-status" aria-hidden="true">
             <div class="audio-track"><div class="audio-fill" id="audioFill"></div></div>
             <span class="audio-time" id="audioTime">0:00 / 0:00</span>
@@ -670,7 +674,7 @@
   </div>
 </footer>
 
-<audio id="storyAudio" preload="metadata"></audio>
+<audio id="storyAudio" preload="metadata" lang="ko"></audio>
 
 <script>
 (function(){
@@ -868,6 +872,38 @@
   var LAST = STORY.length - 1;
 
   /* ---------- 4개국어 도우미 (KR/EN/JA/ES) ---------- */
+  /* ---------- 내레이션 음원 언어 ----------
+     지금은 한국어(ko) 내레이션만 있어요(assets/audio/story{id}/scene{n}.mp3).
+     외국어 내레이션 MP3를 assets/audio/story{id}/{lang}/scene{n}.mp3 로 올리면
+     아래 NARRATION_LANGS 에 'en': 'en' 처럼 한 줄만 더하면 그 언어 화면에서
+     해당 음원이 재생되고 한국어 안내 배지가 자동으로 사라져요. */
+  var NARRATION_LANGS = { ko: '' };
+  var AUDIO_NOTICE = {
+    ko: '🇰🇷 읽어 주는 목소리는 한국어예요 — 글자도 한국어로 보여요.',
+    en: '🇰🇷 The read-aloud voice is in Korean — the story text is in English.',
+    ja: '🇰🇷 読み聞かせの声は韓国語です — 絵本の文章は日本語で表示しています。',
+    es: '🇰🇷 La voz de la narración está en coreano — el texto del cuento está en español.'
+  };
+  function hasOwnNarration(l){ return l === 'ko' || (Object.prototype.hasOwnProperty.call(NARRATION_LANGS, l) && !!NARRATION_LANGS[l]); }
+  function sceneAudioUrl(storyId, i, l){
+    var base = STORIES[storyId].scenes[i].audio;
+    if (l !== 'ko' && hasOwnNarration(l)) {
+      return base.replace('assets/audio/story' + storyId + '/', 'assets/audio/story' + storyId + '/' + NARRATION_LANGS[l] + '/');
+    }
+    return base;
+  }
+  function applyAudioNotice(){
+    var l = L();
+    var own = hasOwnNarration(l);
+    var box = document.getElementById('audioNotice');
+    if (box) {
+      box.textContent = AUDIO_NOTICE[l] || AUDIO_NOTICE.en;
+      box.hidden = own;
+    }
+    var notes = document.querySelectorAll('.lang-note');
+    for (var i = 0; i < notes.length; i++) { notes[i].hidden = own; }
+  }
+
   function L(){ return (window.KWI18N && KWI18N.lang()) || 'ko'; }
   function tt(key){ return window.KWI18N ? KWI18N.t(key) : key; }
   function T(key, vars){ return window.KWI18N ? KWI18N.fmt(key, vars) : key; }
@@ -901,6 +937,16 @@
     buildDots();
     render();
     syncPlayUI();
+    applyAudioNotice();
+    /* 언어가 바뀌었을 때 그 언어의 내레이션 음원이 따로 있으면 그쪽으로 교체 */
+    var wantSrc = sceneAudioUrl(currentId, state.idx, L());
+    if (audio.getAttribute('src') && audio.getAttribute('src') !== wantSrc) {
+      var wasPlaying = state.playing;
+      audio.pause();
+      state.loaded = -1;
+      try { audio.removeAttribute('src'); } catch (e) {}
+      if (wasPlaying) { playCurrent(); }
+    }
   }
 
   var cover = document.getElementById('cover');
@@ -987,7 +1033,8 @@
   function setSource(i){
     if (state.loaded !== i) {
       state.loaded = i;
-      audio.src = STORY[i].audio;
+      audio.src = sceneAudioUrl(currentId, i, L());
+      audio.lang = 'ko';
       resetProgress();
     }
   }
@@ -1093,6 +1140,7 @@
     book.hidden = true;
     render();
     syncPlayUI();
+    applyAudioNotice();
     markActive();
 
     if (opts.openBook) {
