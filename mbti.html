@@ -121,6 +121,19 @@
   .result-section ul{margin:0;padding-left:20px;color:var(--ink)}
   .result-section li{margin:4px 0}
   .result-section.warm{background:#FFF7EC;border-color:var(--peach-soft)}
+
+  .related-box{background:var(--mint-50);border:1px solid var(--mint-200);border-radius:22px;
+    padding:18px;text-align:left;margin:0 auto 14px;max-width:540px}
+  .related-box h2{font-size:1rem;font-weight:800;color:var(--green-900);margin:0 0 4px}
+  .related-box .related-sub{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+  .related-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .related-card{display:flex;gap:12px;align-items:flex-start;background:var(--cream);
+    border:1px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;
+    box-shadow:var(--shadow-card)}
+  .related-card .rc-icon{font-size:1.6rem;line-height:1.2;flex:none}
+  .related-card .rc-kind{display:block;font-size:.78rem;font-weight:800;color:var(--green-700)}
+  .related-card .rc-title{display:block;font-weight:800;color:#243B31;margin:2px 0}
+  .related-card .rc-desc{display:block;color:var(--muted);font-size:.9rem}
   .result-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   .share-msg{font-size:.88rem;color:var(--green-700);font-weight:700;min-height:1.4em;margin-top:12px}
   .hidden{display:none!important}
@@ -194,6 +207,11 @@
     <div class="play-box">
       <h2>🎈 좋아할 만한 놀이와 활동</h2>
       <ul id="result-plays"></ul>
+    </div>
+    <div class="related-box">
+      <h2>🎁 이 친구랑 같이 해 봐요</h2>
+      <p class="related-sub" id="related-sub"></p>
+      <div class="related-grid" id="result-related"></div>
     </div>
     <div class="result-section warm">
       <h2>💌 부모님께 드리는 한마디</h2>
@@ -457,6 +475,266 @@
     backBtn.disabled = idx === 0;
   }
 
+
+  var RELATED = {
+    "ISTJ": {
+      "song": [
+        "쿠웅이의 숫자 세기",
+        "순서대로 세는 재미가 쏙쏙 들어와요"
+      ],
+      "play": [
+        "단어게임",
+        "play.html?tab=word",
+        "차근차근 맞히는 맛이 있어요"
+      ],
+      "video": [
+        "쿠웅이와 새해 첫 해돋이",
+        "https://youtube.com/shorts/vzprEmbuoxU",
+        "계획대로 언덕에 오르는 이야기예요"
+      ]
+    },
+    "ISFJ": {
+      "song": [
+        "스르르 잠자리송",
+        "포근하게 하루를 마무리해요"
+      ],
+      "play": [
+        "그림동화",
+        "story.html",
+        "따뜻한 이야기를 함께 읽어요"
+      ],
+      "video": [
+        "쿠웅이와 눈사람의 목도리",
+        "https://www.youtube.com/shorts/Z-_atz9sV6w",
+        "친구를 챙기는 마음이 담겼어요"
+      ]
+    },
+    "INFJ": {
+      "song": [
+        "스르르 잠자리송",
+        "조용히 상상하며 듣기 좋아요"
+      ],
+      "play": [
+        "그림동화",
+        "story.html",
+        "마음속 이야기가 자라나요"
+      ],
+      "video": [
+        "쿠웅이와 새해 소원 등불",
+        "https://www.youtube.com/shorts/6TXkE0UsYdQ",
+        "소원을 띄우는 따뜻한 이야기예요"
+      ]
+    },
+    "INTJ": {
+      "song": [
+        "쿠웅이의 숫자 세기",
+        "규칙을 찾는 재미가 있어요"
+      ],
+      "play": [
+        "세계여행",
+        "world.html",
+        "나라 카드를 모으며 탐험해요"
+      ],
+      "video": [
+        "쿠웅이와 새해 첫 해돋이",
+        "https://youtube.com/shorts/vzprEmbuoxU",
+        "목표를 향해 오르는 이야기예요"
+      ]
+    },
+    "ISTP": {
+      "song": [
+        "냠냠냠 간식 시간",
+        "손으로 만들며 듣기 좋아요"
+      ],
+      "play": [
+        "과자 가게",
+        "market.html",
+        "직접 골라 계산해 봐요"
+      ],
+      "video": [
+        "쿠웅이와 새해 소원 등불",
+        "https://www.youtube.com/shorts/6TXkE0UsYdQ",
+        "손으로 편지를 만드는 이야기예요"
+      ]
+    },
+    "ISFP": {
+      "song": [
+        "뽀송뽀송 목욕송",
+        "부드럽고 포근한 노래예요"
+      ],
+      "play": [
+        "색칠놀이",
+        "play.html?tab=color",
+        "좋아하는 색으로 칠해 봐요"
+      ],
+      "video": [
+        "쿠웅이와 모두의 별 아래 눈사람 친구",
+        "https://youtube.com/shorts/-0xlI3roRzU",
+        "조용히 곁을 지키는 이야기예요"
+      ]
+    },
+    "INFP": {
+      "song": [
+        "스르르 잠자리송",
+        "꿈꾸듯 듣기 좋은 노래예요"
+      ],
+      "play": [
+        "색칠놀이",
+        "play.html?tab=color",
+        "상상을 색으로 표현해 봐요"
+      ],
+      "video": [
+        "쿠웅이와 눈사람의 목도리",
+        "https://www.youtube.com/shorts/Z-_atz9sV6w",
+        "마음을 나누는 이야기예요"
+      ]
+    },
+    "INTP": {
+      "song": [
+        "쿠웅이의 숫자 세기",
+        "왜 그럴까 궁금해지는 노래예요"
+      ],
+      "play": [
+        "틀린그림 찾기",
+        "play.html?tab=diff",
+        "숨은 차이를 찾아봐요"
+      ],
+      "video": [
+        "쿠웅이와 새해 소원 등불",
+        "https://www.youtube.com/shorts/6TXkE0UsYdQ",
+        "궁금한 소원이 하늘로 올라가요"
+      ]
+    },
+    "ESTP": {
+      "song": [
+        "꼬마 공룡 쿠웅이",
+        "신나게 따라 부르기 좋아요"
+      ],
+      "play": [
+        "친구·퀴즈",
+        "play.html?tab=quiz",
+        "친구랑 겨루며 놀아요"
+      ],
+      "video": [
+        "쿠웅이와 모두의 별 아래 눈사람 친구",
+        "https://youtube.com/shorts/-0xlI3roRzU",
+        "친구들이 모이는 이야기예요"
+      ]
+    },
+    "ESFP": {
+      "song": [
+        "꼬마 공룡 쿠웅이",
+        "춤추며 부르기 딱 좋아요"
+      ],
+      "play": [
+        "친구·퀴즈",
+        "play.html?tab=quiz",
+        "웃음이 팡팡 터져요"
+      ],
+      "video": [
+        "쿠웅이와 새해 첫 해돋이",
+        "https://youtube.com/shorts/vzprEmbuoxU",
+        "다 같이 소원을 빌어요"
+      ]
+    },
+    "ENFP": {
+      "song": [
+        "치카포카",
+        "통통 튀는 리듬이 즐거워요"
+      ],
+      "play": [
+        "세계여행",
+        "world.html",
+        "새로운 나라를 구경해요"
+      ],
+      "video": [
+        "쿠웅이와 새해 소원 등불",
+        "https://www.youtube.com/shorts/6TXkE0UsYdQ",
+        "반짝이는 소원이 날아가요"
+      ]
+    },
+    "ENTP": {
+      "song": [
+        "치카포카",
+        "재치 있게 따라 해 봐요"
+      ],
+      "play": [
+        "틀린그림 찾기",
+        "play.html?tab=diff",
+        "번뜩이는 눈썰미를 뽐내요"
+      ],
+      "video": [
+        "쿠웅이와 눈사람의 목도리",
+        "https://www.youtube.com/shorts/Z-_atz9sV6w",
+        "아이디어로 목도리를 만들어요"
+      ]
+    },
+    "ESTJ": {
+      "song": [
+        "쿠웅이의 숫자 세기",
+        "또박또박 세어 봐요"
+      ],
+      "play": [
+        "습관스티커",
+        "play.html?tab=habit",
+        "오늘 해낸 일에 도장을 찍어요"
+      ],
+      "video": [
+        "쿠웅이와 새해 첫 해돋이",
+        "https://youtube.com/shorts/vzprEmbuoxU",
+        "약속대로 모이는 이야기예요"
+      ]
+    },
+    "ESFJ": {
+      "song": [
+        "쿠웅이송",
+        "다 같이 부르면 더 즐거워요"
+      ],
+      "play": [
+        "습관스티커",
+        "play.html?tab=habit",
+        "친구랑 같이 도장을 모아 봐요"
+      ],
+      "video": [
+        "쿠웅이와 눈사람의 목도리",
+        "https://www.youtube.com/shorts/Z-_atz9sV6w",
+        "모두가 따뜻해지는 이야기예요"
+      ]
+    },
+    "ENFJ": {
+      "song": [
+        "쿠웅이송",
+        "친구를 응원하는 노래예요"
+      ],
+      "play": [
+        "그림동화",
+        "story.html",
+        "이야기를 읽어 주며 나눠요"
+      ],
+      "video": [
+        "쿠웅이와 새해 소원 등불",
+        "https://www.youtube.com/shorts/6TXkE0UsYdQ",
+        "모두의 소원을 함께 띄워요"
+      ]
+    },
+    "ENTJ": {
+      "song": [
+        "꼬마 공룡 쿠웅이",
+        "씩씩하게 따라 불러 봐요"
+      ],
+      "play": [
+        "세계여행",
+        "world.html",
+        "나라 카드를 모아 정복해 봐요"
+      ],
+      "video": [
+        "쿠웅이와 새해 첫 해돋이",
+        "https://youtube.com/shorts/vzprEmbuoxU",
+        "앞장서서 오르는 이야기예요"
+      ]
+    }
+  };
+
   function computeType(){
     var counts = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
     answers.forEach(function(a){ if (a) counts[a]++; });
@@ -492,6 +770,31 @@
       var li = document.createElement('li'); li.textContent = t; sUl.appendChild(li);
     });
     document.getElementById('result-friends').textContent = info.friends;
+    var rel = RELATED[type];
+    var relGrid = document.getElementById('result-related');
+    relGrid.innerHTML = '';
+    document.getElementById('related-sub').textContent =
+      friend.name + '처럼 자라는 우리 아이에게 어울리는 동요·놀이·영상이에요.';
+    if (rel) {
+      var cards = [
+        {icon:'🎵', kind:'동요방에서 들어요', title:rel.song[0], desc:rel.song[1], href:'songs.html'},
+        {icon:'🎈', kind:'홈페이지에서 놀아요', title:rel.play[0], desc:rel.play[2], href:rel.play[1]},
+        {icon:'▶️', kind:'영상으로 봐요', title:rel.video[0], desc:rel.video[2], href:rel.video[1]}
+      ];
+      cards.forEach(function(c){
+        var a = document.createElement('a');
+        a.className = 'related-card'; a.href = c.href;
+        if (c.href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.innerHTML = '<span class="rc-icon">' + c.icon + '</span><span>' +
+          '<span class="rc-kind">' + c.kind + '</span>' +
+          '<span class="rc-title"></span>' +
+          '<span class="rc-desc"></span></span>';
+        a.querySelector('.rc-title').textContent = c.title;
+        a.querySelector('.rc-desc').textContent = c.desc;
+        relGrid.appendChild(a);
+      });
+    }
+
     document.getElementById('result-parent').textContent = info.parent;
     document.getElementById('result-support').textContent = info.support;
     document.getElementById('share-msg').textContent = '';
