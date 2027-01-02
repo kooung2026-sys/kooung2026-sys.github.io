@@ -815,7 +815,7 @@
   .sky-utils{max-width:640px;margin:18px auto 0}
   .sky-utils .hero-util{min-height:48px}
   .intro-shortcut{display:flex;align-items:center;gap:18px;padding:26px 30px;border-radius:32px;background:linear-gradient(120deg,#FFF3E4 0%,#E9F6EE 100%);border:1px solid #F2DFC8;box-shadow:var(--shadow-card);text-decoration:none;color:inherit}
-  .intro-shortcut img{width:92px;height:92px;object-fit:contain;flex:none}
+  .intro-shortcut img{width:auto;height:124px;object-fit:contain;flex:none}
   .intro-shortcut h2{margin:0 0 6px;font-size:clamp(1.3rem,2.4vw,1.7rem);letter-spacing:-.03em;color:#243B31}
   .intro-shortcut p{margin:0;color:#5B6C63;font-size:.95rem}
   .intro-shortcut .btn{margin-left:auto;flex:none;min-height:52px}
@@ -826,6 +826,51 @@
     .sky-cta{min-height:60px;padding:12px 8px}
     .intro-shortcut{flex-wrap:wrap;padding:20px}
     .intro-shortcut .btn{margin-left:0;width:100%;justify-content:center}
+  }
+  /* ---------- 휴대폰 첫 화면 한눈에: 핵심 히어로를 스크롤 없이 ---------- */
+  @media (max-width:720px){
+    .topbar{padding:4px 10px;font-size:.7rem;line-height:1.35}
+    .header-inner{height:58px;gap:8px}
+    .logo img{width:38px;height:38px}
+    .menu-toggle{width:48px;height:48px}
+    .btn-youtube{width:48px;height:48px}
+    .lang-switch{min-height:48px;padding:2px}
+    .lang-switch .ls-opt{height:42px;min-width:30px}
+    .hero-sky{padding:10px 0 12px;border-radius:0 0 30px 30px}
+    .hero-sky .container{width:calc(100% - 24px)}
+    .hero-sky .cl1{top:34px;transform:scale(.72);transform-origin:left top}
+    .hero-sky .cl2{top:150px;transform:scale(.72);transform-origin:right top}
+    .hero-sky .s1{top:24px;font-size:20px}
+    .hero-sky .s2{top:150px;font-size:17px}
+    .hero-sky .s3{top:205px;font-size:24px}
+    .hero-sky h1{font-size:clamp(1.9rem,8.6vw,2.2rem);line-height:1.08}
+    .hero-sky .sky-sub{margin-top:4px;font-size:.92rem;line-height:1.35}
+    .hero-sky .sky-kuwoong{width:fit-content;margin-top:2px;padding-bottom:15px}
+    .hero-sky .sky-kuwoong::before{width:150%;height:34px}
+    .hero-sky .sky-kuwoong::after{width:62%;height:42px;bottom:4px;box-shadow:72px 5px 0 -6px #fff}
+    .hero-sky .sky-kuwoong img{display:block;width:auto;height:min(178px,23dvh);max-width:42vw;object-fit:contain}
+    .sky-cta-row{gap:8px;margin-top:-13px;padding:0}
+    .sky-cta{min-height:52px;padding:8px 6px;font-size:1rem}
+    .sky-cta-video .play{width:26px;height:26px;font-size:12px}
+    .sky-cta-note{margin-top:5px;font-size:.78rem;line-height:1.35}
+    .sky-cards{gap:8px;margin-top:8px}
+    .sky-card{flex-direction:row;flex-wrap:wrap;align-content:center;column-gap:6px;row-gap:1px;min-height:66px;padding:7px 6px;border-radius:20px}
+    .sky-card .icon{font-size:1.35rem;line-height:1.15}
+    .sky-card .name{margin-top:0;font-size:.98rem;line-height:1.2;white-space:nowrap}
+    .sky-card .desc{flex-basis:100%;margin-top:0;font-size:.72rem;line-height:1.3;white-space:nowrap}
+    .sky-banner{gap:9px;min-height:54px;margin-top:8px;padding:8px 14px;border-radius:20px}
+    .sky-banner .icon{font-size:1.45rem}
+    .sky-banner b{font-size:1rem;line-height:1.25}
+    .sky-banner p{margin-top:1px;font-size:.78rem;line-height:1.3}
+    .sky-banner .go{font-size:1.3rem}
+    .sky-utils{gap:6px;margin-top:8px}
+    .sky-utils .hero-util{min-height:48px;padding:6px 4px}
+  }
+  @media (max-width:720px) and (max-height:760px){
+    .hero-sky h1{font-size:clamp(1.75rem,8vw,2rem)}
+    .hero-sky .sky-kuwoong img{height:min(150px,21dvh)}
+    .sky-card{min-height:60px}
+    .sky-banner{min-height:50px}
   }
 </style>
 <script>
@@ -1026,7 +1071,7 @@
   <section class="section section-tight" id="intro-shortcut">
     <div class="container">
       <a class="intro-shortcut" href="intro.html" aria-label="쿠웅이 소개 페이지로 가기 — 쿠웅이와 친구들, 준비 중인 굿즈, 기부 안내">
-        <img src="assets/kids/friend_kuwoong_full.webp" alt="" width="600" height="600" loading="lazy">
+        <img src="assets/kids/friend_kuwoong_transparent.webp" alt="" width="415" height="670" loading="lazy">
         <div>
           <p class="eyebrow">MEET KUWOONG</p>
           <h2>쿠웅이 소개</h2>
