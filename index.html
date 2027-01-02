@@ -368,12 +368,18 @@
   .hero-facts strong{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
   .hero-facts span{font-size:.82rem;color:#75857C}
   .hero-visual{position:relative;max-width:520px;justify-self:end;width:100%}
-  .hero-card{margin:0;background:linear-gradient(160deg,#F6E9D8 0%,#DCEFE4 100%);border-radius:44px;padding:16px;box-shadow:0 34px 64px -32px rgba(63,90,78,.38);transform:rotate(1.4deg)}
-  .hero-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:30px}
-  .hero-bubble{position:absolute;z-index:3;top:-16px;right:-10px;background:#fff;color:var(--green-700);font-weight:800;font-size:.95rem;padding:10px 18px;border-radius:22px 22px 6px 22px;box-shadow:0 12px 26px -14px rgba(47,64,56,.3);transform:rotate(2deg)}
-  .hero-badge{position:absolute;z-index:3;left:-16px;bottom:28px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:11px 18px;box-shadow:0 14px 30px -12px rgba(63,90,78,.3);font-size:.86rem;font-weight:700;color:#3F5A4E}
-  .hero-badge small{display:block;font-weight:500;color:#7A8A82;font-size:.74rem;line-height:1.4}
-  .hero-badge .pulse{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px var(--peach-soft);flex:none}
+  /* 2027-01-02: 손 흔드는 쿠웅이는 타이틀 오른쪽 미니 카드로, 단체 소개 카드는 히어로 비주얼 자리로 */
+  .hero-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 20px}
+  .hero-head h1{margin:0;min-width:0}
+  .hero-hi{position:relative;flex:none;margin:0;width:128px;padding:5px;border-radius:30px;background:linear-gradient(160deg,#F6E9D8 0%,#DCEFE4 100%);box-shadow:0 20px 36px -22px rgba(63,90,78,.5);transform:rotate(2.5deg)}
+  .hero-hi img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:23px}
+  .hero-hi-bubble{position:absolute;z-index:2;right:-6px;bottom:-12px;max-width:152px;padding:5px 11px;border-radius:15px 15px 5px 15px;background:#fff;color:var(--green-700);font-size:.68rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-align:center;text-wrap:balance;box-shadow:0 10px 22px -12px rgba(47,64,56,.35);transform:rotate(-1.5deg)}
+  .hero-group{margin:0;background:linear-gradient(165deg,#FFF8EE 0%,#F3FAF5 58%,#EAF6EF 100%);border:1px solid var(--line);border-radius:38px;padding:14px;box-shadow:0 34px 64px -32px rgba(63,90,78,.38);scroll-margin-top:96px}
+  .hero-group img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:26px}
+  .hero-group figcaption{padding:20px 12px 8px}
+  .hero-group .eyebrow{margin:0 0 8px}
+  .hero-group h2{margin:0 0 6px;font-size:clamp(1.45rem,2.4vw,1.95rem);line-height:1.26;letter-spacing:-.03em;font-weight:800;color:#243B31}
+  .hero-group figcaption p:last-child{margin:0;color:#5B6C63;font-size:1rem;line-height:1.55}
 
   /* ---------- sections ---------- */
   .section{padding:88px 0}
@@ -515,10 +521,14 @@
     html:not([data-lang="ko"]) .hero-util{font-size:.72rem}
     .hero-facts{gap:20px}
     .hero-facts strong{font-size:1.15rem}
-    .hero-card{border-radius:34px;padding:12px}
-    .hero-card img{border-radius:24px}
-    .hero-bubble{right:2px;top:-12px;font-size:.86rem;padding:8px 14px}
-    .hero-badge{left:4px;bottom:18px;padding:9px 14px;font-size:.8rem}
+    .hero-grid{gap:34px}
+    .hero-head{gap:10px;margin-bottom:22px}
+    .hero-hi{width:104px;border-radius:26px;padding:4px}
+    .hero-hi img{border-radius:22px}
+    .hero-hi-bubble{right:-8px;bottom:-12px;font-size:.64rem;padding:4px 9px}
+    .hero-group{border-radius:30px;padding:12px}
+    .hero-group img{border-radius:20px}
+    .hero-group figcaption{padding:16px 8px 6px}
     .free-grid{grid-template-columns:1fr}
     .bf-actions .btn{flex:1 1 auto}
     .giving-card{padding:30px 22px;border-radius:30px}
@@ -635,6 +645,9 @@
     html:not([data-lang="ko"]) .hero-util{font-size:.66rem;gap:3px;padding:8px 2px}
     html:not([data-lang="ko"]) .hero-util svg{width:12px;height:12px}
     .hero-facts{gap:14px}
+    .hero-hi{width:94px;border-radius:24px}
+    .hero-hi img{border-radius:20px}
+    .hero-hi-bubble{font-size:.6rem;padding:4px 7px}
   }
   /* 그림동화 1·2편 카드 */
   /* 인스타그램 준비 중 */
@@ -727,11 +740,6 @@
   .hub-video-links{flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:6px;padding:0;flex:0 0 auto;justify-content:flex-start}
   .hub-video-links .video-link{min-height:0;padding:10px 18px;border-radius:999px;font-size:.92rem;gap:8px}
   .hub-video-links .video-link svg{width:18px;height:18px}
-  .story-mini{padding:56px 0}
-  .story-mini-card{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:30px;padding:20px 24px 20px 20px}
-  .story-mini-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
-  .story-mini-card h2{margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.28;letter-spacing:-.03em;font-weight:800;color:#243B31}
-  .story-mini-card p{margin:0;color:var(--muted);font-size:.98rem}
   .goods-banner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:22px 28px;border-radius:30px;background:linear-gradient(120deg,#FFF3E4 0%,#E9F6EE 100%);border:1px solid #F2DFC8;box-shadow:var(--shadow-card)}
   .goods-banner img{display:block;width:120px;height:90px;object-fit:cover;border-radius:20px;border:1px solid #F2DFC8;background:#fff}
   .goods-banner-copy h2{margin:4px 0 6px;font-size:clamp(1.3rem,2.3vw,1.65rem);line-height:1.28;letter-spacing:-.03em;font-weight:800;color:#243B31}
@@ -759,9 +767,6 @@
   }
   @media (max-width: 720px){
     .section-tight{padding:44px 0}
-    .story-mini{padding:36px 0}
-    .story-mini-card{grid-template-columns:1fr;gap:14px;padding:14px;border-radius:24px}
-    .story-mini-card img{border-radius:16px}
     .goods-banner{grid-template-columns:auto 1fr;gap:14px 16px;padding:18px;border-radius:26px}
     .goods-banner img{width:84px;height:84px;border-radius:18px}
     .goods-banner .btn{grid-column:1/-1;justify-content:center}
@@ -821,7 +826,13 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">KUWOONG · 쿠웅이 공식 홈페이지</p>
-        <h1 data-i18n-html="heroTitle">안녕, 나는<br><span class="hl">쿠웅이</span>야!</h1>
+        <div class="hero-head">
+          <h1 data-i18n-html="heroTitle">안녕, 나는<br><span class="hl">쿠웅이</span>야!</h1>
+          <figure class="hero-hi">
+            <img src="assets/img/master_single.webp" alt="파스텔 연두빛 클레이 질감의 아기 공룡 쿠웅이" width="1000" height="1000">
+            <figcaption class="hero-hi-bubble">안녕! 만나서 반가워</figcaption>
+          </figure>
+        </div>
         <p class="lead">노래하고 춤추는 아기 공룡, 쿠웅이. 매일 저녁 7시, 유튜브와 틱톡에서 쿠웅이의 작고 따뜻한 세상을 만나요.</p>
         <div class="hero-actions">
           <a class="btn btn-songs btn-songs-hero" href="songs.html" aria-label="쿠웅이 동요방으로 가기 — 오리지널 동요 7곡, 전곡 연속재생, 큰 글씨 가사지"><span class="songs-note" aria-hidden="true">🎵</span><span class="songs-cta-main">쿠웅이 동요방</span><span class="songs-cta-pill">7곡 듣기</span></a>
@@ -844,14 +855,14 @@
         </ul>
       </div>
       <div class="hero-visual">
-        <span class="hero-bubble" aria-hidden="true">안녕! 만나서 반가워</span>
-        <figure class="hero-card">
-          <img src="assets/img/master_single.webp" alt="파스텔 연두빛 클레이 질감의 아기 공룡 쿠웅이" width="1000" height="1000">
+        <figure class="hero-group" id="story">
+          <img src="assets/img/master_group.webp" alt="노란 트리케라톱스 또리, 연두빛 쿠웅이, 보라빛 롱이, 분홍 파닥이가 파스텔 숲에 모여 있는 모습" width="1400" height="788">
+          <figcaption>
+            <p class="eyebrow">MEET KUWOONG</p>
+            <h2>쿠웅이를 소개해요</h2>
+            <p>쿠웅이와 친구들 — 또리, 롱이, 파닥이</p>
+          </figcaption>
         </figure>
-        <div class="hero-badge">
-          <span class="pulse" aria-hidden="true"></span>
-          <span>오늘도 쿠웅이와 춤춰요<small>매일 저녁 7시, 새 영상이 도착해요</small></span>
-        </div>
       </div>
     </div>
   </section>
@@ -923,20 +934,6 @@
           <span class="hub-desc">직접 눌러 보고 세어 보며 배우는 무료 체험 놀이 다섯 가지를 만나요.</span>
           <span class="hub-cta">5종 체험 보기 <span aria-hidden="true">→</span></span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHARACTER (한 줄 소개) -->
-  <section class="section band-white story-mini" id="story">
-    <div class="container">
-      <div class="story-mini-card">
-        <img src="assets/img/master_group.webp" alt="노란 트리케라톱스 또리, 연두빛 쿠웅이, 보라빛 롱이, 분홍 파닥이가 파스텔 숲에 모여 있는 모습" width="1400" height="788" loading="lazy">
-        <div>
-          <p class="eyebrow">MEET KUWOONG</p>
-          <h2>쿠웅이를 소개해요</h2>
-          <p>쿠웅이와 친구들 — 또리, 롱이, 파닥이</p>
-        </div>
       </div>
     </div>
   </section>
